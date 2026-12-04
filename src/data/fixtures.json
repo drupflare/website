@@ -1,5 +1,5 @@
 {
-	"generated": "2026-11-24",
+	"generated": "2026-12-04",
 	"modules": [
 		{
 			"name": "access_unpublished",
@@ -18983,7 +18983,7 @@
 				"expires": "2026-12-08",
 				"streak": 3,
 				"failing": [],
-				"intervalDays": 4
+				"intervalDays": 3
 			}
 		},
 		{
@@ -19115,7 +19115,7 @@
 				"expires": "2026-12-08",
 				"streak": 3,
 				"failing": [],
-				"intervalDays": 4
+				"intervalDays": 3
 			}
 		},
 		{
@@ -19201,7 +19201,7 @@
 				"expires": "2026-12-08",
 				"streak": 3,
 				"failing": [],
-				"intervalDays": 4
+				"intervalDays": 3
 			}
 		},
 		{
@@ -19354,7 +19354,7 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": "2026-11-24",
+			"deployedDate": "2026-12-04",
 			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": true,
@@ -19364,16 +19364,16 @@
 				"cms": "drupal",
 				"state": "certified",
 				"sha": "4de8403b60f8c9c91d8966a65ff4ebb0537582bc",
-				"release": "1.1.0+5de5c5c00e",
+				"release": "1.1.0+18919bf",
 				"plan": "paid",
-				"date": "2026-11-24",
-				"at": "2026-11-24T08:28:21.481Z",
-				"source": "manual",
-				"expires": "2026-12-08",
-				"streak": 3,
-				"anachron": "d0bc4a5",
+				"date": "2026-12-04",
+				"at": "2026-12-04T04:49:45.029Z",
+				"source": "scheduled",
+				"expires": "2026-12-18",
+				"streak": 4,
+				"anachron": "f72d300",
 				"failing": [],
-				"intervalDays": 4
+				"intervalDays": 3
 			}
 		},
 		{
@@ -19815,20 +19815,60 @@
 			"shape": "profile",
 			"core": "7.x",
 			"credential": null,
-			"date": null,
-			"passed": 0,
+			"date": "2026-12-04",
+			"passed": 8,
 			"degraded": 0,
-			"unsupported": 0,
-			"unknown": 0,
-			"total": 0,
-			"tested": [],
-			"missing": [],
+			"unsupported": 4,
+			"unknown": 1,
+			"total": 13,
+			"tested": [
+				"install",
+				"container build",
+				"anon render",
+				"auth render",
+				"form submit",
+				"file rw",
+				"update",
+				"module workflow"
+			],
+			"missing": [
+				{
+					"caps": [
+						"entity crud"
+					],
+					"reason": "node create (page) answered 500"
+				},
+				{
+					"caps": [
+						"queue cron"
+					],
+					"reason": "the run answered 303"
+				},
+				{
+					"caps": [
+						"outbound http"
+					],
+					"reason": "The website encountered an unexpected error. Try again later."
+				},
+				{
+					"caps": [
+						"cache rebuild"
+					],
+					"reason": "the performance page carried no system_clear_cache form"
+				},
+				{
+					"caps": [
+						"config import"
+					],
+					"reason": "the single export answered 500 without the item"
+				}
+			],
 			"deployedDate": null,
 			"deployedPlan": null,
-			"anachron": false,
+			"anachron": true,
 			"baseOnly": false,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "partial",
 			"certification": null
 		},
 		{
@@ -19927,7 +19967,7 @@
 				"expires": "2026-12-08",
 				"streak": 3,
 				"failing": [],
-				"intervalDays": 4
+				"intervalDays": 3
 			}
 		},
 		{
@@ -19978,7 +20018,7 @@
 				"expires": "2026-12-08",
 				"streak": 3,
 				"failing": [],
-				"intervalDays": 4
+				"intervalDays": 3
 			}
 		},
 		{
@@ -20168,7 +20208,7 @@
 					"config import",
 					"module workflow"
 				],
-				"intervalDays": 4
+				"intervalDays": 3
 			}
 		}
 	]

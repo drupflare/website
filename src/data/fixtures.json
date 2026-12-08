@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-04",
+	"generated": "2026-12-08",
 	"modules": [
 		{
 			"name": "access_unpublished",
@@ -994,6 +994,7 @@
 				"localgovdrupal/localgov_microsites_project",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -1123,6 +1124,7 @@
 				"aincient-labs/atelier-cms",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -1234,6 +1236,7 @@
 				"aincient-labs/atelier-cms",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -1279,6 +1282,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -1319,6 +1323,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -1581,6 +1586,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -1801,6 +1807,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -2175,6 +2182,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -2353,12 +2361,25 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
 				"earth-app/mantle2"
 			]
+		},
+		{
+			"name": "classic-editor",
+			"package": "wordpress/classic-editor",
+			"cms": "wordpress",
+			"state": "verified",
+			"verified": "Installed from the pinned registry at 1.7.0, activated in a browser, updated to 1.6.7 and rolled back, in a local `wrangler dev` run, once. Not asserted: what the plugin does once active, or any other release.",
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://wordpress.org/plugins/classic-editor/",
+			"runsIn": []
 		},
 		{
 			"name": "classy",
@@ -2509,6 +2530,1084 @@
 			]
 		},
 		{
+			"name": "commerceguys/actions_permissions",
+			"package": "commerceguys/commerce_kickstart:actions_permissions",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/addressfield",
+			"package": "commerceguys/commerce_kickstart:addressfield",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/addressfield_example",
+			"package": "commerceguys/commerce_kickstart:addressfield_example",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/advanced_help",
+			"package": "commerceguys/commerce_kickstart:advanced_help",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/bulk_export",
+			"package": "commerceguys/commerce_kickstart:bulk_export",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/chosen",
+			"package": "commerceguys/commerce_kickstart:chosen",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/cloud_zoom",
+			"package": "commerceguys/commerce_kickstart:cloud_zoom",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce",
+			"package": "commerceguys/commerce_kickstart:commerce",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_add_to_cart_confirmation",
+			"package": "commerceguys/commerce_kickstart:commerce_add_to_cart_confirmation",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_addressbook",
+			"package": "commerceguys/commerce_kickstart:commerce_addressbook",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_amex",
+			"package": "commerceguys/commerce_kickstart:commerce_amex",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_autosku",
+			"package": "commerceguys/commerce_kickstart:commerce_autosku",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_backoffice",
+			"package": "commerceguys/commerce_kickstart:commerce_backoffice",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_backoffice_content",
+			"package": "commerceguys/commerce_kickstart:commerce_backoffice_content",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_backoffice_order",
+			"package": "commerceguys/commerce_kickstart:commerce_backoffice_order",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_backoffice_product",
+			"package": "commerceguys/commerce_kickstart:commerce_backoffice_product",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_cart",
+			"package": "commerceguys/commerce_kickstart:commerce_cart",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_checkout",
+			"package": "commerceguys/commerce_kickstart:commerce_checkout",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_checkout_progress",
+			"package": "commerceguys/commerce_kickstart:commerce_checkout_progress",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_checkout_redirect",
+			"package": "commerceguys/commerce_kickstart:commerce_checkout_redirect",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_customer",
+			"package": "commerceguys/commerce_kickstart:commerce_customer",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_customer_ui",
+			"package": "commerceguys/commerce_kickstart:commerce_customer_ui",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_line_item",
+			"package": "commerceguys/commerce_kickstart:commerce_line_item",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_line_item_ui",
+			"package": "commerceguys/commerce_kickstart:commerce_line_item_ui",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_order",
+			"package": "commerceguys/commerce_kickstart:commerce_order",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_order_ui",
+			"package": "commerceguys/commerce_kickstart:commerce_order_ui",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_payment",
+			"package": "commerceguys/commerce_kickstart:commerce_payment",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_payment_example",
+			"package": "commerceguys/commerce_kickstart:commerce_payment_example",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_payment_ui",
+			"package": "commerceguys/commerce_kickstart:commerce_payment_ui",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_price",
+			"package": "commerceguys/commerce_kickstart:commerce_price",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_product",
+			"package": "commerceguys/commerce_kickstart:commerce_product",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_product_pricing",
+			"package": "commerceguys/commerce_kickstart:commerce_product_pricing",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_product_pricing_ui",
+			"package": "commerceguys/commerce_kickstart:commerce_product_pricing_ui",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_product_reference",
+			"package": "commerceguys/commerce_kickstart:commerce_product_reference",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_product_ui",
+			"package": "commerceguys/commerce_kickstart:commerce_product_ui",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_tax",
+			"package": "commerceguys/commerce_kickstart:commerce_tax",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_tax_ui",
+			"package": "commerceguys/commerce_kickstart:commerce_tax_ui",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/commerce_ui",
+			"package": "commerceguys/commerce_kickstart:commerce_ui",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/countries",
+			"package": "commerceguys/commerce_kickstart:countries",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/countries_configuration",
+			"package": "commerceguys/commerce_kickstart:countries_configuration",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/countries_example",
+			"package": "commerceguys/commerce_kickstart:countries_example",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/countries_i18n",
+			"package": "commerceguys/commerce_kickstart:countries_i18n",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/ctools",
+			"package": "commerceguys/commerce_kickstart:ctools",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/ctools_access_ruleset",
+			"package": "commerceguys/commerce_kickstart:ctools_access_ruleset",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/ctools_ajax_sample",
+			"package": "commerceguys/commerce_kickstart:ctools_ajax_sample",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/ctools_custom_content",
+			"package": "commerceguys/commerce_kickstart:ctools_custom_content",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/ctools_plugin_example",
+			"package": "commerceguys/commerce_kickstart:ctools_plugin_example",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/date",
+			"package": "commerceguys/commerce_kickstart:date",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/date_all_day",
+			"package": "commerceguys/commerce_kickstart:date_all_day",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/date_api",
+			"package": "commerceguys/commerce_kickstart:date_api",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/date_context",
+			"package": "commerceguys/commerce_kickstart:date_context",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/date_migrate",
+			"package": "commerceguys/commerce_kickstart:date_migrate",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/date_migrate_example",
+			"package": "commerceguys/commerce_kickstart:date_migrate_example",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/date_popup",
+			"package": "commerceguys/commerce_kickstart:date_popup",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/date_repeat",
+			"package": "commerceguys/commerce_kickstart:date_repeat",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/date_repeat_field",
+			"package": "commerceguys/commerce_kickstart:date_repeat_field",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/date_tools",
+			"package": "commerceguys/commerce_kickstart:date_tools",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/date_views",
+			"package": "commerceguys/commerce_kickstart:date_views",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/entity",
+			"package": "commerceguys/commerce_kickstart:entity",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/entity_token",
+			"package": "commerceguys/commerce_kickstart:entity_token",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/entityreference",
+			"package": "commerceguys/commerce_kickstart:entityreference",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/entityreference_behavior_example",
+			"package": "commerceguys/commerce_kickstart:entityreference_behavior_example",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/eva",
+			"package": "commerceguys/commerce_kickstart:eva",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/help_example",
+			"package": "commerceguys/commerce_kickstart:help_example",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/inline_conditions",
+			"package": "commerceguys/commerce_kickstart:inline_conditions",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/inline_entity_form",
+			"package": "commerceguys/commerce_kickstart:inline_entity_form",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/page_manager",
+			"package": "commerceguys/commerce_kickstart:page_manager",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/rules",
+			"package": "commerceguys/commerce_kickstart:rules",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/rules_admin",
+			"package": "commerceguys/commerce_kickstart:rules_admin",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/rules_i18n",
+			"package": "commerceguys/commerce_kickstart:rules_i18n",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/rules_scheduler",
+			"package": "commerceguys/commerce_kickstart:rules_scheduler",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/strongarm",
+			"package": "commerceguys/commerce_kickstart:strongarm",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/stylizer",
+			"package": "commerceguys/commerce_kickstart:stylizer",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/term_depth",
+			"package": "commerceguys/commerce_kickstart:term_depth",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/views_bulk_operations",
+			"package": "commerceguys/commerce_kickstart:views_bulk_operations",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/views_content",
+			"package": "commerceguys/commerce_kickstart:views_content",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
+			"name": "commerceguys/views_megarow",
+			"package": "commerceguys/commerce_kickstart:views_megarow",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/commerceguys/commerce_kickstart",
+			"runsIn": [
+				"commerceguys/commerce_kickstart"
+			]
+		},
+		{
 			"name": "components",
 			"package": "drupal/components",
 			"cms": "drupal",
@@ -2592,6 +3691,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -2945,6 +4045,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -3343,6 +4444,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -3430,6 +4532,7 @@
 				"localgovdrupal/localgov_microsites_project",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -3703,6 +4806,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -3788,6 +4892,7 @@
 				"aincient-labs/atelier-cms",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -4355,6 +5460,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -5124,6 +6230,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -5261,6 +6368,7 @@
 				"aincient-labs/atelier-cms",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -5322,6 +6430,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -5436,6 +6545,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -6426,6 +7536,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -6513,6 +7624,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -7346,6 +8458,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -7545,6 +8658,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -8147,6 +9261,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -8710,6 +9825,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -9075,6 +10191,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -9131,6 +10248,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -9508,6 +10626,7 @@
 				"localgovdrupal/localgov_microsites_project",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -9580,6 +10699,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -9705,6 +10825,7 @@
 				"localgovdrupal/localgov_microsites_project",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -12491,6 +13612,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -12546,6 +13668,7 @@
 				"aincient-labs/atelier-cms",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -12843,6 +13966,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -12873,6 +13997,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -14841,6 +15966,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -14906,6 +16032,7 @@
 				"localgovdrupal/localgov_microsites_project",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -15059,6 +16186,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -15161,6 +16289,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -15237,6 +16366,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -16596,6 +17726,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -17049,6 +18180,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -17464,6 +18596,7 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -17813,6 +18946,7 @@
 				"localgovdrupal/localgov_microsites_project",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"commerceguys/commerce_kickstart",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
@@ -18884,6 +20018,7 @@
 			"id": "webcms",
 			"repo": "https://github.com/USEPA/webcms",
 			"name": "USEPA/webcms",
+			"cms": "drupal",
 			"sha": "0d7d615044ca2352bb7393b9089badf6793f0bc5",
 			"shape": "project",
 			"core": "10.6.15",
@@ -18920,7 +20055,7 @@
 					"caps": [
 						"update"
 					],
-					"reason": "the run halted: unit-aborted: maint_on aborted: Symfony\\Component\\DependencyInjection\\Exception\\ServiceNotFoundException: The service \"gr..."
+					"reason": "the run halted: unit-aborted: maint_on aborted: Symfony\\Component\\DependencyInjection\\Exception\\ServiceNotFoundException: The service \"group.relation_handler.permission_provider.group_node\" has a dependency on a non-existent service \"group.relation_handler.permission_pr"
 				},
 				{
 					"caps": [
@@ -18945,6 +20080,7 @@
 			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "partial",
 			"certification": null
@@ -18953,6 +20089,7 @@
 			"id": "farmos",
 			"repo": "https://github.com/farmOS/farmOS",
 			"name": "farmOS/farmOS",
+			"cms": "drupal",
 			"sha": "414a671338bebc22eea7dd942108092cfebb8c4a",
 			"shape": "profile",
 			"core": "11.4.10",
@@ -18969,6 +20106,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "certified",
 			"certification": {
@@ -18990,6 +20128,7 @@
 			"id": "open_social",
 			"repo": "https://github.com/goalgorilla/open_social",
 			"name": "goalgorilla/open_social",
+			"cms": "drupal",
 			"sha": "dc52b9ad9779d33933828245002fcf494ea712e4",
 			"shape": "profile",
 			"core": "^10.5.6",
@@ -19025,6 +20164,7 @@
 			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": "native install of profile social failed: Problem 1 | - Root composer.json requires goalgorilla/open_social @dev -> satisfiable by goalgorilla/open_social[dev-dc52b9ad9779d33933828245002fcf494ea712e4]. | - goalgorilla/open_social dev-dc52b9ad9779d33933828245002fcf494ea712e4 requires drupal/core-compo",
 			"state": "blocked",
 			"certification": null
@@ -19033,6 +20173,7 @@
 			"id": "yusaopeny",
 			"repo": "https://github.com/YCloudYUSA/yusaopeny",
 			"name": "YCloudYUSA/yusaopeny",
+			"cms": "drupal",
 			"sha": "745e87981954f9d8ee857363dd43a406c5c25b84",
 			"shape": "profile",
 			"core": "^11.4",
@@ -19063,6 +20204,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "verified",
 			"certification": null
@@ -19071,6 +20213,7 @@
 			"id": "thunder",
 			"repo": "https://github.com/thunder/thunder-distribution",
 			"name": "thunder/thunder-distribution",
+			"cms": "drupal",
 			"sha": "50686db3e03c3749588dc9aa7a65cf8cea8b0879",
 			"shape": "profile",
 			"core": "~11.4.0",
@@ -19101,6 +20244,7 @@
 			"deployedPlan": "paid",
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "certified",
 			"certification": {
@@ -19122,6 +20266,7 @@
 			"id": "varbase",
 			"repo": "https://github.com/Vardot/varbase",
 			"name": "Vardot/varbase",
+			"cms": "drupal",
 			"sha": "4431d589aabac63f2bacd30b128dcd3bc1002faa",
 			"shape": "profile",
 			"core": "~11.4.0",
@@ -19150,7 +20295,7 @@
 					"caps": [
 						"update"
 					],
-					"reason": "the run halted: unit-aborted: flush:final:rebuild_hooks aborted: JsonSchema\\Exception\\ResourceNotFoundException: PHP Request Startup: Fai..."
+					"reason": "the run halted: unit-aborted: flush:final:rebuild_hooks aborted: JsonSchema\\Exception\\ResourceNotFoundException: PHP Request Startup: Failed to open stream: No such file or directory"
 				},
 				{
 					"caps": [
@@ -19163,6 +20308,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "partial",
 			"certification": null
@@ -19171,6 +20317,7 @@
 			"id": "govcms",
 			"repo": "https://github.com/govCMS/GovCMS",
 			"name": "govCMS/GovCMS",
+			"cms": "drupal",
 			"sha": "b68803ff8d0f71d62a58a747b3dfac3a992f3991",
 			"shape": "profile",
 			"core": "11.4.10",
@@ -19187,6 +20334,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "certified",
 			"certification": {
@@ -19208,6 +20356,7 @@
 			"id": "herbie",
 			"repo": "https://github.com/unlcms/project-herbie",
 			"name": "unlcms/project-herbie",
+			"cms": "drupal",
 			"sha": "06881419e26e5bc2ea5f38fea179359c8e3aef3e",
 			"shape": "project",
 			"core": "^11",
@@ -19238,6 +20387,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "verified",
 			"certification": null
@@ -19246,6 +20396,7 @@
 			"id": "openculturas",
 			"repo": "https://github.com/openculturas/openculturas-distribution",
 			"name": "openculturas/openculturas-distribution",
+			"cms": "drupal",
 			"sha": "ce2b54b419036fa6aa7cbaf02aa93a3a72d1e331",
 			"shape": "project",
 			"core": "~11.4.8",
@@ -19282,6 +20433,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "partial",
 			"certification": null
@@ -19290,6 +20442,7 @@
 			"id": "droopler",
 			"repo": "https://github.com/droptica/droopler",
 			"name": "droptica/droopler",
+			"cms": "drupal",
 			"sha": "eb5b3a4f9cf8bfed57dc8404f1934df13967fcdf",
 			"shape": "profile",
 			"core": "^11",
@@ -19320,6 +20473,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "verified",
 			"certification": null
@@ -19328,6 +20482,7 @@
 			"id": "localgov_microsites",
 			"repo": "https://github.com/localgovdrupal/localgov_microsites_project",
 			"name": "localgovdrupal/localgov_microsites_project",
+			"cms": "drupal",
 			"sha": "4de8403b60f8c9c91d8966a65ff4ebb0537582bc",
 			"shape": "project",
 			"core": "^10.0",
@@ -19358,6 +20513,7 @@
 			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": true,
+			"note": null,
 			"blockedCause": null,
 			"state": "certified",
 			"certification": {
@@ -19380,6 +20536,7 @@
 			"id": "essex",
 			"repo": "https://github.com/essexcountycouncil/essex-intranet-drupal",
 			"name": "essexcountycouncil/essex-intranet-drupal",
+			"cms": "drupal",
 			"sha": "34f325e784fa72a7485404434f9e806a28b57cef",
 			"shape": "project",
 			"core": "10.3.13",
@@ -19415,6 +20572,7 @@
 			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": "native install of project localgov failed: - Downloading symfony/error-handler (v6.4.18) | - Downloading pear/pear_exception (v1.0.2) | patches/drupal-core-claro.patch (LP-67 - Claro error when table header is missing) | patches/geo_entity.patch (Drupal 10 install error)",
 			"state": "blocked",
 			"certification": null
@@ -19423,6 +20581,7 @@
 			"id": "atelier",
 			"repo": "https://github.com/aincient-labs/atelier-cms",
 			"name": "aincient-labs/atelier-cms",
+			"cms": "drupal",
 			"sha": "717890c5746733001ae4b423e958673ba6bdfd25",
 			"shape": "project",
 			"core": "^11.4.7",
@@ -19447,7 +20606,7 @@
 					"caps": [
 						"install"
 					],
-					"reason": "4 failed: aincient_audit: upload failed: uploading 25 blob(s) drangler: rolled back: Symfony\\Component\\DependencyInjection\\Exception\\Serv..."
+					"reason": "4 failed: aincient_audit: upload failed: uploading 25 blob(s) drangler: rolled back: Symfony\\Component\\DependencyInjection\\Exception\\ServiceNotFoundException: The service \"aincient_audit.meta_reader\" has a dependency on a non-existent service \"aincient_pages.metatags\"."
 				},
 				{
 					"caps": [
@@ -19484,6 +20643,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "partial",
 			"certification": null
@@ -19492,6 +20652,7 @@
 			"id": "openintranet",
 			"repo": "https://github.com/droptica/openintranet",
 			"name": "droptica/openintranet",
+			"cms": "drupal",
 			"sha": "15727c10bb7048e9f7069f396b4515818895179d",
 			"shape": "profile",
 			"core": "~11.3.0",
@@ -19522,6 +20683,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "verified",
 			"certification": null
@@ -19530,6 +20692,7 @@
 			"id": "islandora",
 			"repo": "https://github.com/Islandora/islandora",
 			"name": "Islandora/islandora",
+			"cms": "drupal",
 			"sha": "a518aea24986d3db9dcf66be340638d0d0637d52",
 			"shape": "suite",
 			"core": "^10 || ^11",
@@ -19560,6 +20723,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "verified",
 			"certification": null
@@ -19568,6 +20732,7 @@
 			"id": "activity_finder",
 			"repo": "https://github.com/YCloudYUSA/yusaopeny_activity_finder",
 			"name": "YCloudYUSA/yusaopeny_activity_finder",
+			"cms": "drupal",
 			"sha": "68e11f8e3e6522cd07bd02d3f4007b4639d3911c",
 			"shape": "suite",
 			"core": "^10 || ^11",
@@ -19598,6 +20763,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "verified",
 			"certification": null
@@ -19606,6 +20772,7 @@
 			"id": "ymca360",
 			"repo": "https://github.com/YCloudYUSA/yusaopeny_ymca360",
 			"name": "YCloudYUSA/yusaopeny_ymca360",
+			"cms": "drupal",
 			"sha": "a21e6bf678fa90b301e966d0ed7fe9315c13f6d9",
 			"shape": "suite",
 			"core": "^10 || ^11",
@@ -19636,6 +20803,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "verified",
 			"certification": null
@@ -19644,6 +20812,7 @@
 			"id": "strawberryfield",
 			"repo": "https://github.com/esmero/strawberryfield",
 			"name": "esmero/strawberryfield",
+			"cms": "drupal",
 			"sha": "340a02c00e4b6ebf11e4bc6b59e50f5c84ca0928",
 			"shape": "module",
 			"core": "^11",
@@ -19672,13 +20841,14 @@
 						"config import",
 						"module workflow"
 					],
-					"reason": "enabling strawberryfield was refused: The configuration name \"search_api_solr.solr_field_type.dense_vector_field_768_und_9_0_0\" does not ..."
+					"reason": "enabling strawberryfield was refused: The configuration name \"search_api_solr.solr_field_type.dense_vector_field_768_und_9_0_0\" does not match the ID \"dense_vector_field_768_und\" at /drupal/core/lib/Drupal/Core/Config/ConfigInstaller.php:432"
 				}
 			],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "partial",
 			"certification": null
@@ -19687,6 +20857,7 @@
 			"id": "fairwell",
 			"repo": "https://github.com/sealionking/fairwell-drupal",
 			"name": "sealionking/fairwell-drupal",
+			"cms": "drupal",
 			"sha": "f1851b473595987b04bc3b83f45e0ec4408d7e79",
 			"shape": "modules",
 			"core": "^10 || ^11",
@@ -19717,6 +20888,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "verified",
 			"certification": null
@@ -19725,6 +20897,7 @@
 			"id": "entity_reference_integrity",
 			"repo": "https://github.com/victorstack-ai/drupal-entity-reference-integrity",
 			"name": "victorstack-ai/drupal-entity-reference-integrity",
+			"cms": "drupal",
 			"sha": "147497534a6e95bafb3d872711989a3548a6bc63",
 			"shape": "module",
 			"core": "^10 || ^11",
@@ -19760,6 +20933,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "partial",
 			"certification": null
@@ -19768,11 +20942,213 @@
 			"id": "migration_example",
 			"repo": "https://github.com/jigarius/drupal-migration-example",
 			"name": "jigarius/drupal-migration-example",
+			"cms": "drupal",
 			"sha": "171af0727375ff663da3e4b235e966b7f9e0b1fc",
 			"shape": "module",
 			"core": "8.x",
 			"credential": null,
 			"date": "2026-11-08",
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 13,
+			"unknown": 0,
+			"total": 13,
+			"tested": [],
+			"missing": [
+				{
+					"caps": [
+						"install"
+					],
+					"reason": "enabling c11n_migrate was refused: Configuration objects provided by c11n_migrate have unmet dependencies: field.field.node.program.field_image (field.storage.node.field_image), field.field.node.program.field_tags (field.storage.node.field_tags) at /drupal/core/lib/Drupal/Core/Config/UnmetDependenciesException.php:100"
+				},
+				{
+					"caps": [
+						"container build",
+						"anon render",
+						"auth render",
+						"entity crud",
+						"form submit",
+						"file rw",
+						"queue cron",
+						"outbound http",
+						"update",
+						"cache rebuild",
+						"config import",
+						"module workflow"
+					],
+					"reason": "enabling c11n_migrate was refused: Configuration objects provided by c11n_migrate have unmet dependencies: field.field.node.program.field_image (field.storage.node.field_image), field.field.node.program.field_tags (field.storage.node.field_tags)</"
+				}
+			],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": true,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "partial",
+			"certification": null
+		},
+		{
+			"id": "panopoly",
+			"repo": "https://github.com/panopoly/panopoly",
+			"name": "panopoly/panopoly",
+			"cms": "drupal",
+			"sha": "02a0b59aed9f468da653d9067be88c37f221c019",
+			"shape": "profile",
+			"core": "7.x",
+			"credential": null,
+			"date": "2026-12-08",
+			"passed": 12,
+			"degraded": 0,
+			"unsupported": 1,
+			"unknown": 0,
+			"total": 13,
+			"tested": [
+				"install",
+				"container build",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"update",
+				"config import",
+				"module workflow"
+			],
+			"missing": [
+				{
+					"caps": [
+						"cache rebuild"
+					],
+					"reason": "the clear answered 503 without the Caches cleared message"
+				}
+			],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": true,
+			"baseOnly": false,
+			"note": "Two passes on one throwaway Worker: the anachron library was fixed and redelivered to the same site between them. Worker revision de062de1f4, n=1.",
+			"blockedCause": null,
+			"state": "partial",
+			"certification": null
+		},
+		{
+			"id": "commerce_kickstart",
+			"repo": "https://github.com/commerceguys/commerce_kickstart",
+			"name": "commerceguys/commerce_kickstart",
+			"cms": "drupal",
+			"sha": "b75860b6c72ef92de4020bb512236efb103dec09",
+			"shape": "profile",
+			"core": "7.x",
+			"credential": null,
+			"date": "2026-12-08",
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 12,
+			"unknown": 1,
+			"total": 13,
+			"tested": [],
+			"missing": [
+				{
+					"caps": [
+						"install"
+					],
+					"reason": "enabling rules was refused: Call to undefined function drupal_autoload_class() at /drupal/modules/custom/rules/rules.module:9"
+				},
+				{
+					"caps": [
+						"container build"
+					],
+					"reason": "the enables ran and the first render answered 503 afterwards"
+				},
+				{
+					"caps": [
+						"anon render"
+					],
+					"reason": "/ answered 503"
+				},
+				{
+					"caps": [
+						"auth render"
+					],
+					"reason": "/admin/modules answered 503"
+				},
+				{
+					"caps": [
+						"entity crud"
+					],
+					"reason": "node create (page) answered 503"
+				},
+				{
+					"caps": [
+						"form submit"
+					],
+					"reason": "the site information save answered 503"
+				},
+				{
+					"caps": [
+						"file rw"
+					],
+					"reason": "the site has no media image form (/media/add/image answered 503)"
+				},
+				{
+					"caps": [
+						"queue cron"
+					],
+					"reason": "the run answered 503"
+				},
+				{
+					"caps": [
+						"outbound http"
+					],
+					"reason": "installing"
+				},
+				{
+					"caps": [
+						"update"
+					],
+					"reason": "the run halted: unit-aborted: maint_on aborted: Error: Call to undefined function drupal_autoload_class()"
+				},
+				{
+					"caps": [
+						"cache rebuild"
+					],
+					"reason": "the performance page carried no system_clear_cache form"
+				},
+				{
+					"caps": [
+						"config import"
+					],
+					"reason": "the single export answered 503 without the item"
+				},
+				{
+					"caps": [
+						"module workflow"
+					],
+					"reason": "ctools, strongarm, addressfield, advanced_help, chosen, cloud_zoom, entity, entity_token, commerce_backoffice, views_bulk_operations, date_api, date, date_popup, date_views, eva, views_megarow, entityreference, inline_entity_form enabled, but the site answered 503 afterwards"
+				}
+			],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": true,
+			"baseOnly": false,
+			"note": "Run before a gap was closed in anachron: 24 of the 26 install refusals were the missing drupal_autoload_class() function, now fixed and not rerun. One more was countries.csv, a data file beside a module that is not delivered, and one was a transient upload failure.",
+			"blockedCause": null,
+			"state": "partial",
+			"certification": null
+		},
+		{
+			"id": "dkan7",
+			"repo": "https://github.com/GetDKAN/dkan",
+			"name": "GetDKAN/dkan",
+			"cms": "drupal",
+			"sha": "21c18b6650c3f601057602fa978023fed9e95fda",
+			"shape": "profile",
+			"core": "7.x",
+			"credential": null,
+			"date": "2026-12-08",
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 13,
@@ -19796,133 +21172,23 @@
 						"config import",
 						"module workflow"
 					],
-					"reason": "enabling c11n_migrate was refused: Configuration objects provided by <em class=\"placeholder\">c11n_migrate</em> have unmet dependencies: <..."
+					"reason": "The dkan codebase's own installer failed in the test rig, before anything reached Drupflare"
 				}
 			],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
-			"blockedCause": null,
-			"state": "partial",
-			"certification": null
-		},
-		{
-			"id": "panopoly",
-			"repo": "https://github.com/panopoly/panopoly",
-			"name": "panopoly/panopoly",
-			"sha": "02a0b59aed9f468da653d9067be88c37f221c019",
-			"shape": "profile",
-			"core": "7.x",
-			"credential": null,
-			"date": "2026-12-04",
-			"passed": 8,
-			"degraded": 0,
-			"unsupported": 4,
-			"unknown": 1,
-			"total": 13,
-			"tested": [
-				"install",
-				"container build",
-				"anon render",
-				"auth render",
-				"form submit",
-				"file rw",
-				"update",
-				"module workflow"
-			],
-			"missing": [
-				{
-					"caps": [
-						"entity crud"
-					],
-					"reason": "node create (page) answered 500"
-				},
-				{
-					"caps": [
-						"queue cron"
-					],
-					"reason": "the run answered 303"
-				},
-				{
-					"caps": [
-						"outbound http"
-					],
-					"reason": "The website encountered an unexpected error. Try again later."
-				},
-				{
-					"caps": [
-						"cache rebuild"
-					],
-					"reason": "the performance page carried no system_clear_cache form"
-				},
-				{
-					"caps": [
-						"config import"
-					],
-					"reason": "the single export answered 500 without the item"
-				}
-			],
-			"deployedDate": null,
-			"deployedPlan": null,
-			"anachron": true,
-			"baseOnly": false,
-			"blockedCause": null,
-			"state": "partial",
-			"certification": null
-		},
-		{
-			"id": "commerce_kickstart",
-			"repo": "https://github.com/commerceguys/commerce_kickstart",
-			"name": "commerceguys/commerce_kickstart",
-			"sha": "b75860b6c72ef92de4020bb512236efb103dec09",
-			"shape": "profile",
-			"core": "7.x",
-			"credential": null,
-			"date": null,
-			"passed": 0,
-			"degraded": 0,
-			"unsupported": 0,
-			"unknown": 0,
-			"total": 0,
-			"tested": [],
-			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
-			"anachron": false,
-			"baseOnly": false,
-			"blockedCause": null,
-			"state": "pending",
-			"certification": null
-		},
-		{
-			"id": "dkan7",
-			"repo": "https://github.com/GetDKAN/dkan",
-			"name": "GetDKAN/dkan",
-			"sha": "21c18b6650c3f601057602fa978023fed9e95fda",
-			"shape": "profile",
-			"core": "7.x",
-			"credential": null,
-			"date": null,
-			"passed": 0,
-			"degraded": 0,
-			"unsupported": 0,
-			"unknown": 0,
-			"total": 0,
-			"tested": [],
-			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
-			"anachron": false,
-			"baseOnly": false,
-			"blockedCause": null,
-			"state": "pending",
+			"note": "The fixture's own build failed before anachron loaded, so this is not a compatibility result. drush make could not check out the deep_diff ref in recline.make, two entity patches did not apply, and drush 8.4.12 left an 8.x-layout entity module, so entity_token was missing and the installer stopped.",
+			"blockedCause": "native install of Drupal 7 dkan failed: DOWNLOAD_ERROR: Unable to checkout revision                            [warning] | Exception: Required modules: Required modules not found.                 [error] | documentation page. in _drupal_trigger_error_with_delayed_logging()",
+			"state": "blocked",
 			"certification": null
 		},
 		{
 			"id": "simple_oauth_21",
 			"repo": "https://github.com/e0ipso/simple_oauth_21",
 			"name": "e0ipso/simple_oauth_21",
+			"cms": "drupal",
 			"sha": "f2b73148a83c99697e2d7ba7fcd36084fe0f8c40",
 			"shape": "suite",
 			"core": "^11",
@@ -19953,6 +21219,7 @@
 			"deployedPlan": "free",
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "certified",
 			"certification": {
@@ -19974,6 +21241,7 @@
 			"id": "lagoon_cachebackend",
 			"repo": "https://github.com/lagoon-examples/drupal-cachebackend",
 			"name": "lagoon-examples/drupal-cachebackend",
+			"cms": "drupal",
 			"sha": "dc070ad689afcb0b5a055b27788b991c62df7a0e",
 			"shape": "project",
 			"core": "11.3.13",
@@ -20004,6 +21272,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "certified",
 			"certification": {
@@ -20025,6 +21294,7 @@
 			"id": "fflch",
 			"repo": "https://github.com/fflch/drupal",
 			"name": "fflch/drupal",
+			"cms": "drupal",
 			"sha": "75fc28a784560ba8b044043603870a7d9acc42a2",
 			"shape": "project",
 			"core": "9.1.0",
@@ -20054,13 +21324,14 @@
 					"caps": [
 						"install"
 					],
-					"reason": "4 failed: bower-asset/jquery.hoverintent dev-master#dda471d12d340606bbdb0966eab5bf91cdb8bc76: bower-asset/jquery.hoverintent: bower-asset..."
+					"reason": "4 failed: bower-asset/jquery.hoverintent dev-master#dda471d12d340606bbdb0966eab5bf91cdb8bc76: bower-asset/jquery.hoverintent: bower-asset/jquery.hoverintent has no downloadable archive"
 				}
 			],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": true,
+			"note": null,
 			"blockedCause": null,
 			"state": "partial",
 			"certification": null
@@ -20069,6 +21340,7 @@
 			"id": "drupalx",
 			"repo": "https://github.com/nextagencyio/drupalx-project",
 			"name": "nextagencyio/drupalx-project",
+			"cms": "drupal",
 			"sha": "d665d327d509d26301a79e74383d833692c604c5",
 			"shape": "project",
 			"core": "^11.3.10",
@@ -20099,6 +21371,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "verified",
 			"certification": null
@@ -20107,6 +21380,7 @@
 			"id": "varbase_patches",
 			"repo": "https://github.com/Vardot/varbase-patches",
 			"name": "Vardot/varbase-patches",
+			"cms": "drupal",
 			"sha": "6f1d782cf857f99f0789fee27dcec9c2ce32f54d",
 			"shape": "composer-plugin",
 			"core": "n/a",
@@ -20142,6 +21416,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "partial",
 			"certification": null
@@ -20150,6 +21425,7 @@
 			"id": "mantle2",
 			"repo": "https://github.com/earth-app/mantle2",
 			"name": "earth-app/mantle2",
+			"cms": "drupal",
 			"sha": "8d10eff7f825a20b789eb766827dbf8c3490e2e7",
 			"shape": "module",
 			"core": "^11.3",
@@ -20180,6 +21456,7 @@
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "deployed",
 			"certification": {
@@ -20210,6 +21487,412 @@
 				],
 				"intervalDays": 3
 			}
+		},
+		{
+			"id": "bedrock",
+			"repo": "https://github.com/roots/bedrock",
+			"sha": "c64c80e6c95eedfb5b2ab4c5fd88c82653c70566",
+			"shape": "project",
+			"wordpress": "7.1.5",
+			"install": "composer",
+			"assessment": "pending",
+			"licence": "MIT",
+			"cms": "wordpress",
+			"core": "7.1.5",
+			"name": "roots/bedrock",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 0,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "pantheon-wordpress-composer",
+			"repo": "https://github.com/pantheon-systems/wordpress-composer",
+			"sha": "30900e7e389a1bc811a710208f74c30cb495101f",
+			"shape": "project",
+			"wordpress": "7.1.5",
+			"install": "composer",
+			"assessment": "pending",
+			"licence": "NOASSERTION",
+			"cms": "wordpress",
+			"core": "7.1.5",
+			"name": "pantheon-systems/wordpress-composer",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 0,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "underscores",
+			"repo": "https://github.com/Automattic/_s",
+			"sha": "a783f9786c5474b9fe62babeb63eefc7763ac658",
+			"shape": "theme",
+			"wordpress": "unknown",
+			"install": "unzip",
+			"assessment": "pending",
+			"licence": "GPL-2.0",
+			"cms": "wordpress",
+			"core": "unknown",
+			"name": "Automattic/_s",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 0,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "hpmv4",
+			"repo": "https://github.com/Houston-Public-Media/hpmv4",
+			"sha": "146ee07309ada3d3f3da2a39a8e7f098ebbe0802",
+			"shape": "project",
+			"wordpress": "7.1.5",
+			"install": "composer",
+			"assessment": "pending",
+			"licence": "MIT",
+			"cms": "wordpress",
+			"core": "7.1.5",
+			"name": "Houston-Public-Media/hpmv4",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 0,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "yardinternet-brave",
+			"repo": "https://github.com/yardinternet/brave",
+			"sha": "f0dcc0f8043250e4b1b0b86f684cb9ab41cabe21",
+			"shape": "project",
+			"wordpress": "7.1.*",
+			"install": "composer",
+			"assessment": "pending",
+			"licence": "MIT",
+			"cms": "wordpress",
+			"core": "7.1.*",
+			"name": "yardinternet/brave",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 0,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "smededwards-portfolio",
+			"repo": "https://github.com/smededwards/portfolio",
+			"sha": "6664afa195119c9ec7742c8f2818d8a502b9b6eb",
+			"shape": "project",
+			"wordpress": "~7.1.3",
+			"install": "composer",
+			"assessment": "pending",
+			"licence": "MIT",
+			"cms": "wordpress",
+			"core": "~7.1.3",
+			"name": "smededwards/portfolio",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 0,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "bedwind",
+			"repo": "https://github.com/Toms15/bedwind",
+			"sha": "b28e86be1c4f719654eb8fdd7ffe619084f53b59",
+			"shape": "project",
+			"wordpress": "~7.1.0",
+			"install": "composer, npm",
+			"assessment": "pending",
+			"licence": "MIT",
+			"cms": "wordpress",
+			"core": "~7.1.0",
+			"name": "Toms15/bedwind",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 0,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "sparkpress",
+			"repo": "https://github.com/sparkbox/sparkpress-wordpress-starter",
+			"sha": "1e55a60586cfcde13b3ff426a528f9f69a638533",
+			"shape": "project",
+			"wordpress": "6.4",
+			"install": "docker",
+			"assessment": "pending",
+			"licence": "GPL-3.0",
+			"cms": "wordpress",
+			"core": "6.4",
+			"name": "sparkbox/sparkpress-wordpress-starter",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 0,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "vip-go-skeleton",
+			"repo": "https://github.com/Automattic/vip-go-skeleton",
+			"sha": "05eb1b12fa9a3b64263f7f3bf60e39f24675c5bc",
+			"shape": "project",
+			"wordpress": "unknown",
+			"install": "composer (PHPCS only)",
+			"assessment": "pending",
+			"licence": "unknown",
+			"cms": "wordpress",
+			"core": "unknown",
+			"name": "Automattic/vip-go-skeleton",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 0,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "timber-starter-theme",
+			"repo": "https://github.com/timber/starter-theme",
+			"sha": "c3977b7522dfcc222bb73234606dcfbc4fc3166d",
+			"shape": "theme",
+			"wordpress": "unknown",
+			"install": "unzip",
+			"assessment": "pending",
+			"licence": "MIT",
+			"cms": "wordpress",
+			"core": "unknown",
+			"name": "timber/starter-theme",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 0,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "webredone-theme-redone",
+			"repo": "https://github.com/webredone/theme-redone",
+			"sha": "1b016b92c4593563c030e995870b9fb6d102cc6e",
+			"shape": "theme",
+			"wordpress": "unknown",
+			"install": "unknown",
+			"assessment": "pending",
+			"licence": "MIT",
+			"cms": "wordpress",
+			"core": "unknown",
+			"name": "webredone/theme-redone",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 0,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "themakercity",
+			"repo": "https://github.com/WenderHost/themakercity",
+			"sha": "dd9e60fc75d376ba0a2737bec9f77d743b983283",
+			"shape": "project",
+			"wordpress": "^7",
+			"install": "composer",
+			"assessment": "pending",
+			"licence": "MIT",
+			"cms": "wordpress",
+			"core": "^7",
+			"name": "WenderHost/themakercity",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 0,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "bedrock-demo-northwind",
+			"repo": "https://github.com/goranstosic/bedrock-demo",
+			"sha": "0b9fa94deebab31423904d4bace11e7028a5ea70",
+			"shape": "project",
+			"wordpress": "~7.1.5",
+			"install": "composer",
+			"assessment": "pending",
+			"licence": "NOASSERTION",
+			"cms": "wordpress",
+			"core": "~7.1.5",
+			"name": "goranstosic/bedrock-demo",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 0,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "universsensoriel-store",
+			"repo": "https://github.com/HassanNdam/universsensoriel",
+			"sha": "fc5b851b09f1558986b3f53f81fd1c3c8a682319",
+			"shape": "project",
+			"wordpress": "7.1.4",
+			"install": "composer",
+			"assessment": "pending",
+			"licence": "MIT",
+			"cms": "wordpress",
+			"core": "7.1.4",
+			"name": "HassanNdam/universsensoriel",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 0,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
 		}
 	]
 }

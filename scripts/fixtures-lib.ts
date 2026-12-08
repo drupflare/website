@@ -121,6 +121,28 @@ export function applyCertification<T extends FixtureRow>(
 	});
 }
 
+const TIER: Record<string, number> = { verified: 1, deployed: 2, certified: 3 };
+
+/**
+ * A fixture that reached Verified or Deployed keeps it: a run that passed once is not undone by a
+ * later snapshot that no longer lists it. The one fall allowed is Certified to Deployed.
+ */
+export function keepTier<T extends FixtureRow>(next: T[], before: FixtureRow[]): T[] {
+	const was = new Map(before.map((f) => [f.id, f]));
+	return next.map((f) => {
+		const p = was.get(f.id);
+		if (!p) return f;
+		const floor = p.state === 'certified' ? 'deployed' : p.state;
+		if ((TIER[f.state] ?? 0) >= (TIER[floor] ?? 0)) return f;
+		return {
+			...f,
+			state: floor,
+			deployedDate: f.deployedDate ?? p.deployedDate,
+			certification: f.certification ?? (p.state === 'certified' ? null : p.certification)
+		};
+	});
+}
+
 /** the counts a headline quotes; each is cumulative so a fixture moving up never lowers one */
 export function headline(s: Snapshot) {
 	const n = (states: string[]) => s.fixtures.filter((f) => states.includes(f.state)).length;

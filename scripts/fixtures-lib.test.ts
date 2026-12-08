@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import {
 	applyCertification,
 	drops,
+	keepTier,
 	loadStatus,
 	type Certification,
 	type FixtureRow,
@@ -156,5 +157,48 @@ describe('drops', () => {
 		const lost = drops(snap([fixture()]), snap([fixture({ state: 'pending', total: 0 })]));
 		expect(lost.some((l) => l.startsWith('fixture a: ran -> not run'))).toBe(true);
 		expect(lost.some((l) => l.startsWith('verifiedOrBetter'))).toBe(true);
+	});
+});
+
+describe('keepTier', () => {
+	const prev = (over: Partial<FixtureRow>) => [fixture(over)];
+
+	test('keeps a deployed fixture deployed when the snapshot no longer lists it', () => {
+		const out = keepTier(
+			[fixture({ state: 'verified', deployedDate: null })],
+			prev({
+				state: 'deployed',
+				deployedDate: '2026-11-24',
+				certification: { ...kept, state: 'deployed' }
+			})
+		);
+		expect(out[0]!.state).toBe('deployed');
+		expect(out[0]!.deployedDate).toBe('2026-11-24');
+		expect(out[0]!.certification?.state).toBe('deployed');
+	});
+
+	test('lets a certified fixture fall to deployed, and no further', () => {
+		const before = prev({ state: 'certified', deployedDate: '2026-11-24', certification: kept });
+		expect(keepTier([fixture({ state: 'deployed' })], before)[0]!.state).toBe('deployed');
+		expect(keepTier([fixture({ state: 'verified' })], before)[0]!.state).toBe('deployed');
+		expect(keepTier([fixture({ state: 'partial' })], before)[0]!.state).toBe('deployed');
+	});
+
+	test('keeps a verified fixture verified, and never lowers a rise', () => {
+		expect(keepTier([fixture({ state: 'partial' })], prev({ state: 'verified' }))[0]!.state).toBe(
+			'verified'
+		);
+		expect(keepTier([fixture({ state: 'deployed' })], prev({ state: 'verified' }))[0]!.state).toBe(
+			'deployed'
+		);
+	});
+
+	test('leaves a partial or pending fixture and a new one alone', () => {
+		expect(keepTier([fixture({ state: 'pending' })], prev({ state: 'partial' }))[0]!.state).toBe(
+			'pending'
+		);
+		expect(keepTier([fixture({ id: 'new', state: 'pending' })], prev({}))[0]!.state).toBe(
+			'pending'
+		);
 	});
 });

@@ -1,6 +1,13 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { applyCertification, drops, headline, loadStatus, type Snapshot } from './fixtures-lib';
+import {
+	applyCertification,
+	drops,
+	headline,
+	keepTier,
+	loadStatus,
+	type Snapshot
+} from './fixtures-lib';
 
 /**
  * Snapshots the worker's module census, fixture corpus and lane results into `src/data/fixtures.json`.
@@ -33,6 +40,9 @@ type Corpus = {
 		credential?: string;
 	}[];
 };
+type WordPressCorpus = {
+	repos: { id: string; repo: string; sha: string; shape: string; wordpress: string }[];
+};
 type Results = {
 	repos: Record<
 		string,
@@ -40,6 +50,8 @@ type Results = {
 			sha: string;
 			date: string;
 			run: string;
+			/** a caveat the lane wants kept beside the result */
+			note?: string;
 			rows: Record<string, { state: string; note?: string }>;
 			enabled?: string[];
 			/** the same rows driven against a deployed Worker, kept beside the local run */
@@ -47,6 +59,7 @@ type Results = {
 				sha: string;
 				date: string;
 				plan: string;
+				note?: string;
 				rows: Record<string, { state: string; note?: string }>;
 			};
 			/** composer packages of a Drupal type the lane delivered, any vendor */
@@ -69,6 +82,7 @@ const sentence = (note: string) => {
 const census = read<Census>(join(WORKER, 'config', 'modules.yml'));
 if (!census) throw new Error(`no module census at ${WORKER}/config/modules.yml`);
 const corpus = read<Corpus>(join(WORKER, 'config', 'corpus.yml'));
+const wordpress = read<WordPressCorpus>(join(WORKER, 'config', 'wp-corpus.yml'));
 const resultsPath = join(WORKER, 'docs', 'compatibility.json');
 const results: Results | null = existsSync(resultsPath)
 	? JSON.parse(readFileSync(resultsPath, 'utf8'))
@@ -142,6 +156,11 @@ const PLAIN: [RegExp, (m: RegExpMatchArray) => string][] = [
 			`The ${m[1]} project's own installer failed in the test rig, before anything reached Drupflare`
 	],
 	[
+		/^native install of Drupal \d+ (\S+) failed/,
+		(m) =>
+			`The ${m[1]} codebase's own installer failed in the test rig, before anything reached Drupflare`
+	],
+	[
 		/^native install of profile (\S+)/,
 		(m) =>
 			`The ${m[1]} distribution's own installer failed in the test rig, before anything reached Drupflare`
@@ -162,12 +181,12 @@ const reason = (note = '') => {
 		const m = flat.match(re);
 		if (m) return say(m);
 	}
-	const t = note
+	return note
+		.replace(/<[^>]*>/g, '')
 		.replace(/\s+/g, ' ')
 		.split(/[;|{]/)[0]!
 		.replace(/^blocked by install: /, '')
 		.trim();
-	return t.length > 140 ? `${t.slice(0, 137)}...` : t;
 };
 
 // capabilities that failed, grouped by the reason the lane gave, so a shared cause reads once
@@ -193,12 +212,22 @@ const fixtures = (corpus?.repos ?? []).map((r) => {
 	// such a codebase is judged by its anachron run when one exists for the same commit
 	const withAnachron = anachronResults?.repos[r.id];
 	const viaAnachron =
-		refusedCore &&
+		(refusedCore || own.length === 0) &&
 		withAnachron !== undefined &&
 		withAnachron.sha === r.sha &&
 		Object.keys(withAnachron.rows).length > 0;
 	const run = viaAnachron ? withAnachron : base;
-	const entries = viaAnachron ? Object.entries(withAnachron.rows) : own;
+	const localEntries = viaAnachron ? Object.entries(withAnachron.rows) : own;
+	// a codebase judged by its anachron record follows that record's deployed run when it is newer
+	// than the local one; it is Deployed only when all 13 passed
+	const deployedRun = run?.deployed && run.deployed.sha === r.sha ? run.deployed : null;
+	const newer =
+		viaAnachron &&
+		deployedRun !== null &&
+		run !== undefined &&
+		Object.keys(deployedRun.rows).length === 13 &&
+		deployedRun.date > run.date;
+	const entries = newer ? Object.entries(deployedRun!.rows) : localEntries;
 	const recorded = entries.map(([, row]) => row);
 	const rows = recorded.map((row) => row.state);
 	const upgrade = refusedCore && !viaAnachron;
@@ -220,12 +249,11 @@ const fixtures = (corpus?.repos ?? []).map((r) => {
 	const notRun =
 		recorded.length > 0 &&
 		recorded.every((row) =>
-			/^(?:blocked by install: )?(?:install profile \S+ needs a fresh Drupal install|native install of (?:profile|project))/.test(
+			/^(?:blocked by install: )?(?:install profile \S+ needs a fresh Drupal install|native install of (?:profile|project|Drupal \d+ \S+))/.test(
 				row.note ?? ''
 			)
 		);
 	const count = (states: string[]) => rows.filter((s) => states.includes(s)).length;
-	const deployedRun = run?.deployed && run.deployed.sha === r.sha ? run.deployed : null;
 	const deployed =
 		deployedRun !== null &&
 		Object.keys(deployedRun.rows).length === 13 &&
@@ -234,11 +262,12 @@ const fixtures = (corpus?.repos ?? []).map((r) => {
 		id: r.id,
 		repo: r.repo,
 		name: r.repo.replace('https://github.com/', ''),
+		cms: 'drupal',
 		sha: r.sha,
 		shape: r.shape,
 		core: r.core,
 		credential: r.credential ?? null,
-		date: rows.length ? run!.date : null,
+		date: rows.length ? (newer ? deployedRun!.date : run!.date) : null,
 		passed: count([...passing]),
 		degraded: count(['degraded']),
 		unsupported: count(['unsupported']),
@@ -250,6 +279,7 @@ const fixtures = (corpus?.repos ?? []).map((r) => {
 		deployedPlan: deployed ? deployedRun!.plan : null,
 		anachron: viaAnachron,
 		baseOnly,
+		note: ((newer ? deployedRun?.note : undefined) ?? run?.note) || null,
 		blockedCause: notRun
 			? (recorded[0]?.note ?? '').replace(/^blocked by install: /, '').slice(0, 300)
 			: null,
@@ -267,6 +297,37 @@ const fixtures = (corpus?.repos ?? []).map((r) => {
 							: 'partial'
 	};
 });
+
+// WordPress codebases are pinned and not yet run, so they list as pending
+const pending = (f: {
+	id: string;
+	repo: string;
+	cms: string;
+	sha: string;
+	shape: string;
+	core: string;
+}) => ({
+	...f,
+	name: f.repo.replace('https://github.com/', ''),
+	credential: null,
+	date: null,
+	passed: 0,
+	degraded: 0,
+	unsupported: 0,
+	unknown: 0,
+	total: 0,
+	tested: [] as string[],
+	missing: [] as { caps: string[]; reason: string }[],
+	deployedDate: null,
+	deployedPlan: null,
+	anachron: false,
+	baseOnly: false,
+	blockedCause: null,
+	state: 'pending'
+});
+for (const r of wordpress?.repos ?? []) {
+	fixtures.push(pending({ ...r, cms: 'wordpress', core: r.wordpress }));
+}
 
 // evidence that a module runs in a real codebase, which is not the module's own enable-and-assert
 // verification, so it is shown beside the state rather than changing it. A package or custom module
@@ -331,6 +392,21 @@ for (const [key, m] of byKey) {
 		arms.get(key)?.has('anachron') === true &&
 		!arms.get(key)?.has('main');
 }
+// the one WordPress plugin a lane has run, on a stock site, once
+const classicEditor: Module = {
+	name: 'classic-editor',
+	package: 'wordpress/classic-editor',
+	cms: 'wordpress',
+	state: 'verified',
+	verified:
+		'Installed from the pinned registry at 1.7.0, activated in a browser, updated to 1.6.7 and rolled back, in a local `wrangler dev` run, once. Not asserted: what the plugin does once active, or any other release.',
+	shipping: false,
+	custom: false,
+	anachron: false,
+	link: 'https://wordpress.org/plugins/classic-editor/',
+	runsIn: []
+};
+byKey.set(classicEditor.package, classicEditor);
 modules.splice(
 	0,
 	modules.length,
@@ -351,7 +427,12 @@ const certified = applyCertification(
 );
 // #endregion
 
-const next = { generated: new Date().toISOString().slice(0, 10), modules, fixtures: certified };
+// a fixture that reached Verified or Deployed keeps it; only Certified may fall, and to Deployed
+const next = {
+	generated: new Date().toISOString().slice(0, 10),
+	modules,
+	fixtures: keepTier(certified, previous?.fixtures ?? [])
+};
 const fell = previous ? drops(previous, next) : [];
 if (fell.length) {
 	console.error(`a headline count would fall:\n  ${fell.join('\n  ')}`);

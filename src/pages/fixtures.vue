@@ -19,66 +19,63 @@
 
 		<section class="border-default mt-12 border-t pt-10">
 			<div class="flex flex-wrap items-center justify-between gap-3">
-				<h2 class="text-highlighted text-2xl font-black">🧩 Contrib Modules</h2>
+				<h2 class="text-highlighted text-2xl font-black">🧩 Add-ons</h2>
 				<UButton
 					color="neutral"
 					variant="ghost"
 					size="lg"
 					class="min-h-11"
-					:aria-expanded="showModules"
-					aria-controls="module-list"
-					:trailing-icon="showModules ? 'i-lucide-chevron-up' : 'i-lucide-chevron-down'"
-					:label="showModules ? 'Hide List' : 'Show List'"
-					@click="showModules = !showModules"
+					:aria-expanded="showAddons"
+					aria-controls="addon-results"
+					:trailing-icon="showAddons ? 'i-lucide-chevron-up' : 'i-lucide-chevron-down'"
+					:label="showAddons ? 'Hide Results' : 'Show Results'"
+					@click="showAddons = !showAddons"
 				/>
 			</div>
 			<p class="text-muted mt-2 text-sm">
-				<span class="text-highlighted font-semibold">{{ formatCount(testedModules) }}</span> modules
-				tested, including {{ formatCount(testedContrib) }} contrib;
-				{{ formatCount(verifiedModules) }} verified, {{ formatCount(untestedModules) }} untested.
-				Tested means verified, or part of a codebase the lanes tried, whether or not it worked.
-				{{ formatCount(anachronModules) }} ran only through anachron, the legacy backend behavior.
+				<span class="text-highlighted font-semibold">{{ formatCount(testedAddons) }}</span> of
+				{{ formatCount(addons.length) }} tested, {{ formatCount(verifiedAddons) }} verified.
 			</p>
-			<div
-				v-show="showModules"
-				id="module-list"
-			>
-				<div class="mt-5 flex flex-col gap-3">
-					<UInput
-						v-model="query"
-						icon="i-lucide-search"
-						size="xl"
-						placeholder="Search by name or package"
-						aria-label="Search Modules"
-						class="w-full"
+			<div class="mt-5 flex flex-col gap-3">
+				<UInput
+					v-model="query"
+					icon="i-lucide-search"
+					size="xl"
+					placeholder="Search add-ons by name or package"
+					aria-label="Search Add-ons"
+					class="w-full"
+				/>
+				<div
+					class="flex flex-wrap gap-2"
+					role="group"
+					aria-label="Filter Add-ons"
+				>
+					<UButton
+						v-for="f in addonFilters"
+						:key="f.key"
+						:color="addonFilter === f.key ? 'primary' : 'neutral'"
+						:variant="addonFilter === f.key ? 'solid' : 'outline'"
+						size="lg"
+						class="min-h-11"
+						:aria-pressed="addonFilter === f.key"
+						:label="`${f.label} ${formatCount(f.count)}`"
+						@click="addonFilter = f.key"
 					/>
-					<div
-						class="flex flex-wrap gap-2"
-						role="group"
-						aria-label="Filter Modules"
-					>
-						<UButton
-							v-for="f in moduleFilters"
-							:key="f.key"
-							:color="filter === f.key ? 'primary' : 'neutral'"
-							:variant="filter === f.key ? 'solid' : 'outline'"
-							size="lg"
-							class="min-h-11"
-							:aria-pressed="filter === f.key"
-							:label="`${f.label} ${formatCount(f.count)}`"
-							@click="filter = f.key"
-						/>
-					</div>
-					<p
-						class="text-muted text-sm"
-						aria-live="polite"
-					>
-						{{ formatCount(shownModules.length) }} of {{ formatCount(modules.length) }} modules
-					</p>
 				</div>
+			</div>
+			<div
+				v-show="showAddons"
+				id="addon-results"
+			>
+				<p
+					class="text-muted mt-3 text-sm"
+					aria-live="polite"
+				>
+					{{ formatCount(shownAddons.length) }} of {{ formatCount(addons.length) }} add-ons
+				</p>
 				<ul class="mt-3 grid items-start gap-2 sm:grid-cols-2 lg:grid-cols-3">
 					<li
-						v-for="m in shownModules"
+						v-for="m in shownAddons"
 						:key="m.package"
 						class="min-w-0"
 					>
@@ -100,7 +97,7 @@
 										>{{ m.name }}</a
 									>
 									<span class="mt-1 flex flex-wrap items-center gap-1">
-										<DrupalBadge v-if="m.cms === 'drupal'" />
+										<CmsBadge :cms="m.cms" />
 										<AnachronBadge v-if="m.anachron" />
 										<UBadge
 											v-if="m.shipping"
@@ -146,7 +143,7 @@
 								>
 								on {{ hostOf(m.link) }}
 							</p>
-							<p class="text-muted px-4 pb-4 text-sm leading-relaxed">
+							<p class="text-muted px-4 pb-4 text-sm leading-relaxed wrap-anywhere">
 								<template v-if="m.verified">
 									<template
 										v-for="(part, i) in m.verified.split('`')"
@@ -161,46 +158,33 @@
 									</template>
 								</template>
 								<template v-else-if="m.status === 'tested'"
-									>Part of a codebase the lanes tried, whether or not that codebase worked. It has
-									no enable-and-assert run of its own.</template
+									>Ran inside a codebase the lanes tried. No run of its own.</template
 								>
-								<template v-else>No enable-and-assert run yet.</template>
+								<template v-else>No run yet.</template>
 								<template v-if="m.runsIn.length"> Tried in {{ m.runsIn.join(', ') }}.</template>
 							</p>
 						</details>
 					</li>
 				</ul>
 				<p
-					v-if="!shownModules.length"
+					v-if="!shownAddons.length"
 					class="text-muted mt-6 text-center text-sm"
 				>
-					No modules match.
+					No add-ons match.
 				</p>
 			</div>
 		</section>
 
 		<section class="border-default mt-12 border-t pt-10">
 			<div class="flex flex-wrap items-baseline justify-between gap-3">
-				<h2 class="text-highlighted text-2xl font-black">🏛️ Production Codebases</h2>
+				<h2 class="text-highlighted text-2xl font-black">🏛️ Codebases</h2>
 				<p class="text-muted text-sm">
 					<span class="text-primary font-semibold">{{ formatCount(verifiedFixtures) }}</span> of
 					{{ formatCount(fixtures.length) }} verified<template v-if="deployedFixtures"
-						>, {{ formatCount(deployedFixtures) }} of them deployed</template
+						>, {{ formatCount(deployedFixtures) }} deployed</template
 					><template v-if="certifiedFixtures"
-						>, {{ formatCount(certifiedFixtures) }} of them certified</template
-					>, {{ formatCount(partialFixtures) }} partially verified,
-					{{ ranFixtures === fixtures.length ? 'all ran' : `${formatCount(ranFixtures)} ran` }},
-					snapshot
-					{{ data.generated }}
-				</p>
-			</div>
-			<div class="text-muted mt-3 max-w-3xl text-sm leading-relaxed">
-				<p>
-					Each codebase is scored on 13 capabilities. Verified means all 13 passed on the Drupflare
-					runtime in a local <code>wrangler dev</code>; Deployed means they also passed against a
-					Worker deployed to a Cloudflare account. A partial badge is red when it misses one on the
-					critical path (install, container build, rendering, or form submit) and amber when every
-					missing one is something a production site can still be viable without.
+						>, {{ formatCount(certifiedFixtures) }} certified</template
+					>. Snapshot {{ data.generated }}.
 				</p>
 			</div>
 			<UButton
@@ -209,23 +193,18 @@
 				size="lg"
 				class="mt-2 min-h-11"
 				trailing-icon="i-lucide-arrow-up-right"
-				label="Read More"
+				label="How Codebases Are Scored"
 				@click="showMore = true"
 			/>
 			<UModal
 				v-model:open="showMore"
 				title="How Codebases Are Scored"
-				description="Which missing capabilities matter, and how each codebase reaches the site."
+				description="Thirteen capabilities, each recorded as it happened."
 				:ui="{ content: 'max-w-2xl' }"
 			>
 				<template #body>
 					<div class="text-muted text-sm leading-relaxed">
-						<p>
-							Incompatible with editorial workloads, viable for a site that is not one. An editorial
-							site is one where anyone creates, edits or deletes content through Drupal in
-							production, however rarely; a site whose content only changes through a deploy
-							(drangler, config or a migration) is not one.
-						</p>
+						<p>A site that edits content in production needs these:</p>
 						<ul class="mt-1 list-disc space-y-1 pl-5">
 							<li
 								v-for="c in editorial"
@@ -235,7 +214,7 @@
 								>: {{ c.why }}
 							</li>
 						</ul>
-						<p class="mt-3">Viable without on any site:</p>
+						<p class="mt-3">Any site can run without these:</p>
 						<ul class="mt-1 list-disc space-y-1 pl-5">
 							<li
 								v-for="c in optional"
@@ -245,42 +224,10 @@
 								>: {{ c.why }}
 							</li>
 						</ul>
-					</div>
-					<div class="text-muted mt-4 max-w-3xl text-sm leading-relaxed">
-						<p>How each codebase reaches the site, on a local Drupflare worker:</p>
-						<ul class="mt-1 list-disc space-y-1 pl-5">
-							<li>
-								<span class="text-highlighted font-medium">Modules and module suites</span>: the
-								packages they require come from drupal.org or Packagist through the
-								<code class="bg-muted rounded px-1 font-mono text-xs">/install</code> route that
-								<code class="bg-muted rounded px-1 font-mono text-xs">drangler modify require</code>
-								uses, the repository's own modules go up with
-								<code class="bg-muted rounded px-1 font-mono text-xs">drangler modify upload</code>,
-								and Drupal's installer turns them on.
-							</li>
-							<li>
-								<span class="text-highlighted font-medium">Distributions and projects</span>:
-								installed natively in Docker the way a server would run them (composer, then
-								<code class="bg-muted rounded px-1 font-mono text-xs">drush site:install</code> with
-								the project's own recipes or install options). The database moves in with
-								<code class="bg-muted rounded px-1 font-mono text-xs">drangler migrate install</code
-								>, the site is claimed, the packages in its lock file come from the registry, and
-								the profile and custom code go up with
-								<code class="bg-muted rounded px-1 font-mono text-xs">drangler modify upload</code>.
-								This is the bring-your-own-site path in the
-								<NuxtLink
-									to="/how-to#bring-your-own-site"
-									class="text-highlighted underline underline-offset-4"
-									>How-To</NuxtLink
-								>.
-							</li>
-							<li>
-								<span class="text-highlighted font-medium">Legacy codebases</span>: a codebase
-								written for Drupal 10 or earlier runs with anachron, the legacy compatibility layer,
-								and its badge counts the capabilities that passed (Unsupported when none did). One
-								that has not been run that way is labelled Needs Upgrade to 11 and is not driven.
-							</li>
-						</ul>
+						<p class="mt-3">
+							A partial badge is amber when everything missing is on those lists, and red when
+							install, container build, rendering or form submit is missing.
+						</p>
 					</div>
 				</template>
 			</UModal>
@@ -289,14 +236,14 @@
 					v-model="fixtureQuery"
 					icon="i-lucide-search"
 					size="xl"
-					placeholder="Search by name, shape, core or commit"
+					placeholder="Search by name, shape, version or commit"
 					aria-label="Search Codebases"
 					class="w-full"
 				/>
 				<div
 					class="flex flex-wrap gap-2"
 					role="group"
-					aria-label="Filter Codebases"
+					aria-label="Filter Codebases By Status"
 				>
 					<UButton
 						v-for="f in fixtureFilters"
@@ -308,6 +255,24 @@
 						:aria-pressed="fixtureFilter === f.key"
 						:label="`${f.label} ${formatCount(f.count)}`"
 						@click="fixtureFilter = f.key"
+					/>
+				</div>
+				<div
+					class="flex flex-wrap items-center gap-2"
+					role="group"
+					aria-label="Filter Codebases By Tag"
+				>
+					<span class="text-muted text-sm">Tags</span>
+					<UButton
+						v-for="t in tagFilters"
+						:key="t.key"
+						:color="tagFilter === t.key ? 'primary' : 'neutral'"
+						:variant="tagFilter === t.key ? 'solid' : 'outline'"
+						size="md"
+						class="min-h-11"
+						:aria-pressed="tagFilter === t.key"
+						:label="`${t.label} ${formatCount(t.count)}`"
+						@click="tagFilter = tagFilter === t.key ? '' : t.key"
 					/>
 				</div>
 				<p
@@ -326,7 +291,7 @@
 						<tr>
 							<th class="text-highlighted px-4 py-3 font-semibold">Codebase</th>
 							<th class="text-highlighted px-4 py-3 font-semibold">Shape</th>
-							<th class="text-highlighted px-4 py-3 font-semibold">Core</th>
+							<th class="text-highlighted px-4 py-3 font-semibold">Version</th>
 							<th class="text-highlighted px-4 py-3 font-semibold">Commit</th>
 							<th class="text-highlighted px-4 py-3 font-semibold">Status</th>
 						</tr>
@@ -357,6 +322,10 @@
 										class="text-highlighted font-medium underline-offset-4 hover:underline"
 										>{{ f.name }}</a
 									>
+									<div class="mt-1 flex flex-wrap gap-1">
+										<CmsBadge :cms="f.cms" />
+										<AnachronBadge v-if="f.anachron" />
+									</div>
 								</td>
 								<td class="text-muted px-4 py-3 capitalize">{{ f.shape }}</td>
 								<td class="text-muted px-4 py-3 font-mono text-xs">{{ f.core }}</td>
@@ -371,48 +340,50 @@
 								</td>
 								<td class="px-4 py-3">
 									<div class="flex flex-wrap items-center gap-1.5">
-										<UTooltip
-											:disabled="
-												f.tested.length + f.missing.length === 0 && !f.credential && !f.certified
-											"
-											:content="{ side: 'left' }"
-											:ui="{ content: 'h-auto max-w-80 py-2' }"
+										<UPopover
+											v-if="hasDetail(f)"
+											:content="{ side: 'left', align: 'start' }"
+											:ui="{
+												content:
+													'max-h-80 w-80 max-w-[calc(100vw-2rem)] overflow-y-auto p-3 whitespace-normal'
+											}"
 										>
-											<UBadge
-												:color="statusColor(f)"
-												variant="subtle"
-												size="sm"
-												tabindex="0"
-												:leading-icon="f.certified ? 'i-lucide-award' : undefined"
-												:ui="f.certified ? { base: 'bg-certified/10 text-certified' } : undefined"
-												class="cursor-help"
-												>{{ statusLabel(f) }}</UBadge
+											<button
+												type="button"
+												class="cursor-pointer rounded-md"
+												:aria-label="`Details for ${f.name}`"
 											>
+												<UBadge
+													:color="statusColor(f)"
+													variant="subtle"
+													size="sm"
+													:leading-icon="f.certified ? 'i-lucide-award' : undefined"
+													:ui="f.certified ? { base: 'bg-certified/10 text-certified' } : undefined"
+													>{{ statusLabel(f) }}</UBadge
+												>
+											</button>
 											<template #content>
-												<div class="space-y-1.5 text-xs leading-snug whitespace-normal">
-													<p v-if="f.state === 'deployed'">
-														Passed on a real Worker deployed to a Cloudflare account, after passing
-														in a local <code>wrangler dev</code>.
+												<div class="space-y-1.5 text-xs leading-snug wrap-anywhere">
+													<p v-if="f.certified">
+														Three deployed runs in a row passed every capability on the pinned
+														commit, on the {{ f.run?.plan }} plan. Last run
+														{{ formatRunTime(f.run?.at, f.run?.date ?? '')
+														}}{{ runSource(f.run) ? `, ${runSource(f.run)}` : '' }}. Every fixture
+														is rerun within {{ f.interval }} days.
+													</p>
+													<p v-else-if="f.state === 'deployed'">
+														Passed on a Worker deployed to a Cloudflare account.
 													</p>
 													<p v-else-if="f.state === 'verified'">
 														Passed in a local <code>wrangler dev</code>. Not yet run on a deployed
 														Worker.
 													</p>
-													<p v-if="f.certified">
-														Certified. Three deployed runs in a row passed every capability on the
-														pinned commit, on the {{ f.run?.plan }} plan. It holds while three of
-														the newest four runs passed and the newest one did; with no passing run
-														it expires on {{ f.run?.expires }}. Last run
-														{{ formatRunTime(f.run?.at, f.run?.date ?? '')
-														}}{{ runSource(f.run) ? `, ${runSource(f.run)}` : '' }}. Every fixture
-														is rerun within {{ f.interval }} days.
-													</p>
 													<p v-if="f.anachron">
-														Run with anachron, which loads code written for an older core on Drupal
-														11.
+														Run with anachron, which loads code written for an older core.
 													</p>
+													<p v-if="f.note">{{ f.note }}</p>
 													<p v-if="f.baseOnly">
-														None of this codebase's modules were enabled in the run, so these
+														None of this codebase's add-ons were enabled in the run, so these
 														results describe the base site.
 													</p>
 													<p v-if="f.tested.length">
@@ -430,14 +401,20 @@
 													</p>
 													<p v-if="f.credential">
 														<span class="text-highlighted font-semibold">*</span>
-														Needs read access to {{ f.credential }}. A site owner with that access
-														passes it to <code>drangler build --project</code> in
-														<code>auth.json</code>, which is the supported route. The test rig has
-														no such credential, so it was not run here.
+														Needs read access to {{ f.credential }}, passed to
+														<code>drangler build --project</code> in <code>auth.json</code>. The
+														test rig has no such credential.
 													</p>
 												</div>
 											</template>
-										</UTooltip>
+										</UPopover>
+										<UBadge
+											v-else
+											:color="statusColor(f)"
+											variant="subtle"
+											size="sm"
+											>{{ statusLabel(f) }}</UBadge
+										>
 										<UTooltip
 											v-if="f.certified && f.run?.plan === 'paid'"
 											text="Certified on the paid plan. A pass on paid does not count toward free."
@@ -453,7 +430,6 @@
 												>Paid</UBadge
 											>
 										</UTooltip>
-										<AnachronBadge v-if="f.anachron" />
 									</div>
 									<p
 										v-if="f.failing.length"
@@ -482,7 +458,7 @@ import data from '~/data/fixtures.json';
 
 const page = await usePageContent('/fixtures');
 
-// verified, then partial (most capabilities first), needs upgrade, unsupported, pending
+// certified, deployed, verified, partial (most capabilities first), blocked, pending
 const rank = (f: (typeof data.fixtures)[number]) =>
 	f.state === 'certified'
 		? -2
@@ -492,16 +468,14 @@ const rank = (f: (typeof data.fixtures)[number]) =>
 				? 0
 				: f.state === 'partial' && f.passed > 0
 					? 1
-					: f.state === 'needs-upgrade'
+					: f.state === 'partial'
 						? 2
-						: f.state === 'partial'
+						: f.state === 'blocked' || f.state === 'needs-upgrade'
 							? 3
-							: f.state === 'blocked'
-								? 4
-								: 5;
+							: 4;
 const fixtures = [...data.fixtures].sort((a, b) => rank(a) - rank(b) || b.passed - a.passed);
 type Status = 'verified' | 'tested' | 'untested';
-const modules = data.modules.map((m) => ({
+const addons = data.modules.map((m) => ({
 	...m,
 	status: (m.state === 'verified'
 		? 'verified'
@@ -509,13 +483,18 @@ const modules = data.modules.map((m) => ({
 			? 'tested'
 			: 'untested') as Status
 }));
-const verifiedModules = modules.filter((m) => m.status === 'verified').length;
-const testedModules = modules.filter((m) => m.status !== 'untested').length;
-const testedContrib = modules.filter((m) => !m.custom && m.status !== 'untested').length;
-const untestedModules = modules.length - testedModules;
+const verifiedAddons = addons.filter((m) => m.status === 'verified').length;
+const testedAddons = addons.filter((m) => m.status !== 'untested').length;
+const untestedAddons = addons.length - testedAddons;
 
 const hostOf = (link: string) =>
-	link.includes('drupal.org') ? 'drupal.org' : link.includes('github.com') ? 'GitHub' : 'Packagist';
+	link.includes('drupal.org')
+		? 'drupal.org'
+		: link.includes('wordpress.org')
+			? 'wordpress.org'
+			: link.includes('github.com')
+				? 'GitHub'
+				: 'Packagist';
 const stateLabel: Record<Status, string> = {
 	verified: 'Verified',
 	tested: 'Tested',
@@ -531,37 +510,51 @@ const stateText: Record<Status, string> = {
 	tested: 'text-neutral-900 dark:text-white',
 	untested: 'text-dimmed'
 };
-const anachronModules = modules.filter((m) => m.anachron).length;
-const moduleFilters = [
-	{ key: 'all', label: 'All', count: modules.length },
-	{ key: 'verified', label: 'Verified', count: verifiedModules },
-	{ key: 'tested', label: 'Tested', count: modules.filter((m) => m.status === 'tested').length },
-	{ key: 'untested', label: 'Untested', count: untestedModules },
-	{ key: 'anachron', label: 'Anachron', count: anachronModules },
-	{ key: 'drupal', label: 'Drupal', count: modules.filter((m) => m.cms === 'drupal').length },
-	{ key: 'codebase', label: 'In a Codebase', count: modules.filter((m) => m.runsIn.length).length },
-	{ key: 'custom', label: 'Custom', count: modules.filter((m) => m.custom).length }
-];
-const showModules = ref(false);
+const cmsLabels: Record<string, string> = {
+	drupal: 'Drupal',
+	wordpress: 'WordPress',
+	joomla: 'Joomla'
+};
+const addonFilters = [
+	{ key: 'all', label: 'All', count: addons.length },
+	{ key: 'verified', label: 'Verified', count: verifiedAddons },
+	{ key: 'tested', label: 'Tested', count: addons.filter((m) => m.status === 'tested').length },
+	{ key: 'untested', label: 'Untested', count: untestedAddons },
+	...Object.entries(cmsLabels).map(([key, label]) => ({
+		key,
+		label,
+		count: addons.filter((m) => m.cms === key).length
+	})),
+	{ key: 'anachron', label: 'Anachron', count: addons.filter((m) => m.anachron).length },
+	{ key: 'codebase', label: 'In a Codebase', count: addons.filter((m) => m.runsIn.length).length },
+	{ key: 'custom', label: 'Custom', count: addons.filter((m) => m.custom).length }
+].filter((f) => f.key === 'all' || f.count > 0);
+
 const showMore = ref(false);
+const showAddons = ref(false);
 const fixtureQuery = ref('');
 const fixtureFilter = ref('all');
-const filter = ref('all');
+const tagFilter = ref('');
+const addonFilter = ref('all');
 const query = ref('');
-const shownModules = computed(() => {
+// the results stay hidden until asked for, and a search or a filter asks for them
+watch([query, addonFilter], ([q, f]) => {
+	if (q.trim() || f !== 'all') showAddons.value = true;
+});
+const shownAddons = computed(() => {
 	const q = query.value.trim().toLowerCase();
-	return modules.filter(
+	return addons.filter(
 		(m) =>
-			(filter.value === 'all' ||
-				(filter.value === 'codebase'
+			(addonFilter.value === 'all' ||
+				(addonFilter.value === 'codebase'
 					? m.runsIn.length > 0
-					: filter.value === 'custom'
+					: addonFilter.value === 'custom'
 						? m.custom
-						: filter.value === 'anachron'
+						: addonFilter.value === 'anachron'
 							? m.anachron
-							: filter.value === 'drupal'
-								? m.cms === 'drupal'
-								: m.status === filter.value)) &&
+							: addonFilter.value in cmsLabels
+								? m.cms === addonFilter.value
+								: m.status === addonFilter.value)) &&
 			(!q || m.name.toLowerCase().includes(q) || m.package.toLowerCase().includes(q))
 	);
 });
@@ -614,23 +607,25 @@ const live = computed<Row[]>(() => {
 });
 const runSource = (run?: Entry) =>
 	run?.source === 'manual' ? 'run by hand' : run?.source === 'scheduled' ? 'scheduled run' : '';
+// a codebase is in exactly one status group; the CMS and anachron are tags, not groups
 const groupLabels: Record<string, string> = {
 	certified: 'Certified',
 	deployed: 'Deployed',
 	verified: 'Verified',
 	partial: 'Partial',
-	'needs-upgrade': 'Needs Upgrade',
 	blocked: 'Blocked',
-	pending: 'Pending',
-	drupal7: 'Drupal 7'
+	pending: 'Pending'
 };
 const groupOf = (f: Row) =>
-	f.certified ? 'certified' : f.core.startsWith('7.') ? 'drupal7' : f.state;
+	f.certified ? 'certified' : f.state === 'needs-upgrade' ? 'blocked' : f.state;
+const hasTag = (f: Row, tag: string) => (tag === 'anachron' ? f.anachron : f.cms === tag);
 const matchesQuery = (f: Row) => {
 	const q = fixtureQuery.value.trim().toLowerCase();
 	return (
 		!q ||
-		[f.name, f.id, f.shape, f.core, f.sha, statusLabel(f)].some((v) => v.toLowerCase().includes(q))
+		[f.name, f.id, f.shape, f.core, f.sha, statusLabel(f), cmsLabels[f.cms] ?? f.cms].some((v) =>
+			v.toLowerCase().includes(q)
+		)
 	);
 };
 const groups = computed(() =>
@@ -642,6 +637,7 @@ const groups = computed(() =>
 				(f) =>
 					groupOf(f) === key &&
 					(fixtureFilter.value === 'all' || fixtureFilter.value === key) &&
+					(!tagFilter.value || hasTag(f, tagFilter.value)) &&
 					matchesQuery(f)
 			)
 		}))
@@ -658,6 +654,16 @@ const fixtureFilters = computed(() => [
 		}))
 		.filter((f) => f.count)
 ]);
+const tagFilters = computed(() =>
+	[
+		...Object.entries(cmsLabels).map(([key, label]) => ({
+			key,
+			label,
+			count: live.value.filter((f) => hasTag(f, key)).length
+		})),
+		{ key: 'anachron', label: 'Anachron', count: live.value.filter((f) => f.anachron).length }
+	].filter((t) => t.count)
+);
 const certifiedFixtures = computed(() => live.value.filter((f) => f.certified).length);
 const deployedFixtures = computed(
 	() => live.value.filter((f) => f.state === 'deployed' || f.certified).length
@@ -665,10 +671,6 @@ const deployedFixtures = computed(
 const verifiedFixtures = computed(
 	() => live.value.filter((f) => f.state === 'verified').length + deployedFixtures.value
 );
-const partialFixtures = fixtures.filter((f) => f.state === 'partial' && f.passed > 0).length;
-const ranFixtures = fixtures.filter(
-	(f) => (f.total > 0 && f.state !== 'pending') || (f as { certification?: unknown }).certification
-).length;
 
 // needed by a site that edits content in production; one that does not is viable without them
 const editorial = [
@@ -693,7 +695,7 @@ const optional = [
 	{
 		key: 'cache rebuild',
 		label: 'Cache rebuild',
-		why: "the admin's Clear All Caches button. Drupflare invalidates cached pages through Drupal's cache tags when content or configuration changes."
+		why: "the admin's clear-caches button. Drupflare invalidates cached pages itself when content or configuration changes."
 	},
 	{
 		key: 'outbound http',
@@ -703,7 +705,7 @@ const optional = [
 	{
 		key: 'update',
 		label: 'Update',
-		why: 'serving does not need it; upgrading modules safely does.'
+		why: 'serving does not need it; upgrading add-ons safely does.'
 	},
 	{
 		key: 'config import',
@@ -712,12 +714,14 @@ const optional = [
 	},
 	{
 		key: 'module workflow',
-		label: 'Module workflow',
-		why: 'drangler can enable modules instead of the admin UI.'
+		label: 'Add-on workflow',
+		why: 'drangler can enable add-ons instead of the admin UI.'
 	}
 ];
 const optionalKeys = new Set([...editorial, ...optional].map((c) => c.key));
 const critical = (f: Row) => f.missing.some((m) => m.caps.some((c) => !optionalKeys.has(c)));
+const hasDetail = (f: Row) =>
+	f.tested.length + f.missing.length > 0 || !!f.credential || !!f.note || f.certified || f.anachron;
 
 const statusColor = (f: Row) =>
 	f.certified
@@ -726,15 +730,13 @@ const statusColor = (f: Row) =>
 			? 'success'
 			: f.state === 'verified'
 				? 'primary'
-				: f.state === 'needs-upgrade'
-					? 'secondary'
-					: f.state === 'blocked'
-						? 'error'
-						: f.state === 'partial'
-							? f.passed === 0 || critical(f)
-								? 'error'
-								: 'warning'
-							: 'neutral';
+				: f.state === 'blocked' || f.state === 'needs-upgrade'
+					? 'error'
+					: f.state === 'partial'
+						? f.passed === 0 || critical(f)
+							? 'error'
+							: 'warning'
+						: 'neutral';
 
 const statusLabel = (f: Row) =>
 	f.certified

@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { displayCertification, type FixtureRef } from '../src/utils/certification';
 
 /** where the scheduled certification job publishes the status file */
 export const STATUS_URL = 'https://cdn.drupflare.com/certified/status.json';
@@ -15,6 +16,12 @@ export type StatusEntry = {
 	streak: number;
 	anachron?: string;
 	failing: string[];
+	head?: string;
+	branch?: string;
+	tag?: string;
+	tag_commit?: string;
+	last_certified_by?: string;
+	last_certified_date?: string;
 };
 
 /** the published status file */
@@ -33,11 +40,14 @@ export type Certification = Omit<StatusEntry, 'state'> & {
 /** the parts of a fixture row the certification step reads and writes */
 export type FixtureRow = {
 	id: string;
+	repo: string;
 	sha: string;
 	state: string;
 	total: number;
 	deployedDate: string | null;
 	certification?: Certification | null;
+	ref?: FixtureRef;
+	certNote?: string;
 };
 
 /** the parts of a module row the headline counts read */
@@ -91,8 +101,10 @@ export async function loadStatus(opts: {
 }
 
 /**
- * Sets each fixture's certification from the status. A fixture is certified only when the status
- * lists it as certified at its pinned commit. With no status the snapshot's blocks stand.
+ * Sets each fixture's certification from the status. A status with an upstream `head` is judged as a
+ * whole, so it applies to any commit; an older one applies only to its pinned commit. A certified
+ * status whose newest commit is not certified shows as Deployed, with the commit named. With no status
+ * the snapshot's blocks stand.
  */
 export function applyCertification<T extends FixtureRow>(
 	fixtures: T[],
@@ -105,19 +117,22 @@ export function applyCertification<T extends FixtureRow>(
 			certification = previous.get(f.id) ?? null;
 		} else {
 			const e = status.fixtures[f.id];
+			const pinned = e?.head !== undefined || e?.sha.slice(0, 10) === f.sha.slice(0, 10);
 			certification =
-				e && e.state !== 'none' && e.sha.slice(0, 10) === f.sha.slice(0, 10)
+				e && e.state !== 'none' && pinned
 					? { ...e, state: e.state, intervalDays: status.intervalDays }
 					: null;
 		}
-		const row = { ...f, certification };
-		if (certification?.state === 'certified') {
-			return { ...row, state: 'certified', deployedDate: f.deployedDate ?? certification.date };
-		}
-		if (certification?.state === 'deployed') {
-			return { ...row, state: 'deployed', deployedDate: f.deployedDate ?? certification.date };
-		}
-		return row;
+		if (certification === null) return { ...f, certification };
+		const shown = displayCertification(f.repo, certification);
+		return {
+			...f,
+			certification,
+			state: shown.state === 'certified' ? 'certified' : 'deployed',
+			deployedDate: f.deployedDate ?? certification.date,
+			...(shown.ref ? { ref: shown.ref } : {}),
+			...(shown.certNote ? { certNote: shown.certNote } : {})
+		};
 	});
 }
 

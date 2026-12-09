@@ -32,6 +32,7 @@ const file = (fixtures: Record<string, StatusEntry>): StatusFile => ({
 });
 const fixture = (over: Partial<FixtureRow> = {}): FixtureRow => ({
 	id: 'a',
+	repo: 'https://github.com/owner/a',
 	sha: 'aaaaaaaaaaaaaaaa',
 	state: 'verified',
 	total: 13,
@@ -134,6 +135,96 @@ describe('applyCertification', () => {
 		);
 		expect(f?.state).toBe('deployed');
 		expect(f?.deployedDate).toBe('2026-11-24');
+	});
+});
+
+describe('the certified commit a row names', () => {
+	const URL = 'https://github.com/owner/a';
+	const C = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+	const N = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
+	const status = (e: StatusEntry, sha = C) => file({ a: { ...e, sha } });
+	const certified = (over: Partial<StatusEntry> = {}): StatusEntry =>
+		entry({
+			head: C,
+			last_certified_by: C,
+			last_certified_date: '2026-11-24',
+			tag: 'v1.2.0',
+			tag_commit: C,
+			...over
+		});
+
+	test('a certified commit that is the newest names its tag and links the release', () => {
+		const [f] = applyCertification([fixture()], status(certified()), new Map());
+		expect(f).toMatchObject({
+			state: 'certified',
+			ref: { kind: 'tag', name: 'v1.2.0', url: `${URL}/releases/tag/v1.2.0` }
+		});
+		expect(f?.certNote).toBeUndefined();
+	});
+
+	test('without a tag it names the branch, and without one of those it names nothing', () => {
+		const [b] = applyCertification(
+			[fixture()],
+			status(certified({ tag: undefined, branch: 'main' })),
+			new Map()
+		);
+		expect(b?.ref).toEqual({ kind: 'branch', name: 'main', url: `${URL}/tree/main` });
+		const [none] = applyCertification(
+			[fixture()],
+			status(certified({ tag: undefined })),
+			new Map()
+		);
+		expect(none?.state).toBe('certified');
+		expect(none?.ref).toBeUndefined();
+	});
+
+	test('a newer commit demotes the row to Deployed, names the commit and notes the certified one', () => {
+		const [f] = applyCertification(
+			[fixture()],
+			status(certified({ head: N, tag: undefined, tag_commit: undefined })),
+			new Map()
+		);
+		expect(f).toMatchObject({
+			state: 'deployed',
+			ref: { kind: 'commit', name: 'bbbbbbb', url: `${URL}/commit/${N}` },
+			certNote: `Certified at aaaaaaa on 2026-11-24. Commit bbbbbbb is newer and not certified yet.`
+		});
+		expect(f?.certification?.state).toBe('certified');
+	});
+
+	test('the note names the tag when the certified commit is that tag', () => {
+		const [f] = applyCertification(
+			[fixture()],
+			status(certified({ head: N, tag_commit: C })),
+			new Map()
+		);
+		expect(f?.certNote).toBe(
+			'Certified at v1.2.0 on 2026-11-24. Commit bbbbbbb is newer and not certified yet.'
+		);
+	});
+
+	test('a demotion from the snapshot is applied too, with no status file', () => {
+		const prev = new Map([['a', certified({ head: N }) as Certification]]);
+		const [f] = applyCertification([fixture()], null, prev);
+		expect(f).toMatchObject({ state: 'deployed', ref: { kind: 'commit' } });
+	});
+
+	test('a status without head or last_certified_by shows as it did before, with no ref', () => {
+		const old = entry();
+		delete old.last_certified_by;
+		const [f] = applyCertification([fixture()], file({ a: old }), new Map());
+		expect(f).toMatchObject({ state: 'certified' });
+		expect(f?.ref).toBeUndefined();
+		expect(f?.certNote).toBeUndefined();
+	});
+
+	test('a status with a head applies to any commit of the fixture, not only the pin', () => {
+		const [f] = applyCertification(
+			[fixture({ sha: 'zzzzzzzzzzzzzzzz' })],
+			status(certified({ head: C })),
+			new Map()
+		);
+		expect(f?.state).toBe('certified');
 	});
 });
 

@@ -331,11 +331,11 @@
 								<td class="text-muted px-4 py-3 font-mono text-xs">{{ f.core }}</td>
 								<td class="px-4 py-3">
 									<a
-										:href="`${f.repo}/commit/${f.sha}`"
+										:href="f.ref?.url ?? `${f.repo}/commit/${f.sha}`"
 										target="_blank"
 										rel="noopener noreferrer"
 										class="text-muted hover:text-primary font-mono text-xs"
-										>{{ f.sha.slice(0, 8) }}</a
+										>{{ f.ref?.name ?? f.sha.slice(0, 8) }}</a
 									>
 								</td>
 								<td class="px-4 py-3">
@@ -365,11 +365,10 @@
 											<template #content>
 												<div class="space-y-1.5 text-xs leading-snug wrap-anywhere">
 													<p v-if="f.certified">
-														Three deployed runs in a row passed every capability on the pinned
-														commit, on the {{ f.run?.plan }} plan. Last run
+														Three deployed runs in a row passed every capability on the
+														{{ f.run?.plan }} plan. Last run
 														{{ formatRunTime(f.run?.at, f.run?.date ?? '')
-														}}{{ runSource(f.run) ? `, ${runSource(f.run)}` : '' }}. Every fixture
-														is rerun within {{ f.interval }} days.
+														}}{{ runSource(f.run) ? `, ${runSource(f.run)}` : '' }}.
 													</p>
 													<p v-else-if="f.state === 'deployed'">
 														Passed on a Worker deployed to a Cloudflare account.
@@ -381,6 +380,7 @@
 													<p v-if="f.anachron">
 														Run with anachron, which loads code written for an older core.
 													</p>
+													<p v-if="f.certNote">{{ f.certNote }}</p>
 													<p v-if="f.note">{{ f.note }}</p>
 													<p v-if="f.baseOnly">
 														None of this codebase's add-ons were enabled in the run, so these
@@ -455,6 +455,7 @@
 
 <script setup lang="ts">
 import data from '~/data/fixtures.json';
+import { displayCertification, type FixtureRef } from '../utils/certification';
 
 const page = await usePageContent('/fixtures');
 
@@ -568,12 +569,20 @@ type Entry = {
 	source?: 'manual' | 'scheduled';
 	intervalDays?: number;
 	failing: string[];
+	head?: string;
+	branch?: string;
+	tag?: string;
+	tag_commit?: string;
+	last_certified_by?: string;
+	last_certified_date?: string;
 };
 type Row = (typeof fixtures)[number] & {
 	certified: boolean;
 	failing: string[];
 	run?: Entry;
 	interval: number;
+	ref?: FixtureRef;
+	certNote?: string;
 };
 const status = ref<{ intervalDays: number; fixtures: Record<string, Entry> } | null>(null);
 onMounted(async () => {
@@ -585,23 +594,25 @@ onMounted(async () => {
 	}
 });
 // the published file wins once it has loaded; until then the snapshot's block stands. An entry
-// applies only to the pinned commit it was run on, and only until its expiry date
+// without an upstream head applies only to the pinned commit it was run on
 const live = computed<Row[]>(() => {
-	const today = new Date().toLocaleDateString('en-CA');
 	return fixtures.map((f) => {
 		const e = status.value
 			? status.value.fixtures?.[f.id]
 			: (f as { certification?: Entry | null }).certification;
 		const run =
-			e && e.sha?.slice(0, 10) === f.sha.slice(0, 10) && e.expires >= today ? e : undefined;
+			e && (e.head !== undefined || e.sha?.slice(0, 10) === f.sha.slice(0, 10)) ? e : undefined;
+		const shown = run ? displayCertification(f.repo, run) : undefined;
 		const state = f.state === 'certified' ? 'deployed' : f.state;
 		return {
 			...f,
 			state: run && run.state !== 'none' ? 'deployed' : state,
-			certified: run?.state === 'certified',
+			certified: shown?.state === 'certified',
 			failing: run?.state === 'deployed' ? (run.failing ?? []) : [],
 			run,
-			interval: status.value?.intervalDays ?? run?.intervalDays ?? 0
+			interval: status.value?.intervalDays ?? run?.intervalDays ?? 0,
+			ref: shown?.ref,
+			certNote: shown?.certNote
 		};
 	});
 });
@@ -721,7 +732,12 @@ const optional = [
 const optionalKeys = new Set([...editorial, ...optional].map((c) => c.key));
 const critical = (f: Row) => f.missing.some((m) => m.caps.some((c) => !optionalKeys.has(c)));
 const hasDetail = (f: Row) =>
-	f.tested.length + f.missing.length > 0 || !!f.credential || !!f.note || f.certified || f.anachron;
+	f.tested.length + f.missing.length > 0 ||
+	!!f.credential ||
+	!!f.note ||
+	f.certified ||
+	!!f.certNote ||
+	f.anachron;
 
 const statusColor = (f: Row) =>
 	f.certified

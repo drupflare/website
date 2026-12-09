@@ -31,5 +31,10 @@ recorded as it happened, with the reason written down when it fails.
 
 Code written for an older core runs through anachron, the legacy compatibility layer, and is scored
 the same way. The tags on each row are the CMS and whether it ran through anachron. The table is
-regenerated from lane results, so a row changes only when a run on its pinned commit records
-something.
+regenerated from lane results, so a row changes only when a run records something.
+
+A codebase is certified, not one commit of it. Runs on a newer commit count toward the same three in a
+row, so a codebase under active development can still hold the badge. The row names the commit that
+last passed: the release tag or branch while that commit is the newest. When a newer commit has not
+been run yet, the row shows Deployed and names the certified commit. The next scheduled run on the new
+commit decides whether it is certified.

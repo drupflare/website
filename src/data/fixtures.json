@@ -512,6 +512,34 @@
 			]
 		},
 		{
+			"name": "ai_answers",
+			"package": "drupal/ai_answers",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/ai_answers",
+			"runsIn": [
+				"Vardot/varbase"
+			]
+		},
+		{
+			"name": "ai_content_review",
+			"package": "drupal/ai_content_review",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/ai_content_review",
+			"runsIn": [
+				"Vardot/varbase"
+			]
+		},
+		{
 			"name": "ai_content_suggestions",
 			"package": "drupal/ai_content_suggestions",
 			"cms": "drupal",
@@ -617,6 +645,34 @@
 			]
 		},
 		{
+			"name": "ai_media",
+			"package": "drupal/ai_media",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/ai_media",
+			"runsIn": [
+				"Vardot/varbase"
+			]
+		},
+		{
+			"name": "ai_provider_amazeeio",
+			"package": "drupal/ai_provider_amazeeio",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/ai_provider_amazeeio",
+			"runsIn": [
+				"Vardot/varbase"
+			]
+		},
+		{
 			"name": "ai_provider_anthropic",
 			"package": "drupal/ai_provider_anthropic",
 			"cms": "drupal",
@@ -659,6 +715,20 @@
 				"Vardot/varbase",
 				"droptica/openintranet",
 				"nextagencyio/drupalx-project"
+			]
+		},
+		{
+			"name": "ai_search",
+			"package": "drupal/ai_search",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/ai_search",
+			"runsIn": [
+				"Vardot/varbase"
 			]
 		},
 		{
@@ -705,6 +775,34 @@
 				"Vardot/varbase",
 				"droptica/openintranet",
 				"sealionking/fairwell-drupal"
+			]
+		},
+		{
+			"name": "ai_vdb_provider_mariadb",
+			"package": "drupal/ai_vdb_provider_mariadb",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/ai_vdb_provider_mariadb",
+			"runsIn": [
+				"Vardot/varbase"
+			]
+		},
+		{
+			"name": "ai_vdb_provider_milvus",
+			"package": "drupal/ai_vdb_provider_milvus",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/ai_vdb_provider_milvus",
+			"runsIn": [
+				"Vardot/varbase"
 			]
 		},
 		{
@@ -3931,20 +4029,6 @@
 			]
 		},
 		{
-			"name": "content_lock_timeout",
-			"package": "drupal/content_lock_timeout",
-			"cms": "drupal",
-			"state": "tested",
-			"verified": null,
-			"shipping": false,
-			"custom": false,
-			"anachron": false,
-			"link": "https://www.drupal.org/project/content_lock_timeout",
-			"runsIn": [
-				"Vardot/varbase"
-			]
-		},
-		{
 			"name": "content_moderation",
 			"package": "drupal/content_moderation",
 			"cms": "drupal",
@@ -4902,6 +4986,20 @@
 		},
 		{
 			"name": "e0ipso/simple_oauth_21",
+			"package": "e0ipso/simple_oauth_21",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://packagist.org/packages/e0ipso/simple_oauth_21",
+			"runsIn": [
+				"Vardot/varbase"
+			]
+		},
+		{
+			"name": "e0ipso/simple_oauth_21",
 			"package": "e0ipso/simple_oauth_21:simple_oauth_21",
 			"cms": "drupal",
 			"state": "tested",
@@ -5546,6 +5644,20 @@
 			]
 		},
 		{
+			"name": "elevenlabs",
+			"package": "drupal/elevenlabs",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/elevenlabs",
+			"runsIn": [
+				"Vardot/varbase"
+			]
+		},
+		{
 			"name": "embed",
 			"package": "drupal/embed",
 			"cms": "drupal",
@@ -5956,6 +6068,7 @@
 			"runsIn": [
 				"USEPA/webcms",
 				"thunder/thunder-distribution",
+				"Vardot/varbase",
 				"openculturas/openculturas-distribution",
 				"droptica/droopler",
 				"localgovdrupal/localgov_microsites_project",
@@ -7021,6 +7134,20 @@
 			"link": "https://www.drupal.org/project/gcontent_moderation",
 			"runsIn": [
 				"USEPA/webcms"
+			]
+		},
+		{
+			"name": "gemini_provider",
+			"package": "drupal/gemini_provider",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/gemini_provider",
+			"runsIn": [
+				"Vardot/varbase"
 			]
 		},
 		{
@@ -8156,7 +8283,6 @@
 			"anachron": false,
 			"link": "https://www.drupal.org/project/jquery_ui_resizable",
 			"runsIn": [
-				"Vardot/varbase",
 				"droptica/openintranet",
 				"nextagencyio/drupalx-project"
 			]
@@ -9336,6 +9462,20 @@
 			]
 		},
 		{
+			"name": "llms_txt",
+			"package": "drupal/llms_txt",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/llms_txt",
+			"runsIn": [
+				"Vardot/varbase"
+			]
+		},
+		{
 			"name": "locale",
 			"package": "drupal/locale",
 			"cms": "drupal",
@@ -9714,6 +9854,7 @@
 			"anachron": false,
 			"link": "https://www.drupal.org/project/markdownify",
 			"runsIn": [
+				"Vardot/varbase",
 				"sealionking/fairwell-drupal"
 			]
 		},
@@ -9801,6 +9942,48 @@
 			"link": "https://www.drupal.org/project/maxlength",
 			"runsIn": [
 				"USEPA/webcms",
+				"Vardot/varbase"
+			]
+		},
+		{
+			"name": "mcp_server",
+			"package": "drupal/mcp_server",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/mcp_server",
+			"runsIn": [
+				"Vardot/varbase"
+			]
+		},
+		{
+			"name": "mcp_server_oauth",
+			"package": "drupal/mcp_server_oauth",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/mcp_server_oauth",
+			"runsIn": [
+				"Vardot/varbase"
+			]
+		},
+		{
+			"name": "mcp_server_tool_bridge",
+			"package": "drupal/mcp_server_tool_bridge",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/mcp_server_tool_bridge",
+			"runsIn": [
 				"Vardot/varbase"
 			]
 		},
@@ -16712,6 +16895,34 @@
 			]
 		},
 		{
+			"name": "tool",
+			"package": "drupal/tool",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/tool",
+			"runsIn": [
+				"Vardot/varbase"
+			]
+		},
+		{
+			"name": "tool_belt",
+			"package": "drupal/tool_belt",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/tool_belt",
+			"runsIn": [
+				"Vardot/varbase"
+			]
+		},
+		{
 			"name": "toolbar",
 			"package": "drupal/toolbar",
 			"cms": "drupal",
@@ -18325,6 +18536,20 @@
 			]
 		},
 		{
+			"name": "varbase_canvas_ai",
+			"package": "drupal/varbase_canvas_ai",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/varbase_canvas_ai",
+			"runsIn": [
+				"Vardot/varbase"
+			]
+		},
+		{
 			"name": "varbase_components",
 			"package": "drupal/varbase_components",
 			"cms": "drupal",
@@ -18362,6 +18587,20 @@
 			"custom": false,
 			"anachron": false,
 			"link": "https://www.drupal.org/project/varbase_recipes",
+			"runsIn": [
+				"Vardot/varbase"
+			]
+		},
+		{
+			"name": "vardot/ckeditor_media_resize",
+			"package": "vardot/ckeditor_media_resize",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://packagist.org/packages/vardot/ckeditor_media_resize",
 			"runsIn": [
 				"Vardot/varbase"
 			]
@@ -20271,9 +20510,9 @@
 			"shape": "profile",
 			"core": "~11.4.0",
 			"credential": null,
-			"date": "2026-09-29",
+			"date": "2026-12-11",
 			"passed": 11,
-			"degraded": 1,
+			"degraded": 2,
 			"unsupported": 2,
 			"unknown": 0,
 			"total": 13,
@@ -20286,16 +20525,16 @@
 				"form submit",
 				"file rw",
 				"queue cron",
-				"outbound http",
+				"update",
 				"cache rebuild",
 				"module workflow"
 			],
 			"missing": [
 				{
 					"caps": [
-						"update"
+						"outbound http"
 					],
-					"reason": "the run halted: unit-aborted: flush:final:rebuild_hooks aborted: JsonSchema\\Exception\\ResourceNotFoundException: PHP Request Startup: Failed to open stream: No such file or directory"
+					"reason": "Try Again Try Again in a Moment The site restarted while answering this request."
 				},
 				{
 					"caps": [
@@ -20997,10 +21236,10 @@
 			"shape": "profile",
 			"core": "7.x",
 			"credential": null,
-			"date": "2026-12-08",
-			"passed": 12,
+			"date": "2026-12-11",
+			"passed": 13,
 			"degraded": 0,
-			"unsupported": 1,
+			"unsupported": 0,
 			"unknown": 0,
 			"total": 13,
 			"tested": [
@@ -21014,24 +21253,18 @@
 				"queue cron",
 				"outbound http",
 				"update",
+				"cache rebuild",
 				"config import",
 				"module workflow"
 			],
-			"missing": [
-				{
-					"caps": [
-						"cache rebuild"
-					],
-					"reason": "the clear answered 503 without the Caches cleared message"
-				}
-			],
-			"deployedDate": null,
-			"deployedPlan": null,
+			"missing": [],
+			"deployedDate": "2026-12-11",
+			"deployedPlan": "paid",
 			"anachron": true,
 			"baseOnly": false,
-			"note": "Two passes on one throwaway Worker: the anachron library was fixed and redelivered to the same site between them. Worker revision de062de1f4, n=1.",
+			"note": null,
 			"blockedCause": null,
-			"state": "partial",
+			"state": "deployed",
 			"certification": null
 		},
 		{

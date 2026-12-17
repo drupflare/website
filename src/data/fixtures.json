@@ -144,7 +144,7 @@
 			"package": "drupal/addressfield 7.x-1.3",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 7 (7.x-1.3) and run through anachron on Drupal 11. Enabled with `ctools` on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"verified": "Written for Drupal 7 (7.x-1.3) and run through anachron on Drupal 11. Enabled with `ctools` on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -417,7 +417,7 @@
 			"package": "drupal/adminimal_admin_toolbar",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 10 (2.0.0) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/user-interface/adminimal_admin_toolbar` answered 200. Local run, 2026-12-16, n=1. Not asserted: anything else the module does.",
+			"verified": "Written for Drupal 10 (2.0.0) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/user-interface/adminimal_admin_toolbar` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -453,11 +453,23 @@
 			]
 		},
 		{
+			"name": "advagg",
+			"package": "drupal/advagg",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (5.0.0) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/development/performance/advagg` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/advagg",
+			"runsIn": []
+		},
+		{
 			"name": "advanced_help",
 			"package": "drupal/advanced_help",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 10 (8.x-1.0) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/help/ah` answered 200. Local run, 2026-12-16, n=1. Not asserted: anything else the module does.",
+			"verified": "Written for Drupal 10 (8.x-1.0) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/help/ah` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -1223,7 +1235,7 @@
 			"package": "drupal/audiofield",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 10 (8.x-1.14) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"verified": "Written for Drupal 10 (8.x-1.14) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -1505,7 +1517,7 @@
 			"package": "drupal/block_content_permissions",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 10 (8.x-1.11) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"verified": "Written for Drupal 10 (8.x-1.11) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -1703,7 +1715,7 @@
 			"package": "drupal/bootstrap_paragraphs",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 8 (5.0.2) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"verified": "Written for Drupal 8 (5.0.2) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -1799,6 +1811,18 @@
 				"nextagencyio/drupalx-project",
 				"earth-app/mantle2"
 			]
+		},
+		{
+			"name": "breakpoints",
+			"package": "drupal/breakpoints",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 8 (8.x-1.1) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/media/breakpoints` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/breakpoints",
+			"runsIn": []
 		},
 		{
 			"name": "cache_control_override",
@@ -2022,6 +2046,18 @@
 			]
 		},
 		{
+			"name": "chain_menu_access",
+			"package": "drupal/chain_menu_access",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 8 (8.x-1.0-beta5) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/chain_menu_access",
+			"runsIn": []
+		},
+		{
 			"name": "checklistapi",
 			"package": "drupal/checklistapi",
 			"cms": "drupal",
@@ -2058,8 +2094,8 @@
 			"name": "ckeditor",
 			"package": "drupal/ckeditor",
 			"cms": "drupal",
-			"state": "tested",
-			"verified": null,
+			"state": "verified",
+			"verified": "Written for Drupal 10 (1.0.2) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -4481,7 +4517,7 @@
 			"package": "drupal/custom_search",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 10 (8.x-1.0-beta9) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"verified": "Written for Drupal 10 (8.x-1.0-beta9) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -4542,7 +4578,7 @@
 			"package": "drupal/date 7.x-2.14",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 7 (7.x-2.14) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"verified": "Written for Drupal 7 (7.x-2.14) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -5794,7 +5830,7 @@
 			"package": "drupal/email 7.x-1.3",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 7 (7.x-1.3) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"verified": "Written for Drupal 7 (7.x-1.3) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -6100,7 +6136,7 @@
 			"package": "drupal/entityreference 7.x-1.9",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 7 (7.x-1.9) and run through anachron on Drupal 11. Enabled with `entity`, `ctools` on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"verified": "Written for Drupal 7 (7.x-1.9) and run through anachron on Drupal 11. Enabled with `entity`, `ctools` on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -6292,7 +6328,7 @@
 			"package": "drupal/faq",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 10 (8.x-1.2) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"verified": "Written for Drupal 10 (8.x-1.2) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -6853,7 +6889,7 @@
 			"package": "drupal/fivestar",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 10 (8.x-1.0-alpha5) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"verified": "Written for Drupal 10 (8.x-1.0-alpha5) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -7562,6 +7598,18 @@
 			]
 		},
 		{
+			"name": "globalredirect",
+			"package": "drupal/globalredirect 7.x-1.6",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-1.6) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/system/globalredirect` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/globalredirect",
+			"runsIn": []
+		},
+		{
 			"name": "gmap",
 			"package": "drupal/gmap",
 			"cms": "drupal",
@@ -8085,7 +8133,7 @@
 			"package": "drupal/imagecache_actions 7.x-1.14",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 7 (7.x-1.14) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"verified": "Written for Drupal 7 (7.x-1.14) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -8129,7 +8177,7 @@
 			"package": "drupal/imce_wysiwyg 7.x-1.0",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 7 (7.x-1.0) and run through anachron on Drupal 11. Enabled with `imce`, `wysiwyg` on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"verified": "Written for Drupal 7 (7.x-1.0) and run through anachron on Drupal 11. Enabled with `imce`, `wysiwyg` on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -8603,6 +8651,18 @@
 			]
 		},
 		{
+			"name": "jquery_update",
+			"package": "drupal/jquery_update 7.x-4.1",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-4.1) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/development/jquery_update` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/jquery_update",
+			"runsIn": []
+		},
+		{
 			"name": "js_cookie",
 			"package": "drupal/js_cookie",
 			"cms": "drupal",
@@ -8753,6 +8813,18 @@
 				"Vardot/varbase",
 				"nextagencyio/drupalx-project"
 			]
+		},
+		{
+			"name": "l10n_update",
+			"package": "drupal/l10n_update 7.x-2.7",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-2.7) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/regional/translate/update` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/l10n_update",
+			"runsIn": []
 		},
 		{
 			"name": "lagoon_logs",
@@ -9646,6 +9718,18 @@
 				"nextagencyio/drupalx-project",
 				"earth-app/mantle2"
 			]
+		},
+		{
+			"name": "link",
+			"package": "drupal/link 7.x-1.13",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-1.13) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/content/link` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/link",
+			"runsIn": []
 		},
 		{
 			"name": "link_attributes",
@@ -10571,6 +10655,18 @@
 			]
 		},
 		{
+			"name": "menu_attributes",
+			"package": "drupal/menu_attributes",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 8 (8.x-1.0-beta1) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/user-interface/menu-attributes` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/menu_attributes",
+			"runsIn": []
+		},
+		{
 			"name": "menu_block",
 			"package": "drupal/menu_block",
 			"cms": "drupal",
@@ -10673,6 +10769,18 @@
 			"runsIn": [
 				"Vardot/varbase"
 			]
+		},
+		{
+			"name": "menu_token",
+			"package": "drupal/menu_token",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 9 (9.1.0-alpha1) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/menu_token` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/menu_token",
+			"runsIn": []
 		},
 		{
 			"name": "menu_ui",
@@ -11058,11 +11166,23 @@
 			"package": "drupal/multiupload_filefield_widget 7.x-1.16",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 7 (7.x-1.16) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"verified": "Written for Drupal 7 (7.x-1.16) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
 			"link": "https://www.drupal.org/project/multiupload_filefield_widget",
+			"runsIn": []
+		},
+		{
+			"name": "multiupload_imagefield_widget",
+			"package": "drupal/multiupload_imagefield_widget 7.x-1.3",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-1.3) and run through anachron on Drupal 11. Enabled with `multiupload_filefield_widget` on a local Drupflare site, and `/image_miw` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/multiupload_imagefield_widget",
 			"runsIn": []
 		},
 		{
@@ -11153,11 +11273,23 @@
 			"package": "drupal/nice_menus",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 10 (2.0.0-beta3) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/user-interface/nice_menus` answered 200. Local run, 2026-12-16, n=1. Not asserted: anything else the module does.",
+			"verified": "Written for Drupal 10 (2.0.0-beta3) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/user-interface/nice_menus` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
 			"link": "https://www.drupal.org/project/nice_menus",
+			"runsIn": []
+		},
+		{
+			"name": "nivo_slider",
+			"package": "drupal/nivo_slider",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 8 (8.x-1.4) and run through anachron on Drupal 11. Enabled with `libraries` on a local Drupflare site, and `/admin/structure/nivo-slider` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/nivo_slider",
 			"runsIn": []
 		},
 		{
@@ -11195,7 +11327,7 @@
 			"package": "drupal/node_clone 7.x-1.0",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 7 (7.x-1.0) and run through anachron on Drupal 11. Enabled with `clone` on a local Drupflare site, and `/admin/config/content/clone` answered 200. Local run, 2026-12-16, n=1. Not asserted: anything else the module does.",
+			"verified": "Written for Drupal 7 (7.x-1.0) and run through anachron on Drupal 11. Enabled with `clone` on a local Drupflare site, and `/admin/config/content/clone` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -14203,8 +14335,8 @@
 			"name": "panelbutton",
 			"package": "drupal/panelbutton",
 			"cms": "drupal",
-			"state": "tested",
-			"verified": null,
+			"state": "verified",
+			"verified": "Written for Drupal 10 (8.x-1.5) and run through anachron on Drupal 11. Enabled with `ckeditor` on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -15093,6 +15225,18 @@
 				"YCloudYUSA/yusaopeny_ymca360",
 				"nextagencyio/drupalx-project"
 			]
+		},
+		{
+			"name": "responsive_menus",
+			"package": "drupal/responsive_menus",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (2.0.0-beta1) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/user-interface/responsive_menus` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/responsive_menus",
+			"runsIn": []
 		},
 		{
 			"name": "responsive_preview",
@@ -15988,7 +16132,7 @@
 			"package": "drupal/services",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 10 (5.0.0-beta10) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/structure/service_endpoint` answered 200. Local run, 2026-12-16, n=1. Not asserted: anything else the module does.",
+			"verified": "Written for Drupal 10 (5.0.0-beta10) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/structure/service_endpoint` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -16667,7 +16811,7 @@
 			"package": "drupal/strongarm 7.x-2.0",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 7 (7.x-2.0) and run through anachron on Drupal 11. Enabled with `ctools` on a local Drupflare site, and `/admin/config/development/strongarm` answered 200. Local run, 2026-12-16, n=1. Not asserted: anything else the module does.",
+			"verified": "Written for Drupal 7 (7.x-2.0) and run through anachron on Drupal 11. Enabled with `ctools` on a local Drupflare site, and `/admin/config/development/strongarm` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -17364,6 +17508,30 @@
 				"localgovdrupal/localgov_microsites_project",
 				"droptica/openintranet"
 			]
+		},
+		{
+			"name": "transliterate_filenames",
+			"package": "drupal/transliterate_filenames",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (2.0.2) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/transliterate_filenames",
+			"runsIn": []
+		},
+		{
+			"name": "transliteration",
+			"package": "drupal/transliteration 7.x-3.3",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-3.3) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/media/file-system/settings` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/transliteration",
+			"runsIn": []
 		},
 		{
 			"name": "trash",
@@ -18916,6 +19084,18 @@
 			]
 		},
 		{
+			"name": "uuid",
+			"package": "drupal/uuid 7.x-1.3",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-1.3) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/uuid` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/uuid",
+			"runsIn": []
+		},
+		{
 			"name": "varbase_ai_figma",
 			"package": "drupal/varbase_ai_figma",
 			"cms": "drupal",
@@ -19058,7 +19238,7 @@
 			"package": "drupal/variationcache",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 10 (8.x-1.5) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"verified": "Written for Drupal 10 (8.x-1.5) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -19268,7 +19448,7 @@
 			"package": "drupal/views 7.x-3.30",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 7 (7.x-3.30) and run through anachron on Drupal 11. Enabled with `ctools` on a local Drupflare site, and `/views/ajax` answered 200. Local run, 2026-12-16, n=1. Not asserted: anything else the module does.",
+			"verified": "Written for Drupal 7 (7.x-3.30) and run through anachron on Drupal 11. Enabled with `ctools` on a local Drupflare site, and `/views/ajax` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -19561,7 +19741,7 @@
 			"package": "drupal/views_php 7.x-1.1",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 7 (7.x-1.1) and run through anachron on Drupal 11. Enabled with `views`, `ctools` on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"verified": "Written for Drupal 7 (7.x-1.1) and run through anachron on Drupal 11. Enabled with `views`, `ctools` on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -20041,7 +20221,7 @@
 			"package": "drupal/wysiwyg 7.x-2.10",
 			"cms": "drupal",
 			"state": "verified",
-			"verified": "Written for Drupal 7 (7.x-2.10) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/content/wysiwyg` answered 200. Local run, 2026-12-16, n=1. Not asserted: anything else the module does.",
+			"verified": "Written for Drupal 7 (7.x-2.10) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/content/wysiwyg` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -20797,7 +20977,7 @@
 			"total": 0,
 			"tested": [],
 			"missing": [],
-			"deployedDate": "2026-11-24",
+			"deployedDate": "2026-12-17",
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
@@ -20807,23 +20987,28 @@
 			"certification": {
 				"cms": "drupal",
 				"state": "certified",
-				"sha": "414a671338bebc22eea7dd942108092cfebb8c4a",
-				"release": "1.1.0+5de5c5c00e",
+				"sha": "13b41e973e0a46cb191c09d5563ec7c718b83a77",
+				"release": "1.1.0+32c865e",
 				"plan": "paid",
-				"date": "2026-11-24",
-				"at": "2026-11-24T08:26:45.998Z",
-				"source": "manual",
-				"expires": "2026-12-08",
+				"date": "2026-12-17",
+				"at": "2026-12-17T10:35:41.177Z",
+				"source": "scheduled",
+				"expires": "2026-12-17",
 				"streak": 3,
 				"failing": [],
+				"last_certified_by": "13b41e973e0a46cb191c09d5563ec7c718b83a77",
+				"last_certified_date": "2026-12-17",
+				"head": "13b41e973e0a46cb191c09d5563ec7c718b83a77",
+				"branch": "4.x",
+				"tag": "4.1.0",
+				"tag_commit": "13b41e973e0a46cb191c09d5563ec7c718b83a77",
 				"intervalDays": 3
 			},
 			"ref": {
-				"kind": "commit",
-				"name": "2db2e15",
-				"url": "https://github.com/farmOS/farmOS/commit/2db2e15a34550aa5fb184dff237cc92cfa855f60"
-			},
-			"certNote": "Certified at 8fe6a58 on 2026-12-14. Commit 2db2e15 is newer and not certified yet."
+				"kind": "tag",
+				"name": "4.1.0",
+				"url": "https://github.com/farmOS/farmOS/releases/tag/4.1.0"
+			}
 		},
 		{
 			"id": "open_social",
@@ -21943,23 +22128,28 @@
 			"certification": {
 				"cms": "drupal",
 				"state": "certified",
-				"sha": "f2b73148a83c99697e2d7ba7fcd36084fe0f8c40",
-				"release": "1.1.0+5de5c5c00e",
-				"plan": "paid",
-				"date": "2026-11-24",
-				"at": "2026-11-24T08:34:55.970Z",
-				"source": "manual",
-				"expires": "2026-12-08",
-				"streak": 3,
+				"sha": "50f02388c85605e4532f85efee77078153acabd4",
+				"release": "1.1.0+32c865e",
+				"plan": "free",
+				"date": "2026-12-17",
+				"at": "2026-12-17T10:18:02.746Z",
+				"source": "scheduled",
+				"expires": "2026-12-17",
+				"streak": 2,
 				"failing": [],
+				"last_certified_by": "50f02388c85605e4532f85efee77078153acabd4",
+				"last_certified_date": "2026-12-17",
+				"head": "50f02388c85605e4532f85efee77078153acabd4",
+				"branch": "main",
+				"tag": "v2.2.14",
+				"tag_commit": "50f02388c85605e4532f85efee77078153acabd4",
 				"intervalDays": 3
 			},
 			"ref": {
-				"kind": "commit",
-				"name": "50f0238",
-				"url": "https://github.com/e0ipso/simple_oauth_21/commit/50f02388c85605e4532f85efee77078153acabd4"
-			},
-			"certNote": "Certified at f2b7314 on 2026-11-24. Commit 50f0238 is newer and not certified yet."
+				"kind": "tag",
+				"name": "v2.2.14",
+				"url": "https://github.com/e0ipso/simple_oauth_21/releases/tag/v2.2.14"
+			}
 		},
 		{
 			"id": "lagoon_cachebackend",

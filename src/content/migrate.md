@@ -3,227 +3,117 @@ title: Migrate
 description: Move an existing Drupal site onto Drupflare without rebuilding it, check it before anything changes, and move it back whenever you like.
 headline: Bring the Site You Already Have
 intro: >-
-  Most organisations do not need a new website. They need the one they have to stop costing a
-  server, a patch window and a support contract. Drupflare takes an existing Drupal site as it is,
-  checks it before anything moves, and leaves the door open in both directions.
+  You don't need a new website. You need the one you have to stop costing a server and a patch
+  window. Drupflare checks it before anything moves, and you can leave any time.
 ---
 
 ## 🧰 Before You Start
 
-**Everything runs on your own computer.** drangler is installed on your laptop or workstation, not on
-the server. It connects to the server over SSH, runs a short list of read-only commands there, and
-copies the results back.
+**Everything runs on your own computer.** drangler connects to the old server over SSH, runs
+read-only commands, and copies the answers back. Nothing gets installed on the server.
 
-You need three things:
-
-1. **drangler**, with Node 24 or newer: `npm i -g @drupflare/drangler`. It uses `ssh` and
-   `wrangler`, which `npm i -g wrangler` installs.
-2. **SSH access to the server** as a user who can run `drush` in the Drupal root. This is the test:
+1. **drangler:** `npm i -g @drupflare/drangler wrangler`, or grab the single-file binary from the
+   [releases page](https://github.com/drupflare/drangler/releases).
+2. **SSH access** as a user who can run `drush` in the Drupal root. This prints the Drupal version if
+   it works:
 
    ```sh
    ssh deploy@old.example 'cd /var/www/html && drush status'
    ```
 
-   If it prints the Drupal version, drangler can read the site.
+3. **A Cloudflare account.** Run `wrangler login`, or set `CLOUDFLARE_API_TOKEN` on a machine with no
+   browser.
 
-3. **A Cloudflare account**, signed in through wrangler. `wrangler login` opens a browser to approve
-   access, and `drangler cf whoami` confirms which account drangler will use. On a machine with no
-   browser, such as CI, set `CLOUDFLARE_API_TOKEN` instead.
-
-Then check everything at once. This checks your machine, then runs the read-only survey against the
-server and names anything missing:
+Check it all in one go:
 
 ```sh
 drangler doctor --source deploy@old.example --root /var/www/html
 ```
 
-**Finding the Drupal root.** You do not have to. Without `--root`, `drangler preview` reads the
-server's Apache or nginx configuration, picks the document root that holds Drupal's `index.php`, and
-finds the Composer project above it, the project's own `drush`, the web server's user and the
-`sites/` directory, so a site that lives somewhere unusual is found from what is on the server. If
-you want to name it, `--root` is the directory with `index.php` and `sites/` in it, usually
-`/var/www/html` or `/var/www/<site>/web`. `drush status` prints it as `Drupal root`. When one server
-runs several Drupal sites, `--site <hostname>` says which one.
-
-**If your code is in git.** A preview copies the code on the server's disk, including edits nobody
-committed. To see whether the server matches your repository first:
-
-```sh
-ssh deploy@old.example 'cd /var/www/html && git status --short && git log -1 --oneline'
-```
-
-An empty `git status` means the server holds exactly the commit printed below it.
+`--root` is optional. `preview` finds the Drupal root from the server's web configuration, and
+`--site <hostname>` picks one when the server runs several. If your code is in git, a preview copies
+the server's disk, uncommitted edits included.
 
 ## ⚡ One Command: `drangler preview`
 
-`drangler preview` does the whole move for you. It surveys the current server, explains what will
-change, converts the database, copies the files, and brings up a working duplicate of the site,
-either on your own machine or on your Cloudflare account, so you can click through it before
-deciding anything.
+**One command gives you a working duplicate of your site to click through.** It surveys the server,
+converts the database, copies files and code, and runs the copy on your machine or your Cloudflare
+account.
 
 ```sh
 drangler preview --host deploy@old.example
 ```
 
-:pitch[A preview is a duplicate, never a replacement.] Every command it runs on the old server is
-read-only, the database and files are streamed back, and the live site keeps serving the whole time.
-It asks before each step. `--full` runs every step after a single confirmation, `--confirm <host>`
-runs every step with no prompt, and `--dry-run` shows every step and command without running any of
-them.
+:pitch[A preview is a duplicate, never a replacement.] Every command on the old server is read-only
+and the live site keeps serving. It asks before each of its twelve steps. `--full` asks once,
+`--confirm <host>` never asks, and `--dry-run` runs nothing and prints the plan.
 
-What the duplicate carries:
+**What comes across:**
 
-- **The database**, from MySQL, MariaDB or PostgreSQL, with the administrator accounts and passwords
-  it already had.
-- **Uploaded files**, public and private. Image styles and aggregated CSS and JS are rebuilt instead
-  of copied.
-- **Custom and contrib code** in `modules/`, `themes/`, `profiles/` and `libraries/`. Composer
-  libraries the duplicate lacks are installed from the registry after the claim; any that fail are
-  listed as ready commands.
-- **Settings**: literal `$config` overrides, module settings written as literal `$settings` values,
-  and a Redis connection as a Redis URL.
-- **Application state kept in Redis**, such as mailed tokens and markers that stop a notification
-  repeating. A database dump cannot hold it, so preview reads the keys with one fixed read-only
-  script and stores them in the duplicate's own database, where a `\Redis` stand-in serves them.
-- **Server rules**: unconditional redirects and response headers from `.htaccess`. Anything more
-  involved is listed for you to review.
-- **Docroot files** a browser fetches by name, such as search-engine verification pages, `ads.txt`
-  and `.well-known/`.
+- The database (MySQL, MariaDB or PostgreSQL), with administrator accounts and passwords.
+- Public and private files. Image styles and aggregated CSS and JS are rebuilt.
+- Custom and contrib code from `modules/`, `themes/`, `profiles/` and `libraries/`. Missing Composer
+  libraries install from the registry, and failures are listed as ready commands.
+- Literal `$config` and `$settings` values, and a Redis connection as a Redis URL.
+- Application state kept in Redis, such as mailed tokens.
+- Redirects and response headers from `.htaccess`, and docroot files like `ads.txt` and
+  `.well-known/`.
 
-It ends by checking the duplicate against the source: content and file counts, then the front page,
-the login page, a node, a public file and any page you add with `--check`. Given the live site's
-address with `--source-url`, each page must answer with the same status there, and a JSON page must
-return the same keys. A page the source answers from your own Cloudflare Access is reported as not
-compared, because the edge answered there and Drupal did not.
-`drangler preview` needs drangler 0.4 or later and Drupflare 1.0.4 or later, which sends the request
-headers a headless site reads. Discovery, credential handling, `--follow` and deploys behind Cloudflare
-Access arrived in drangler 0.4; the command itself has been there since 0.3.
+It ends by comparing the duplicate with the source: counts, the front page, the login page, a public
+file and every `--check` page. `preview` needs worker 1.0.4 or later.
 
-### Reading a Dry Run
+| Flag                        | What it does                                                                |
+| --------------------------- | --------------------------------------------------------------------------- |
+| `--host`, `--identity`      | the server as `user@host[:port]`, and an SSH key when it's not your default |
+| `--root`, `--site`          | the Drupal root, and which site on a multisite server                       |
+| `--dry-run`, `--full`       | print the plan and run nothing, or confirm once                             |
+| `--confirm <host>`          | no prompts; the value must name the host                                    |
+| `--check <path...>`         | more pages to compare with the live site                                    |
+| `--source-url`              | the live site's address, so each page must match its status                 |
+| `--all-sites`, `--login`    | preview every site on the docroot, and drive create, edit and upload        |
+| `--follow <module=repo...>` | keep a module current from git; polled every 5 minutes                      |
+| `--carry-key <name...>`     | bring one blanked credential into the copy                                  |
+| `--hold-mail`               | local only: queue the copy's mail and send none                             |
+| `--deploy`                  | run the copy on your Cloudflare account behind Access                       |
+| `--access-email`            | with `--deploy`, who may open it; the wrangler login by default             |
+| `--plan <free or paid>`     | the Workers plan the copy models                                            |
+| `--out`, `--port`           | where the copy lives, and the local port (8787)                             |
 
-Add `--dry-run` to see the whole plan before anything happens. Nothing is executed and nothing is
-copied:
-
-```console
-$ drangler preview --host deploy@old.example --dry-run
-dry run against deploy@old.example; nothing was executed
-
-1. Find the Site on the Host
-2. Survey the Source
-...
-12. Check the Duplicate
-
-read-only commands on the host
-  $ php -v
-  $ cd /var/www/html && drush status --format=json
-  $ tar -cf - -C /var/www/html/sites/default files
-  ...
-
-local commands
-  $ drangler migrate install --db .drangler/preview/old.example/site.sqlite --repack ...
-  $ bunx wrangler dev --port 8787
-```
-
-The numbered list is the twelve steps it will ask about. **Read-only commands on the host** run on
-the server over SSH, and every one passes an allow-list first, so a command that could write is
-refused before it leaves your computer. **Local commands** run on your computer.
-
-| Flag                        | What it does                                                                    |
-| --------------------------- | ------------------------------------------------------------------------------- |
-| `--host`                    | the server, typed the way you would for `ssh`: `user@host`, or `user@host:port` |
-| `--root`                    | the Drupal root on that server, when you would rather not have it found         |
-| `--site`                    | which site to take when the server runs several                                 |
-| `--identity`                | an SSH key file, when it is not your default key                                |
-| `--dry-run`                 | list every step and command, and run none of them                               |
-| `--full`                    | run every step after one confirmation, instead of asking before each            |
-| `--confirm <host>`          | run every step with no prompt; the value must name the host, as typing it would |
-| `--check <path...>`         | pages to compare with the live site, beside the front page and the login page   |
-| `--follow <module=repo...>` | keep a module current from a git repository, as `mymodule=my-org/mymodule`      |
-| `--follow-interval`         | minutes between polls of a followed repository; 5 by default, and the least     |
-| `--carry-key <name...>`     | bring a blanked credential into the duplicate                                   |
-| `--hold-mail`               | on your own machine, queue the duplicate's mail and never send it               |
-| `--edge [branch]`           | use a prerelease worker: the tip of a branch (`master` when bare), from the CDN |
-| `--plan <free or paid>`     | the Workers plan the duplicate models                                           |
-| `--deploy`                  | put the duplicate on your Cloudflare account, behind Access, not your computer  |
-| `--access-email`            | with `--deploy`, who may open the copy; the wrangler login by default           |
-| `--source-url`              | the live site's address, so each checked page must match its status there       |
-| `--out`                     | where the copy is kept; `.drangler/preview/<host>` by default                   |
-| `--port`                    | the local port for the duplicate; 8787 by default                               |
-
-### Answering Without a Prompt
-
-Every choice has a flag, a `DRANGLER_PREVIEW_<NAME>` variable and a prompt on a terminal. A flag wins
-over a variable, a list is comma separated, a switch is `1`, and a question nobody can answer is
-refused instead of left waiting, so a CI job never hangs.
-
-| Variable                           | Same as             |
-| ---------------------------------- | ------------------- |
-| `DRANGLER_PREVIEW_ROOT`            | `--root`            |
-| `DRANGLER_PREVIEW_SITE`            | `--site`            |
-| `DRANGLER_PREVIEW_CONFIRM`         | `--confirm`         |
-| `DRANGLER_PREVIEW_PLAN`            | `--plan`            |
-| `DRANGLER_PREVIEW_CHECK`           | `--check`           |
-| `DRANGLER_PREVIEW_FOLLOW`          | `--follow`          |
-| `DRANGLER_PREVIEW_FOLLOW_INTERVAL` | `--follow-interval` |
-| `DRANGLER_PREVIEW_CARRY_KEYS`      | `--carry-key`       |
-| `DRANGLER_PREVIEW_ACCESS_EMAIL`    | `--access-email`    |
-| `DRANGLER_PREVIEW_DEPLOY`          | `--deploy` (`1`)    |
-| `DRANGLER_PREVIEW_HOLD_MAIL`       | `--hold-mail` (`1`) |
-| `DRANGLER_PREVIEW_EDGE`            | `--edge`            |
+Every choice also reads a `DRANGLER_PREVIEW_<NAME>` variable, such as `DRANGLER_PREVIEW_CONFIRM`.
+A flag wins, and a question nobody can answer is refused, so CI never hangs.
 
 ### What Preview Decides for You
 
-:pitch[A copy of your site should not be able to act as your site.] Sites often keep secrets in
-Drupal's own configuration: payment keys, the key to a backend API, a mail login, OAuth client
-secrets. They travel in the database, and a copy that holds them can charge cards, write to your
-API or push to your users' phones. Preview finds every one of them, empties them in the duplicate
-while the database stays as it was, and lists them by name. Reads that need no key still work and
-anything that needs one fails closed. `--carry-key mantle2_api_key` brings one back on purpose.
+:pitch[A copy of your site can't act as your site.]
 
-**Stylesheets and scripts.** Drupal's own CSS and JS aggregation cannot run on a Worker, and a site
-that had it on loses its theme without it. Preview turns it off in the duplicate and tells you when
-your site had it on. The worker combines files at the edge instead.
+- **Secrets are blanked.** Payment keys, API keys, mail logins and OAuth secrets are emptied in the
+  copy and listed by name. `--carry-key` brings one back.
+- **CSS and JS aggregation is switched off.** The worker combines files at the edge instead.
+- **Mail has no relay.** Add one when you want the copy to send.
+- **`--deploy` is private.** It puts a Cloudflare Access login in front before the first upload,
+  and changes nothing in DNS. Your API token needs Access edit rights. Remove the copy with
+  `wrangler delete --name drupflare-preview-<host>-<source id>`.
+- **The first start is slow.** The site unpacks its database once, and preview restarts it up to
+  five times if it has to.
+- **A followed module stays current.** A change that adds a Composer package needs
+  `drangler build --project` in the module's own CI.
 
-**Mail.** A mail setup that opens its own connection to a mail server, such as the SMTP module under
-Mail System, cannot run on a Worker, so preview moves it onto the worker's mail layer. With the logins
-blank that layer has no relay and the copy sends nothing until you give it one. On your own machine
-`--hold-mail` queues each message instead, so you can read a verification code from the queue.
-
-**Cloudflare Access.** `--deploy` first creates an Access application on the `workers.dev` address,
-with a policy for one email address and a service token for drangler, and waits until the edge turns
-strangers away. Only then does it upload. Nothing in DNS changes. The API token needs Access edit
-rights as well as Workers; without them preview stops before it creates or uploads anything and
-says which permission is missing.
-
-**A slow first start.** A new site unpacks its whole database the first time it starts, and on a large
-one the local runtime can end during it. Preview starts it again if it ends, up to five starts in all, and counts the
-site up after two good answers in a row.
-
-**Your own modules.** `--follow mymodule=my-org/mymodule` adds the repository once the copy is claimed
-and the site polls it every five minutes, so a push to the repository reaches the copy. A public
-repository needs no token. The repository's `vendor/` folder is never delivered, so a change that adds
-a Composer package needs the module's own CI to run `drangler build --project`.
-
-The steps below are what it runs, and each is also a command of its own.
+The steps below are what preview runs. Each is also a command of its own.
 
 ## 🔎 1. Survey, Without Touching Anything
 
-`drangler migrate survey` connects to the current server over SSH and runs a short list of read-only
-commands: PHP and Drupal versions, the database, enabled modules, files, and content counts. :pitch[Nothing is written.] Add `--dry-run` to see every command before you hand over a key.
+**Read everything, write nothing.**
 
 ```sh
 drangler migrate survey --host deploy@old.example --root /var/www/html --out survey.json
 ```
 
-`--out` saves the result as a file the next steps read. If the connection drops part-way,
-`--resume` re-runs only the steps that did not finish. In a dry run, a step marked `(optional)` is
-one whose failure does not stop the survey: a missing `file_managed` count, for example, is recorded
-and the survey carries on.
+`--dry-run` lists every command before you hand over a key. `--resume` re-runs only the steps that
+didn't finish.
 
 ## 🚦 2. Get a Verdict Before You Commit
 
-`drangler migrate eligibility` turns the survey into one of three answers: **GO**, **GO WITH
-CHANGES**, or **NO**, and it names the reason behind every finding. Anything it could not measure is
+**GO, GO WITH CHANGES or NO, with the reason behind each finding.** Anything it couldn't measure is
 reported as unmeasured, :pitch[never quietly passed].
 
 ```sh
@@ -231,43 +121,31 @@ drangler migrate eligibility --survey survey.json
 drangler migrate plan --survey survey.json --to workers
 ```
 
-`migrate plan` orders the work: which modules move as they are, which need a service provisioned,
-which cannot run on Workers and what replaces them.
-
-A Drupal 10 site is planned as a major upgrade on the way in. The plan names every enabled contrib
-module that has no Drupal 11 release, and the database updates run after the move with
-`drangler site updb`. :pitch[Drupal 10 reaches end of life on December 9, 2026.]
+`migrate plan` orders the work, and `--code <dir>` also checks your modules for Drupal 11 support.
+A Drupal 10 site is planned as a major upgrade, and `drangler site updb` runs the database updates
+after the move. :pitch[Drupal 10 reached end of life on December 9, 2026.]
 
 ## 🔁 3. Convert the Database
 
-A MySQL, MariaDB or PostgreSQL dump converts to the SQLite a Drupflare site runs on (`--from pgsql`
-reads a `pg_dump`). The dump comes from the
-server and the rest runs on your computer, which needs `sqlite3` installed:
+**MySQL, MariaDB or PostgreSQL in, SQLite out.** The converter :pitch[refuses what it can't
+translate exactly] and names the statement. It needs `sqlite3` on your computer.
 
 ```sh
 ssh deploy@old.example 'cd /var/www/html && drush sql:dump --extra-dump=--hex-blob' > site.sql
-```
-
-The converter :pitch[refuses what it cannot translate exactly] and names the statement, instead of producing a dump that looks complete
-and fails later.
-
-```sh
 drangler migrate convert --from mysql --to sqlite --in site.sql --out site.sqlite.sql
 sqlite3 site.sqlite < site.sqlite.sql
 drangler migrate install --db site.sqlite --repack
 ```
 
-Every file it replaces is backed up and verified first, and `drangler migrate restore` puts a backup
-set back with one command.
+Use `--from pgsql` for a `pg_dump`. Every file it replaces is backed up first, and
+`drangler migrate restore --backup <dir>` puts the set back.
 
 ## 📦 4. Bring the Code
 
-The database names the modules a site runs, and the code arrives separately, in two parts. The
-contrib packages in the project's `composer.lock` go up with `drangler build --project`, which runs
-composer on your machine, applies the project's patches, including patched Drupal core, reaches its
-private repositories, and uploads only what the shipped pack does not already carry. The install
-profile, custom modules and themes go up with `drangler modify upload`, which boots Drupal on the
-site before a revision goes live and rolls back one that would fatal.
+**Contrib, patches and custom code each have a command.** `build --project` runs composer on your
+machine, applies your patches (patched core included) and uploads only what the shipped pack lacks.
+`modify upload` sends the profile, custom modules and themes, boots Drupal before a revision goes
+live, and rolls back one that would fatal.
 
 ```sh
 drangler site claim https://my-site.example --title "My Site"
@@ -278,23 +156,22 @@ drangler site updb https://my-site.example --steps 200 --no-snapshot --yes
 
 ## 🚀 5. Deploy and Cut Over
 
-Deploy to your Cloudflare account, then switch traffic with :pitch[a short read-only window].
-`drangler migrate cutover` prints the checklist a person confirms, and `drangler migrate delta`
-carries the content that changed during the move, and prints the statement that re-seeds the id
-counters so the first new node on the new site does not collide with an old one.
+**Switch traffic after a short read-only window.** `drangler migrate cutover --checklist` prints
+the steps a person confirms. `drangler migrate delta` carries the content that changed during the
+move and prints the statement that re-seeds the id counters.
 
 ## 🧪 Check It Yourself
 
-[Thunder](https://github.com/thunder/thunder-distribution) is one of the Verified codebases on the
-[fixtures page](/fixtures). You can rebuild that result on your own machine, from an empty checkout
-to a scored site, with the steps in
-[Reproducing Thunder](https://docs.drupflare.com/getting-started/reproduce-thunder.html).
+**Rebuild a Verified result on your own machine.**
+[Thunder](https://github.com/thunder/thunder-distribution) is on the [fixtures page](/fixtures), and
+[Reproducing Thunder](https://docs.drupflare.com/getting-started/reproduce-thunder.html) takes you
+from an empty checkout to a scored site.
 
 ## 🚪 Leaving Is Part of the Plan
 
-A site can move back to an ordinary server at any time. `drangler migrate export` pulls the database
-out, `migrate convert` turns it back into MySQL, and `migrate eligibility --to vps` lists the few
-settings a conventional host needs instead. Uploaded files are copied separately. :pitch[No lock-in is a promise you can test on day one.]
+:pitch[No lock-in is a promise you can test on day one.] Export the database, convert it back to
+MySQL, and `migrate plan --to vps` lists the settings a conventional host needs. Export needs your
+owner token. Copy uploaded files separately.
 
 ```sh
 drangler migrate export --url my-site.example --out worker.sql
@@ -303,8 +180,9 @@ drangler migrate convert --from sqlite --to mysql --in worker.sql --out vps.sql
 
 ## 🏛️ Built for Organisations That Cannot Rebuild
 
-Universities, councils and non-profits often run dozens of small Drupal sites that were built years
-ago and still matter. Rewriting them is not on anyone's roadmap. Drupflare keeps them as they are,
-removes the servers underneath, and :pitch[makes every step reversible].
+**Dozens of old Drupal sites, no rewrite, no servers.** Universities, councils and non-profits keep
+sites that still matter. Drupflare keeps them as they are and :pitch[makes every step reversible].
+Running Drupal 7 to 10 code? [anachron](https://github.com/drupflare/anachron) runs it on a current
+core. The [drangler page](/drangler) lists every command.
 
 :deploy-button

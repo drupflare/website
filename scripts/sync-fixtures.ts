@@ -1,11 +1,17 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import {
+	addonLink,
+	anachronModuleRow,
 	applyCertification,
+	applyingRows,
 	drops,
 	headline,
+	judgeCodebase,
 	keepTier,
 	loadStatus,
+	type AnachronRecord,
+	type Run,
 	type Snapshot
 } from './fixtures-lib';
 
@@ -27,10 +33,23 @@ const WORKER = resolve(process.env.WORKER_DIR ?? join(ROOT, '..', 'worker'));
 const argOf = (flag: string) =>
 	process.argv.find((a) => a.startsWith(`--${flag}=`))?.slice(flag.length + 3);
 const OUT = argOf('out') ?? join(ROOT, 'src', 'data', 'fixtures.json');
+// the anachron module lane's record; ANACHRON_MODULES names another file
+const ANACHRON_MODULES = resolve(
+	process.env.ANACHRON_MODULES ??
+		join(
+			ROOT,
+			'..',
+			'roadmap-evidence',
+			'surveys',
+			'anachron-d7-d10-module-verification-2026-12-16',
+			'results.json'
+		)
+);
 const COMMITTED = join(ROOT, 'src', 'data', 'fixtures.json');
 
 type Census = { modules: Record<string, { why?: string; verified?: string; shipping?: boolean }> };
 type Corpus = {
+	rows: string[];
 	repos: {
 		id: string;
 		repo: string;
@@ -40,8 +59,20 @@ type Corpus = {
 		credential?: string;
 	}[];
 };
-type WordPressCorpus = {
-	repos: { id: string; repo: string; sha: string; shape: string; wordpress: string }[];
+// the WordPress and Joomla corpora: a file-level `cms` and `not_verifiable`, and a version per fixture
+type CmsCorpus = {
+	cms: string;
+	rows: string[];
+	not_verifiable?: Record<string, string>;
+	repos: {
+		id: string;
+		repo: string;
+		sha: string;
+		shape: string;
+		wordpress?: string;
+		joomla?: string;
+		not_verifiable?: Record<string, string>;
+	}[];
 };
 type Results = {
 	repos: Record<
@@ -82,7 +113,8 @@ const sentence = (note: string) => {
 const census = read<Census>(join(WORKER, 'config', 'modules.yml'));
 if (!census) throw new Error(`no module census at ${WORKER}/config/modules.yml`);
 const corpus = read<Corpus>(join(WORKER, 'config', 'corpus.yml'));
-const wordpress = read<WordPressCorpus>(join(WORKER, 'config', 'wp-corpus.yml'));
+const wordpress = read<CmsCorpus>(join(WORKER, 'config', 'wp-corpus.yml'));
+const joomla = read<CmsCorpus>(join(WORKER, 'config', 'joomla-corpus.yml'));
 const resultsPath = join(WORKER, 'docs', 'compatibility.json');
 const results: Results | null = existsSync(resultsPath)
 	? JSON.parse(readFileSync(resultsPath, 'utf8'))
@@ -106,227 +138,47 @@ const modules = Object.entries(census.modules)
 		shipping: m.shipping ?? false,
 		custom: false,
 		anachron: false,
-		link: `https://www.drupal.org/project/${projectKey(pkg)}`,
+		link: addonLink({ cms: 'drupal', name: pkg }),
 		// the Verified codebases whose finished site enabled it, filled in below
 		runsIn: [] as string[]
 	}))
 	.sort((a, b) => a.name.localeCompare(b.name));
 
-const passing = new Set(['inline', 'parked', 'degraded']);
-
-// the lane's wording for the causes a reader meets most, restated for someone outside the project
-const PLAIN: [RegExp, (m: RegExpMatchArray) => string][] = [
-	[
-		/^install profile (\S+) needs a fresh Drupal install/,
-		(m) =>
-			`Built as the ${m[1]} install profile. A Drupflare site starts from the standard profile, so this arrives as a migration from a native install, and that migration has not completed yet`
-	],
-	[
-		/^needs upgrade: core (\S+) does not accept Drupal 11/,
-		(m) => `Its core requirement (${m[1]}) does not allow Drupal 11`
-	],
-	[
-		/^enabling (\S+) was refused: Unable to install modules \S+ due to missing modules (\S+?)\./,
-		(m) => `Enabling ${m[1]} needs the module ${m[2]}, which is not on the registry`
-	],
-	[
-		/^enabling (\S+) was refused: Class "[^"]*?(\w+)" does not exist/,
-		(m) =>
-			`Enabling ${m[1]} failed: its routing file names a class, ${m[2]}, that the module does not ship`
-	],
-	[
-		/^installing (\S+) dev-main from the registry failed/,
-		(m) => `Needs ${m[1]} at dev-main, which is only in a git repository, not on the registry`
-	],
-	[
-		/^updb ended in phase halted: cold-interpreter/,
-		() => 'The database update chain waited for a warm interpreter and halted'
-	],
-	[/^not a site: (.*)/, (m) => `Not a site: ${m[1]}`],
-	[
-		/^migrated: .*?(\d+)\/(\d+) registry packages.*?\d+ failed: (.*?)(?:; \d+ rows written|$)/,
-		(m) => {
-			const names = [...m[3]!.matchAll(/(?:^|\| )([\w-]+\/[\w-]+)/g)].map((n) => n[1]);
-			return `Migrated from a native install; ${m[1]} of ${m[2]} registry packages installed, not ${names.join(', ')}`;
-		}
-	],
-	[
-		/^native install of project (\S+)/,
-		(m) =>
-			`The ${m[1]} project's own installer failed in the test rig, before anything reached Drupflare`
-	],
-	[
-		/^native install of Drupal \d+ (\S+) failed/,
-		(m) =>
-			`The ${m[1]} codebase's own installer failed in the test rig, before anything reached Drupflare`
-	],
-	[
-		/^native install of profile (\S+)/,
-		(m) =>
-			`The ${m[1]} distribution's own installer failed in the test rig, before anything reached Drupflare`
-	],
-	[
-		/openy_features \S+ from the registry failed: drupal\/address: no version of drupal\/address matches \^1\.8/,
-		() => "Open Y's openy_features 5.2 requires drupal/address ^1.8, which has no Drupal 11 release"
-	]
-];
-
-// a lane note carries page markup and JSON after its first clause; a tooltip wants the clause
-const reason = (note = '') => {
-	const flat = note
-		.replace(/\s+/g, ' ')
-		.replace(/^blocked by install: /, '')
-		.trim();
-	for (const [re, say] of PLAIN) {
-		const m = flat.match(re);
-		if (m) return say(m);
-	}
-	return note
-		.replace(/<[^>]*>/g, '')
-		.replace(/\s+/g, ' ')
-		.split(/[;|{]/)[0]!
-		.replace(/^blocked by install: /, '')
-		.trim();
-};
-
-// capabilities that failed, grouped by the reason the lane gave, so a shared cause reads once
-const missingOf = (rows: [string, { state: string; note?: string }][]) => {
-	const groups = new Map<string, string[]>();
-	for (const [cap, row] of rows) {
-		if (passing.has(row.state)) continue;
-		const key = reason(row.note) || row.state;
-		groups.set(key, [...(groups.get(key) ?? []), cap]);
-	}
-	return [...groups].map(([why, caps]) => ({ caps, reason: why }));
-};
 // every run that tried a codebase on its pinned commit, whatever it found, with the arm it ran on
-type Run = NonNullable<Results['repos'][string]>;
+// every run that tried a codebase on its pinned commit, whatever it found, with the arm it ran on
 const tried: { id: string; run: Run; arm: 'main' | 'anachron' }[] = [];
-const fixtures = (corpus?.repos ?? []).map((r) => {
-	const base = results?.repos[r.id];
-	// a result for an older commit describes a different codebase, so it does not count
-	const own = base && base.sha === r.sha ? Object.entries(base.rows) : [];
-	// the lane records a core that does not accept Drupal 11 as unsupported on every row, naming it
-	const refusedCore =
-		own.length > 0 && own.every(([, row]) => row.note?.startsWith('needs upgrade:'));
-	// such a codebase is judged by its anachron run when one exists for the same commit
-	const withAnachron = anachronResults?.repos[r.id];
-	const viaAnachron =
-		(refusedCore || own.length === 0) &&
-		withAnachron !== undefined &&
-		withAnachron.sha === r.sha &&
-		Object.keys(withAnachron.rows).length > 0;
-	const run = viaAnachron ? withAnachron : base;
-	const localEntries = viaAnachron ? Object.entries(withAnachron.rows) : own;
-	// a codebase judged by its anachron record follows that record's deployed run when it is newer
-	// than the local one; it is Deployed only when all 13 passed
-	const deployedRun = run?.deployed && run.deployed.sha === r.sha ? run.deployed : null;
-	const newer =
-		viaAnachron &&
-		deployedRun !== null &&
-		run !== undefined &&
-		Object.keys(deployedRun.rows).length === 13 &&
-		deployedRun.date > run.date;
-	const entries = newer ? Object.entries(deployedRun!.rows) : localEntries;
-	const recorded = entries.map(([, row]) => row);
-	const rows = recorded.map((row) => row.state);
-	const upgrade = refusedCore && !viaAnachron;
-	if (run && entries.length > 0 && !upgrade) {
-		tried.push({ id: r.id, run, arm: viaAnachron ? 'anachron' : 'main' });
-	}
-	// a codebase judged on its own run can also have an anachron run at the same commit
-	if (
-		!viaAnachron &&
-		withAnachron &&
-		withAnachron.sha === r.sha &&
-		Object.keys(withAnachron.rows).length > 0
-	) {
-		tried.push({ id: r.id, run: withAnachron, arm: 'anachron' });
-	}
-	// a run that enabled none of the codebase's modules describes the base site, not the codebase
-	const baseOnly = viaAnachron && /\b0\/0 modules enabled/.test(run?.rows['install']?.note ?? '');
-	// the lane's first version refused a profile distribution outright, so no capability ran on Drupflare
-	const notRun =
-		recorded.length > 0 &&
-		recorded.every((row) =>
-			/^(?:blocked by install: )?(?:install profile \S+ needs a fresh Drupal install|native install of (?:profile|project|Drupal \d+ \S+))/.test(
-				row.note ?? ''
-			)
-		);
-	const count = (states: string[]) => rows.filter((s) => states.includes(s)).length;
-	const deployed =
-		deployedRun !== null &&
-		Object.keys(deployedRun.rows).length === 13 &&
-		Object.values(deployedRun.rows).every((row) => passing.has(row.state));
-	return {
-		id: r.id,
-		repo: r.repo,
-		name: r.repo.replace('https://github.com/', ''),
-		cms: 'drupal',
-		sha: r.sha,
-		shape: r.shape,
-		core: r.core,
-		credential: r.credential ?? null,
-		date: rows.length ? (newer ? deployedRun!.date : run!.date) : null,
-		passed: count([...passing]),
-		degraded: count(['degraded']),
-		unsupported: count(['unsupported']),
-		unknown: count(['unknown']),
-		total: rows.length,
-		tested: entries.filter(([, row]) => passing.has(row.state)).map(([cap]) => cap),
-		missing: missingOf(entries),
-		deployedDate: deployed ? deployedRun!.date : null,
-		deployedPlan: deployed ? deployedRun!.plan : null,
-		anachron: viaAnachron,
-		baseOnly,
-		note: ((newer ? deployedRun?.note : undefined) ?? run?.note) || null,
-		blockedCause: notRun
-			? (recorded[0]?.note ?? '').replace(/^blocked by install: /, '').slice(0, 300)
-			: null,
-		state:
-			rows.length === 0
-				? 'pending'
-				: notRun
-					? 'blocked'
-					: upgrade
-						? 'needs-upgrade'
-						: rows.every((s) => passing.has(s))
-							? deployed
-								? 'deployed'
-								: 'verified'
-							: 'partial'
-	};
+// the stock-pack entry (shape `pack`) is a harness mode with no upstream repository, not a codebase
+const upstream = (corpus?.repos ?? []).filter((r) => r.shape !== 'pack');
+const fixtures = upstream.map((r) => {
+	const judged = judgeCodebase(
+		{ ...r, cms: 'drupal' },
+		{
+			base: results?.repos[r.id],
+			anachron: anachronResults?.repos[r.id],
+			rowCount: corpus?.rows.length ?? 13
+		}
+	);
+	for (const t of judged.tried) tried.push({ id: r.id, ...t });
+	return judged.fixture;
 });
 
-// WordPress codebases are pinned and not yet run, so they list as pending
-const pending = (f: {
-	id: string;
-	repo: string;
-	cms: string;
-	sha: string;
-	shape: string;
-	core: string;
-}) => ({
-	...f,
-	name: f.repo.replace('https://github.com/', ''),
-	credential: null,
-	date: null,
-	passed: 0,
-	degraded: 0,
-	unsupported: 0,
-	unknown: 0,
-	total: 0,
-	tested: [] as string[],
-	missing: [] as { caps: string[]; reason: string }[],
-	deployedDate: null,
-	deployedPlan: null,
-	anachron: false,
-	baseOnly: false,
-	blockedCause: null,
-	state: 'pending'
-});
-for (const r of wordpress?.repos ?? []) {
-	fixtures.push(pending({ ...r, cms: 'wordpress', core: r.wordpress }));
+// WordPress and Joomla codebases are judged on the rows that apply to their CMS; the rest are left out
+for (const cc of [wordpress, joomla]) {
+	for (const r of cc?.repos ?? []) {
+		const applying = applyingRows(cc!.rows, { ...cc!.not_verifiable, ...r.not_verifiable });
+		const judged = judgeCodebase(
+			{
+				id: r.id,
+				repo: r.repo,
+				sha: r.sha,
+				shape: r.shape,
+				core: r.wordpress ?? r.joomla ?? 'unknown',
+				cms: cc!.cms
+			},
+			{ base: results?.repos[r.id], applying, rowCount: applying.length }
+		);
+		fixtures.push(judged.fixture);
+	}
 }
 
 // evidence that a module runs in a real codebase, which is not the module's own enable-and-assert
@@ -365,19 +217,13 @@ for (const { id, run, arm } of tried) {
 		if (customNames.has(name)) continue;
 		const key = projectKey(name).toLowerCase();
 		ranIn(key, f.name, arm, () =>
-			tested(key, `drupal/${key}`, `https://www.drupal.org/project/${key}`)
+			tested(key, `drupal/${key}`, addonLink({ cms: 'drupal', name: key }))
 		);
 	}
 	for (const pkg of run.packages ?? []) {
 		const short = pkg.startsWith('drupal/') ? projectKey(pkg).toLowerCase() : null;
 		ranIn(short ?? pkg, f.name, arm, () =>
-			tested(
-				short ?? pkg,
-				pkg,
-				short === null
-					? `https://packagist.org/packages/${pkg}`
-					: `https://www.drupal.org/project/${short}`
-			)
+			tested(short ?? pkg, pkg, addonLink({ cms: 'drupal', name: short ?? pkg }))
 		);
 	}
 	for (const name of customNames) {
@@ -386,11 +232,30 @@ for (const { id, run, arm } of tried) {
 		);
 	}
 }
+// modules the anachron module lane ran on their own, one per record: it is verified when the lane
+// checked that it ran, which is a route it owns or, for a module with none, a clean enable and a
+// rendered site. A Drupal 7 module keeps its own entry, because its name can be a Drupal 11 core
+// module's too
+const anachronModules = existsSync(ANACHRON_MODULES)
+	? (Object.values(JSON.parse(readFileSync(ANACHRON_MODULES, 'utf8'))) as AnachronRecord[])
+	: [];
+if (anachronModules.length === 0) console.error(`no anachron module record at ${ANACHRON_MODULES}`);
+const forcedAnachron = new Set<string>();
+for (const rec of anachronModules) {
+	const row = anachronModuleRow(rec);
+	if (!row) continue;
+	const key = rec.era === 7 ? `${rec.project}:d7` : rec.project;
+	const prior = byKey.get(key);
+	if (prior?.state === 'verified') continue;
+	byKey.set(key, { ...row, runsIn: prior?.runsIn ?? [] });
+	forcedAnachron.add(key);
+}
 for (const [key, m] of byKey) {
 	m.anachron =
-		m.state !== 'verified' &&
-		arms.get(key)?.has('anachron') === true &&
-		!arms.get(key)?.has('main');
+		forcedAnachron.has(key) ||
+		(m.state !== 'verified' &&
+			arms.get(key)?.has('anachron') === true &&
+			!arms.get(key)?.has('main'));
 }
 // the one WordPress plugin a lane has run, on a stock site, once
 const classicEditor: Module = {
@@ -403,7 +268,7 @@ const classicEditor: Module = {
 	shipping: false,
 	custom: false,
 	anachron: false,
-	link: 'https://wordpress.org/plugins/classic-editor/',
+	link: addonLink({ cms: 'wordpress', name: 'classic-editor' }),
 	runsIn: []
 };
 byKey.set(classicEditor.package, classicEditor);

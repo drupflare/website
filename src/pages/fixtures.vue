@@ -493,9 +493,11 @@ const hostOf = (link: string) =>
 		? 'drupal.org'
 		: link.includes('wordpress.org')
 			? 'wordpress.org'
-			: link.includes('github.com')
-				? 'GitHub'
-				: 'Packagist';
+			: link.includes('extensions.joomla.org')
+				? 'the Joomla Extensions Directory'
+				: link.includes('github.com')
+					? 'GitHub'
+					: 'Packagist';
 const stateLabel: Record<Status, string> = {
 	verified: 'Verified',
 	tested: 'Tested',

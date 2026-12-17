@@ -3,12 +3,19 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
+	addonLink,
+	anachronModuleRow,
 	applyCertification,
+	applyingRows,
 	drops,
+	judgeCodebase,
 	keepTier,
 	loadStatus,
+	reason,
+	type AnachronRecord,
 	type Certification,
 	type FixtureRow,
+	type Run,
 	type StatusEntry,
 	type StatusFile
 } from './fixtures-lib';
@@ -291,5 +298,229 @@ describe('keepTier', () => {
 		expect(keepTier([fixture({ id: 'new', state: 'pending' })], prev({}))[0]!.state).toBe(
 			'pending'
 		);
+	});
+});
+
+describe('addonLink', () => {
+	test('a Drupal project goes to drupal.org, with or without the vendor prefix', () => {
+		expect(addonLink({ cms: 'drupal', name: 'views' })).toBe(
+			'https://www.drupal.org/project/views'
+		);
+		expect(addonLink({ cms: 'drupal', name: 'drupal/token' })).toBe(
+			'https://www.drupal.org/project/token'
+		);
+	});
+
+	test('a package from another vendor goes to Packagist', () => {
+		expect(addonLink({ cms: 'drupal', name: 'acme/thing' })).toBe(
+			'https://packagist.org/packages/acme/thing'
+		);
+	});
+
+	test('a WordPress plugin goes to the plugin directory', () => {
+		expect(addonLink({ cms: 'wordpress', name: 'contact-form-7' })).toBe(
+			'https://wordpress.org/plugins/contact-form-7/'
+		);
+	});
+
+	test('a Joomla add-on goes to its Extensions Directory listing and refuses a guess', () => {
+		const listing = 'https://extensions.joomla.org/extension/akeeba-backup/';
+		expect(addonLink({ cms: 'joomla', name: 'akeeba', listing })).toBe(listing);
+		expect(() => addonLink({ cms: 'joomla', name: 'akeeba' })).toThrow();
+		expect(() =>
+			addonLink({ cms: 'joomla', name: 'x', listing: 'https://example.com/x' })
+		).toThrow();
+	});
+
+	test('a custom module goes to its repository, and one without a repository is an error', () => {
+		expect(
+			addonLink({ cms: 'drupal', name: 'mod', custom: true, repo: 'https://github.com/o/r' })
+		).toBe('https://github.com/o/r');
+		expect(() => addonLink({ cms: 'drupal', name: 'mod', custom: true })).toThrow();
+	});
+
+	test('a CMS with no rule is an error', () => {
+		expect(() => addonLink({ cms: 'typo3', name: 'x' })).toThrow();
+	});
+});
+
+describe('anachronModuleRow', () => {
+	const record = (over: Partial<AnachronRecord> = {}): AnachronRecord => ({
+		project: 'views',
+		era: 7,
+		tag: '7.x-3.30',
+		outcome: 'pass, module path asserted',
+		modules: ['views', 'ctools'],
+		checks: ['/views/ajax'],
+		run: 'local:2026-12-16T23:18:36.188Z+anachron:unversioned',
+		...over
+	});
+
+	test('a pass that asserted a path is verified, tagged anachron, and names the path and the dependency', () => {
+		const row = anachronModuleRow(record())!;
+		expect(row.state).toBe('verified');
+		expect(row.anachron).toBe(true);
+		expect(row.cms).toBe('drupal');
+		expect(row.link).toBe('https://www.drupal.org/project/views');
+		expect(row.package).toBe('drupal/views 7.x-3.30');
+		expect(row.verified).toContain('`/views/ajax` answered 200');
+		expect(row.verified).toContain('`ctools`');
+		expect(row.verified).toContain('2026-12-16');
+	});
+
+	test('a pass that only enabled the module is verified too, and says no route was checked', () => {
+		const row = anachronModuleRow(
+			record({
+				project: 'date',
+				outcome: 'pass, enabled and rendered only',
+				modules: ['date'],
+				checks: []
+			})
+		)!;
+		expect(row.state).toBe('verified');
+		expect(row.verified).toContain('without error and the site rendered');
+		expect(row.verified).toContain('No route of its own was checked');
+		expect(row.verified).not.toContain('answered 200');
+	});
+
+	test('a module written for a later core keeps its plain package name', () => {
+		expect(anachronModuleRow(record({ project: 'faq', era: 10, tag: '8.x-1.2' }))!.package).toBe(
+			'drupal/faq'
+		);
+	});
+
+	test('a failure is not a row, and a record with no run date is an error', () => {
+		expect(anachronModuleRow(record({ outcome: 'fail' }))).toBeNull();
+		expect(() => anachronModuleRow(record({ run: 'local' }))).toThrow();
+	});
+});
+
+const ROWS13 = [
+	'install',
+	'container build',
+	'anon render',
+	'auth render',
+	'entity crud',
+	'form submit',
+	'file rw',
+	'queue cron',
+	'outbound http',
+	'update',
+	'cache rebuild',
+	'config import',
+	'module workflow'
+];
+
+const cell = (state: string, note?: string) => (note ? { state, note } : { state });
+
+const drupalCodebase = {
+	id: 'site',
+	repo: 'https://github.com/x/site',
+	sha: 'abc',
+	shape: 'project',
+	core: '10',
+	cms: 'drupal'
+};
+
+describe('judging a Drupal codebase', () => {
+	test('counts the recorded rows by state and reads verified when every row passed', () => {
+		const base = {
+			sha: 'abc',
+			date: '2026-12-01',
+			run: 'r',
+			rows: Object.fromEntries(ROWS13.map((r) => [r, cell('inline')]))
+		} as Run;
+		const { fixture } = judgeCodebase(drupalCodebase, { base, rowCount: 13 });
+		expect(fixture.state).toBe('verified');
+		expect(fixture.total).toBe(13);
+		expect(fixture.passed).toBe(13);
+		expect(fixture.date).toBe('2026-12-01');
+	});
+
+	test('reads partial with exact counts for a mixed run', () => {
+		const rows = Object.fromEntries(ROWS13.map((r) => [r, cell('inline')]));
+		rows['update'] = cell('unsupported', 'refused');
+		rows['cache rebuild'] = cell('unknown');
+		const { fixture } = judgeCodebase(drupalCodebase, {
+			base: { sha: 'abc', date: 'd', run: 'r', rows } as Run,
+			rowCount: 13
+		});
+		expect(fixture.state).toBe('partial');
+		expect(fixture.passed).toBe(11);
+		expect(fixture.unsupported).toBe(1);
+		expect(fixture.unknown).toBe(1);
+		expect(fixture.missing.map((m) => m.caps)).toEqual([['update'], ['cache rebuild']]);
+	});
+
+	test('reads pending, with no row and no date, when the run is for another commit', () => {
+		const base = { sha: 'old', date: 'd', run: 'r', rows: { install: cell('inline') } } as Run;
+		const { fixture } = judgeCodebase(drupalCodebase, { base, rowCount: 13 });
+		expect(fixture.state).toBe('pending');
+		expect(fixture.total).toBe(0);
+		expect(fixture.date).toBeNull();
+	});
+});
+
+describe('judging a WordPress or Joomla codebase', () => {
+	const wp = { ...drupalCodebase, cms: 'wordpress', shape: 'project', core: '7.1.5' };
+	const applying = applyingRows(ROWS13, {
+		'container build': 'no container',
+		'config import': 'no sync'
+	});
+
+	test('lists the applying rows as unknown and pending when nothing has run at its pin', () => {
+		const { fixture, tried } = judgeCodebase(wp, { applying, rowCount: applying.length });
+		expect(applying).toHaveLength(11);
+		expect(fixture.state).toBe('pending');
+		expect(fixture.cms).toBe('wordpress');
+		expect(fixture.total).toBe(11);
+		expect(fixture.unknown).toBe(11);
+		expect(fixture.missing).toEqual([]);
+		expect(tried).toEqual([]);
+	});
+
+	test('counts only the applying rows, and an applying row the run lacks reads unknown', () => {
+		const base = {
+			sha: 'abc',
+			date: '2026-12-16',
+			run: 'r',
+			rows: { install: cell('inline') }
+		} as Run;
+		const { fixture } = judgeCodebase(wp, { base, applying, rowCount: 11 });
+		expect(fixture.state).toBe('partial');
+		expect(fixture.total).toBe(11);
+		expect(fixture.passed).toBe(1);
+		expect(fixture.unknown).toBe(10);
+		expect(fixture.tested).toEqual(['install']);
+	});
+
+	test('reads verified only when every applying row passed', () => {
+		const rows = Object.fromEntries(applying.map((r) => [r, cell('parked')]));
+		const { fixture } = judgeCodebase(wp, {
+			base: { sha: 'abc', date: 'd', run: 'r', rows } as Run,
+			applying,
+			rowCount: 11
+		});
+		expect(fixture.state).toBe('verified');
+		expect(fixture.passed).toBe(11);
+	});
+});
+
+describe('the rows a codebase is judged on', () => {
+	test('leaves out the rows its corpus file exempts', () => {
+		expect(applyingRows(ROWS13, { update: 'x', 'config import': 'y' })).toHaveLength(11);
+		expect(applyingRows(ROWS13)).toHaveLength(13);
+	});
+});
+
+describe('the reason a failed row shows', () => {
+	test('restates a known lane note in plain words', () => {
+		expect(reason('install profile minimal needs a fresh Drupal install; 3 rows')).toMatch(
+			/^Built as the minimal install profile\./
+		);
+	});
+
+	test('cuts an unknown note at its first separator and drops its markup', () => {
+		expect(reason('<b>refused</b> by the host; page markup follows')).toBe('refused by the host');
 	});
 });

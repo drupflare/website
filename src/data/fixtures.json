@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-08",
+	"generated": "2026-12-17",
 	"modules": [
 		{
 			"name": "access_unpublished",
@@ -138,6 +138,18 @@
 			"runsIn": [
 				"USEPA/webcms"
 			]
+		},
+		{
+			"name": "addressfield",
+			"package": "drupal/addressfield 7.x-1.3",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-1.3) and run through anachron on Drupal 11. Enabled with `ctools` on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/addressfield",
+			"runsIn": []
 		},
 		{
 			"name": "addtoany",
@@ -313,6 +325,18 @@
 			]
 		},
 		{
+			"name": "admin_menu",
+			"package": "drupal/admin_menu 7.x-3.0-rc7",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-3.0-rc7) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/admin_menu",
+			"runsIn": []
+		},
+		{
 			"name": "admin_theme",
 			"package": "drupal/admin_theme",
 			"cms": "drupal",
@@ -377,6 +401,30 @@
 			]
 		},
 		{
+			"name": "admin_views",
+			"package": "drupal/admin_views 7.x-1.8",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-1.8) and run through anachron on Drupal 11. Enabled with `admin_views_system_display`, `views`, `views_bulk_operations`, `ctools`, `entity` on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/admin_views",
+			"runsIn": []
+		},
+		{
+			"name": "adminimal_admin_toolbar",
+			"package": "drupal/adminimal_admin_toolbar",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (2.0.0) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/user-interface/adminimal_admin_toolbar` answered 200. Local run, 2026-12-16, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/adminimal_admin_toolbar",
+			"runsIn": []
+		},
+		{
 			"name": "administerusersbyrole",
 			"package": "drupal/administerusersbyrole",
 			"cms": "drupal",
@@ -403,6 +451,18 @@
 			"runsIn": [
 				"unlcms/project-herbie"
 			]
+		},
+		{
+			"name": "advanced_help",
+			"package": "drupal/advanced_help",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (8.x-1.0) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/help/ah` answered 200. Local run, 2026-12-16, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/advanced_help",
+			"runsIn": []
 		},
 		{
 			"name": "advanced_help_block",
@@ -1159,6 +1219,18 @@
 			]
 		},
 		{
+			"name": "audiofield",
+			"package": "drupal/audiofield",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (8.x-1.14) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/audiofield",
+			"runsIn": []
+		},
+		{
 			"name": "auto_entitylabel",
 			"package": "drupal/auto_entitylabel",
 			"cms": "drupal",
@@ -1429,6 +1501,18 @@
 			]
 		},
 		{
+			"name": "block_content_permissions",
+			"package": "drupal/block_content_permissions",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (8.x-1.11) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/block_content_permissions",
+			"runsIn": []
+		},
+		{
 			"name": "block_content_template",
 			"package": "drupal/block_content_template",
 			"cms": "drupal",
@@ -1601,6 +1685,30 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360"
 			]
+		},
+		{
+			"name": "bootstrap_library",
+			"package": "drupal/bootstrap_library",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (2.0.2) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/development/bootstrap_library` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/bootstrap_library",
+			"runsIn": []
+		},
+		{
+			"name": "bootstrap_paragraphs",
+			"package": "drupal/bootstrap_paragraphs",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 8 (5.0.2) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/bootstrap_paragraphs",
+			"runsIn": []
 		},
 		{
 			"name": "bootstrap_sass",
@@ -2603,8 +2711,8 @@
 			"name": "colorbutton",
 			"package": "drupal/colorbutton",
 			"cms": "drupal",
-			"state": "tested",
-			"verified": null,
+			"state": "verified",
+			"verified": "Written for Drupal 10 (8.x-1.5) and run through anachron on Drupal 11. Enabled with `ckeditor`, `panelbutton` on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -4369,6 +4477,18 @@
 			]
 		},
 		{
+			"name": "custom_search",
+			"package": "drupal/custom_search",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (8.x-1.0-beta9) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/custom_search",
+			"runsIn": []
+		},
+		{
 			"name": "cva",
 			"package": "drupal/cva",
 			"cms": "drupal",
@@ -4416,6 +4536,18 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360"
 			]
+		},
+		{
+			"name": "date",
+			"package": "drupal/date 7.x-2.14",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-2.14) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/date",
+			"runsIn": []
 		},
 		{
 			"name": "date_augmenter",
@@ -5105,7 +5237,7 @@
 			"shipping": false,
 			"custom": false,
 			"anachron": false,
-			"link": "https://www.drupal.org/project/earth-app/strata",
+			"link": "https://packagist.org/packages/earth-app/strata",
 			"runsIn": []
 		},
 		{
@@ -5658,6 +5790,18 @@
 			]
 		},
 		{
+			"name": "email",
+			"package": "drupal/email 7.x-1.3",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-1.3) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/email",
+			"runsIn": []
+		},
+		{
 			"name": "embed",
 			"package": "drupal/embed",
 			"cms": "drupal",
@@ -5952,6 +6096,18 @@
 			]
 		},
 		{
+			"name": "entityreference",
+			"package": "drupal/entityreference 7.x-1.9",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-1.9) and run through anachron on Drupal 11. Enabled with `entity`, `ctools` on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/entityreference",
+			"runsIn": []
+		},
+		{
 			"name": "environment_indicator",
 			"package": "drupal/environment_indicator",
 			"cms": "drupal",
@@ -6130,6 +6286,18 @@
 			"runsIn": [
 				"fflch/drupal"
 			]
+		},
+		{
+			"name": "faq",
+			"package": "drupal/faq",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (8.x-1.2) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/faq",
+			"runsIn": []
 		},
 		{
 			"name": "fast_404",
@@ -6355,8 +6523,8 @@
 			"name": "field_collection",
 			"package": "drupal/field_collection",
 			"cms": "drupal",
-			"state": "tested",
-			"verified": null,
+			"state": "verified",
+			"verified": "Written for Drupal 8 (8.x-1.0-alpha1) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/structure/field_collections` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -6681,6 +6849,18 @@
 			]
 		},
 		{
+			"name": "fivestar",
+			"package": "drupal/fivestar",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (8.x-1.0-alpha5) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/fivestar",
+			"runsIn": []
+		},
+		{
 			"name": "fixed_block_content",
 			"package": "drupal/fixed_block_content",
 			"cms": "drupal",
@@ -6741,6 +6921,18 @@
 				"USEPA/webcms",
 				"Vardot/varbase"
 			]
+		},
+		{
+			"name": "flood_unblock",
+			"package": "drupal/flood_unblock",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 9 (3.2.0) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/flood_unblock",
+			"runsIn": []
 		},
 		{
 			"name": "flowdrop",
@@ -7370,6 +7562,18 @@
 			]
 		},
 		{
+			"name": "gmap",
+			"package": "drupal/gmap",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 8 (3.0.3) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/services/gmap` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/gmap",
+			"runsIn": []
+		},
+		{
 			"name": "gmedia",
 			"package": "drupal/gmedia",
 			"cms": "drupal",
@@ -7804,6 +8008,18 @@
 			]
 		},
 		{
+			"name": "image_resize_filter",
+			"package": "drupal/image_resize_filter",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (8.x-1.2) and run through anachron on Drupal 11. Enabled with `ckeditor` on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/image_resize_filter",
+			"runsIn": []
+		},
+		{
 			"name": "image_style_quality",
 			"package": "drupal/image_style_quality",
 			"cms": "drupal",
@@ -7865,6 +8081,18 @@
 			"runsIn": []
 		},
 		{
+			"name": "imagecache_actions",
+			"package": "drupal/imagecache_actions 7.x-1.14",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-1.14) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/imagecache_actions",
+			"runsIn": []
+		},
+		{
 			"name": "imagemagick",
 			"package": "drupal/imagemagick",
 			"cms": "drupal",
@@ -7895,6 +8123,18 @@
 				"droptica/openintranet",
 				"fflch/drupal"
 			]
+		},
+		{
+			"name": "imce_wysiwyg",
+			"package": "drupal/imce_wysiwyg 7.x-1.0",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-1.0) and run through anachron on Drupal 11. Enabled with `imce`, `wysiwyg` on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/imce_wysiwyg",
+			"runsIn": []
 		},
 		{
 			"name": "inline_block_title_automatic",
@@ -8144,6 +8384,18 @@
 			"runsIn": [
 				"fflch/drupal"
 			]
+		},
+		{
+			"name": "jquery_colorpicker",
+			"package": "drupal/jquery_colorpicker",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 9 (3.0.0) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/jquery_colorpicker",
+			"runsIn": []
 		},
 		{
 			"name": "jquery_countdown_timer",
@@ -10017,6 +10269,18 @@
 			]
 		},
 		{
+			"name": "media",
+			"package": "drupal/media 7.x-4.5",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-4.5) and run through anachron on Drupal 11. Enabled with `file_entity`, `views`, `ctools` on a local Drupflare site, and `/admin/config/media/browser` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/media",
+			"runsIn": []
+		},
+		{
 			"name": "media_bulk_upload",
 			"package": "drupal/media_bulk_upload",
 			"cms": "drupal",
@@ -10440,6 +10704,18 @@
 			]
 		},
 		{
+			"name": "menus_attribute",
+			"package": "drupal/menus_attribute",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (8.x-1.3) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/menus_attribute",
+			"runsIn": []
+		},
+		{
 			"name": "mercury",
 			"package": "drupal/mercury",
 			"cms": "drupal",
@@ -10778,6 +11054,18 @@
 			"runsIn": []
 		},
 		{
+			"name": "multiupload_filefield_widget",
+			"package": "drupal/multiupload_filefield_widget 7.x-1.16",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-1.16) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/multiupload_filefield_widget",
+			"runsIn": []
+		},
+		{
 			"name": "mysql",
 			"package": "drupal/mysql",
 			"cms": "drupal",
@@ -10861,6 +11149,18 @@
 			]
 		},
 		{
+			"name": "nice_menus",
+			"package": "drupal/nice_menus",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (2.0.0-beta3) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/user-interface/nice_menus` answered 200. Local run, 2026-12-16, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/nice_menus",
+			"runsIn": []
+		},
+		{
 			"name": "node",
 			"package": "drupal/node",
 			"cms": "drupal",
@@ -10889,6 +11189,18 @@
 				"nextagencyio/drupalx-project",
 				"earth-app/mantle2"
 			]
+		},
+		{
+			"name": "node_clone",
+			"package": "drupal/node_clone 7.x-1.0",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-1.0) and run through anachron on Drupal 11. Enabled with `clone` on a local Drupflare site, and `/admin/config/content/clone` answered 200. Local run, 2026-12-16, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/node_clone",
+			"runsIn": []
 		},
 		{
 			"name": "node_edit_protection",
@@ -13761,6 +14073,18 @@
 			]
 		},
 		{
+			"name": "optimizedb",
+			"package": "drupal/optimizedb",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 9 (8.x-1.0-rc3) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/development/optimizedb` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/optimizedb",
+			"runsIn": []
+		},
+		{
 			"name": "optional_end_date",
 			"package": "drupal/optional_end_date",
 			"cms": "drupal",
@@ -13888,6 +14212,18 @@
 			"runsIn": [
 				"fflch/drupal"
 			]
+		},
+		{
+			"name": "panelizer",
+			"package": "drupal/panelizer",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (8.x-5.0) and run through anachron on Drupal 11. Enabled with `core_context` on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/panelizer",
+			"runsIn": []
 		},
 		{
 			"name": "panels",
@@ -14270,6 +14606,18 @@
 			]
 		},
 		{
+			"name": "php",
+			"package": "drupal/php",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (8.x-1.2) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/php",
+			"runsIn": []
+		},
+		{
 			"name": "phpass",
 			"package": "drupal/phpass",
 			"cms": "drupal",
@@ -14283,6 +14631,18 @@
 				"USEPA/webcms",
 				"openculturas/openculturas-distribution"
 			]
+		},
+		{
+			"name": "picture",
+			"package": "drupal/picture",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 8 (8.x-1.0) and run through anachron on Drupal 11. Enabled with `breakpoints`, `ctools` on a local Drupflare site, and `/admin/config/media/picture` answered 200. Local run, 2026-12-17, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/picture",
+			"runsIn": []
 		},
 		{
 			"name": "plugin",
@@ -14629,6 +14989,18 @@
 				"lagoon-examples/drupal-cachebackend",
 				"earth-app/mantle2"
 			]
+		},
+		{
+			"name": "references",
+			"package": "drupal/references 7.x-2.4",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-2.4) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/references",
+			"runsIn": []
 		},
 		{
 			"name": "replicate",
@@ -15612,6 +15984,18 @@
 			]
 		},
 		{
+			"name": "services",
+			"package": "drupal/services",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 10 (5.0.0-beta10) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/structure/service_endpoint` answered 200. Local run, 2026-12-16, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/services",
+			"runsIn": []
+		},
+		{
 			"name": "settings_tray",
 			"package": "drupal/settings_tray",
 			"cms": "drupal",
@@ -16127,6 +16511,18 @@
 			]
 		},
 		{
+			"name": "special_menu_items",
+			"package": "drupal/special_menu_items 7.x-2.2",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-2.2) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/special_menu_items",
+			"runsIn": []
+		},
+		{
 			"name": "sqlite",
 			"package": "drupal/sqlite",
 			"cms": "drupal",
@@ -16265,6 +16661,18 @@
 			"runsIn": [
 				"Vardot/varbase"
 			]
+		},
+		{
+			"name": "strongarm",
+			"package": "drupal/strongarm 7.x-2.0",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-2.0) and run through anachron on Drupal 11. Enabled with `ctools` on a local Drupflare site, and `/admin/config/development/strongarm` answered 200. Local run, 2026-12-16, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/strongarm",
+			"runsIn": []
 		},
 		{
 			"name": "structure_sync",
@@ -18634,11 +19042,23 @@
 			]
 		},
 		{
+			"name": "variable",
+			"package": "drupal/variable 7.x-2.5",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-2.5) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-17, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/variable",
+			"runsIn": []
+		},
+		{
 			"name": "variationcache",
 			"package": "drupal/variationcache",
 			"cms": "drupal",
-			"state": "tested",
-			"verified": null,
+			"state": "verified",
+			"verified": "Written for Drupal 10 (8.x-1.5) and run through anachron on Drupal 11. Enabled on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
 			"shipping": false,
 			"custom": false,
 			"anachron": true,
@@ -18842,6 +19262,18 @@
 				"nextagencyio/drupalx-project",
 				"earth-app/mantle2"
 			]
+		},
+		{
+			"name": "views",
+			"package": "drupal/views 7.x-3.30",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-3.30) and run through anachron on Drupal 11. Enabled with `ctools` on a local Drupflare site, and `/views/ajax` answered 200. Local run, 2026-12-16, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/views",
+			"runsIn": []
 		},
 		{
 			"name": "views_add_button",
@@ -19123,6 +19555,18 @@
 			"runsIn": [
 				"droptica/openintranet"
 			]
+		},
+		{
+			"name": "views_php",
+			"package": "drupal/views_php 7.x-1.1",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-1.1) and run through anachron on Drupal 11. Enabled with `views`, `ctools` on a local Drupflare site without error and the site rendered. Local run, 2026-12-16, n=1. No route of its own was checked.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/views_php",
+			"runsIn": []
 		},
 		{
 			"name": "views_send",
@@ -19591,6 +20035,18 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360"
 			]
+		},
+		{
+			"name": "wysiwyg",
+			"package": "drupal/wysiwyg 7.x-2.10",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-2.10) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/content/wysiwyg` answered 200. Local run, 2026-12-16, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/wysiwyg",
+			"runsIn": []
 		},
 		{
 			"name": "xmlsitemap",
@@ -20361,7 +20817,13 @@
 				"streak": 3,
 				"failing": [],
 				"intervalDays": 3
-			}
+			},
+			"ref": {
+				"kind": "commit",
+				"name": "2db2e15",
+				"url": "https://github.com/farmOS/farmOS/commit/2db2e15a34550aa5fb184dff237cc92cfa855f60"
+			},
+			"certNote": "Certified at 8fe6a58 on 2026-12-14. Commit 2db2e15 is newer and not certified yet."
 		},
 		{
 			"id": "open_social",
@@ -20499,7 +20961,13 @@
 				"streak": 3,
 				"failing": [],
 				"intervalDays": 3
-			}
+			},
+			"ref": {
+				"kind": "commit",
+				"name": "ff17a42",
+				"url": "https://github.com/thunder/thunder-distribution/commit/ff17a42db579d95f6a7d5b884a4b99c148d52811"
+			},
+			"certNote": "Certified at 50686db on 2026-11-24. Commit ff17a42 is newer and not certified yet."
 		},
 		{
 			"id": "varbase",
@@ -20589,7 +21057,13 @@
 				"streak": 3,
 				"failing": [],
 				"intervalDays": 3
-			}
+			},
+			"ref": {
+				"kind": "commit",
+				"name": "bbcf44f",
+				"url": "https://github.com/govCMS/GovCMS/commit/bbcf44f6869d130318af947d953874400b8231f9"
+			},
+			"certNote": "Certified at b68803f on 2026-11-24. Commit bbcf44f is newer and not certified yet."
 		},
 		{
 			"id": "herbie",
@@ -20764,11 +21238,22 @@
 				"date": "2026-12-04",
 				"at": "2026-12-04T04:49:45.029Z",
 				"source": "scheduled",
-				"expires": "2026-12-18",
+				"expires": "2026-12-04",
 				"streak": 4,
 				"anachron": "f72d300",
 				"failing": [],
+				"last_certified_by": "4de8403b60f8c9c91d8966a65ff4ebb0537582bc",
+				"last_certified_date": "2026-12-04",
+				"head": "4de8403b60f8c9c91d8966a65ff4ebb0537582bc",
+				"branch": "4.x",
+				"tag": "4.1.1",
+				"tag_commit": "f4c25c7a83e612ddaef747e73b28cea21da82f08",
 				"intervalDays": 3
+			},
+			"ref": {
+				"kind": "tag",
+				"name": "4.1.1",
+				"url": "https://github.com/localgovdrupal/localgov_microsites_project/releases/tag/4.1.1"
 			}
 		},
 		{
@@ -21468,7 +21953,13 @@
 				"streak": 3,
 				"failing": [],
 				"intervalDays": 3
-			}
+			},
+			"ref": {
+				"kind": "commit",
+				"name": "50f0238",
+				"url": "https://github.com/e0ipso/simple_oauth_21/commit/50f02388c85605e4532f85efee77078153acabd4"
+			},
+			"certNote": "Certified at f2b7314 on 2026-11-24. Commit 50f0238 is newer and not certified yet."
 		},
 		{
 			"id": "lagoon_cachebackend",
@@ -21521,7 +22012,13 @@
 				"streak": 3,
 				"failing": [],
 				"intervalDays": 3
-			}
+			},
+			"ref": {
+				"kind": "commit",
+				"name": "1bc7945",
+				"url": "https://github.com/lagoon-examples/drupal-cachebackend/commit/1bc7945f79d56766bc2440e35340a4b47f6e338b"
+			},
+			"certNote": "Certified at dc070ad on 2026-11-24. Commit 1bc7945 is newer and not certified yet."
 		},
 		{
 			"id": "fflch",
@@ -21724,57 +22221,63 @@
 		{
 			"id": "bedrock",
 			"repo": "https://github.com/roots/bedrock",
+			"name": "roots/bedrock",
+			"cms": "wordpress",
 			"sha": "c64c80e6c95eedfb5b2ab4c5fd88c82653c70566",
 			"shape": "project",
-			"wordpress": "7.1.5",
-			"install": "composer",
-			"assessment": "pending",
-			"licence": "MIT",
-			"cms": "wordpress",
 			"core": "7.1.5",
-			"name": "roots/bedrock",
 			"credential": null,
-			"date": null,
-			"passed": 0,
+			"date": "2026-12-17",
+			"passed": 11,
 			"degraded": 0,
 			"unsupported": 0,
 			"unknown": 0,
-			"total": 0,
-			"tested": [],
+			"total": 11,
+			"tested": [
+				"install",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"update",
+				"cache rebuild",
+				"module workflow"
+			],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "verified",
 			"certification": null
 		},
 		{
 			"id": "pantheon-wordpress-composer",
 			"repo": "https://github.com/pantheon-systems/wordpress-composer",
+			"name": "pantheon-systems/wordpress-composer",
+			"cms": "wordpress",
 			"sha": "30900e7e389a1bc811a710208f74c30cb495101f",
 			"shape": "project",
-			"wordpress": "7.1.5",
-			"install": "composer",
-			"assessment": "pending",
-			"licence": "NOASSERTION",
-			"cms": "wordpress",
 			"core": "7.1.5",
-			"name": "pantheon-systems/wordpress-composer",
 			"credential": null,
 			"date": null,
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
-			"unknown": 0,
-			"total": 0,
+			"unknown": 11,
+			"total": 11,
 			"tested": [],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "pending",
 			"certification": null
@@ -21782,28 +22285,25 @@
 		{
 			"id": "underscores",
 			"repo": "https://github.com/Automattic/_s",
+			"name": "Automattic/_s",
+			"cms": "wordpress",
 			"sha": "a783f9786c5474b9fe62babeb63eefc7763ac658",
 			"shape": "theme",
-			"wordpress": "unknown",
-			"install": "unzip",
-			"assessment": "pending",
-			"licence": "GPL-2.0",
-			"cms": "wordpress",
 			"core": "unknown",
-			"name": "Automattic/_s",
 			"credential": null,
 			"date": null,
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
-			"unknown": 0,
-			"total": 0,
+			"unknown": 11,
+			"total": 11,
 			"tested": [],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "pending",
 			"certification": null
@@ -21811,28 +22311,25 @@
 		{
 			"id": "hpmv4",
 			"repo": "https://github.com/Houston-Public-Media/hpmv4",
+			"name": "Houston-Public-Media/hpmv4",
+			"cms": "wordpress",
 			"sha": "146ee07309ada3d3f3da2a39a8e7f098ebbe0802",
 			"shape": "project",
-			"wordpress": "7.1.5",
-			"install": "composer",
-			"assessment": "pending",
-			"licence": "MIT",
-			"cms": "wordpress",
 			"core": "7.1.5",
-			"name": "Houston-Public-Media/hpmv4",
 			"credential": null,
 			"date": null,
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
-			"unknown": 0,
-			"total": 0,
+			"unknown": 11,
+			"total": 11,
 			"tested": [],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "pending",
 			"certification": null
@@ -21840,28 +22337,25 @@
 		{
 			"id": "yardinternet-brave",
 			"repo": "https://github.com/yardinternet/brave",
+			"name": "yardinternet/brave",
+			"cms": "wordpress",
 			"sha": "f0dcc0f8043250e4b1b0b86f684cb9ab41cabe21",
 			"shape": "project",
-			"wordpress": "7.1.*",
-			"install": "composer",
-			"assessment": "pending",
-			"licence": "MIT",
-			"cms": "wordpress",
 			"core": "7.1.*",
-			"name": "yardinternet/brave",
 			"credential": null,
 			"date": null,
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
-			"unknown": 0,
-			"total": 0,
+			"unknown": 11,
+			"total": 11,
 			"tested": [],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "pending",
 			"certification": null
@@ -21869,28 +22363,25 @@
 		{
 			"id": "smededwards-portfolio",
 			"repo": "https://github.com/smededwards/portfolio",
+			"name": "smededwards/portfolio",
+			"cms": "wordpress",
 			"sha": "6664afa195119c9ec7742c8f2818d8a502b9b6eb",
 			"shape": "project",
-			"wordpress": "~7.1.3",
-			"install": "composer",
-			"assessment": "pending",
-			"licence": "MIT",
-			"cms": "wordpress",
 			"core": "~7.1.3",
-			"name": "smededwards/portfolio",
 			"credential": null,
 			"date": null,
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
-			"unknown": 0,
-			"total": 0,
+			"unknown": 11,
+			"total": 11,
 			"tested": [],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "pending",
 			"certification": null
@@ -21898,28 +22389,25 @@
 		{
 			"id": "bedwind",
 			"repo": "https://github.com/Toms15/bedwind",
+			"name": "Toms15/bedwind",
+			"cms": "wordpress",
 			"sha": "b28e86be1c4f719654eb8fdd7ffe619084f53b59",
 			"shape": "project",
-			"wordpress": "~7.1.0",
-			"install": "composer, npm",
-			"assessment": "pending",
-			"licence": "MIT",
-			"cms": "wordpress",
 			"core": "~7.1.0",
-			"name": "Toms15/bedwind",
 			"credential": null,
 			"date": null,
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
-			"unknown": 0,
-			"total": 0,
+			"unknown": 11,
+			"total": 11,
 			"tested": [],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "pending",
 			"certification": null
@@ -21927,28 +22415,25 @@
 		{
 			"id": "sparkpress",
 			"repo": "https://github.com/sparkbox/sparkpress-wordpress-starter",
+			"name": "sparkbox/sparkpress-wordpress-starter",
+			"cms": "wordpress",
 			"sha": "1e55a60586cfcde13b3ff426a528f9f69a638533",
 			"shape": "project",
-			"wordpress": "6.4",
-			"install": "docker",
-			"assessment": "pending",
-			"licence": "GPL-3.0",
-			"cms": "wordpress",
 			"core": "6.4",
-			"name": "sparkbox/sparkpress-wordpress-starter",
 			"credential": null,
 			"date": null,
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
-			"unknown": 0,
-			"total": 0,
+			"unknown": 11,
+			"total": 11,
 			"tested": [],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "pending",
 			"certification": null
@@ -21956,28 +22441,25 @@
 		{
 			"id": "vip-go-skeleton",
 			"repo": "https://github.com/Automattic/vip-go-skeleton",
+			"name": "Automattic/vip-go-skeleton",
+			"cms": "wordpress",
 			"sha": "05eb1b12fa9a3b64263f7f3bf60e39f24675c5bc",
 			"shape": "project",
-			"wordpress": "unknown",
-			"install": "composer (PHPCS only)",
-			"assessment": "pending",
-			"licence": "unknown",
-			"cms": "wordpress",
 			"core": "unknown",
-			"name": "Automattic/vip-go-skeleton",
 			"credential": null,
 			"date": null,
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
-			"unknown": 0,
-			"total": 0,
+			"unknown": 11,
+			"total": 11,
 			"tested": [],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "pending",
 			"certification": null
@@ -21985,28 +22467,25 @@
 		{
 			"id": "timber-starter-theme",
 			"repo": "https://github.com/timber/starter-theme",
+			"name": "timber/starter-theme",
+			"cms": "wordpress",
 			"sha": "c3977b7522dfcc222bb73234606dcfbc4fc3166d",
 			"shape": "theme",
-			"wordpress": "unknown",
-			"install": "unzip",
-			"assessment": "pending",
-			"licence": "MIT",
-			"cms": "wordpress",
 			"core": "unknown",
-			"name": "timber/starter-theme",
 			"credential": null,
 			"date": null,
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
-			"unknown": 0,
-			"total": 0,
+			"unknown": 11,
+			"total": 11,
 			"tested": [],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "pending",
 			"certification": null
@@ -22014,28 +22493,25 @@
 		{
 			"id": "webredone-theme-redone",
 			"repo": "https://github.com/webredone/theme-redone",
+			"name": "webredone/theme-redone",
+			"cms": "wordpress",
 			"sha": "1b016b92c4593563c030e995870b9fb6d102cc6e",
 			"shape": "theme",
-			"wordpress": "unknown",
-			"install": "unknown",
-			"assessment": "pending",
-			"licence": "MIT",
-			"cms": "wordpress",
 			"core": "unknown",
-			"name": "webredone/theme-redone",
 			"credential": null,
 			"date": null,
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
-			"unknown": 0,
-			"total": 0,
+			"unknown": 11,
+			"total": 11,
 			"tested": [],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "pending",
 			"certification": null
@@ -22043,28 +22519,25 @@
 		{
 			"id": "themakercity",
 			"repo": "https://github.com/WenderHost/themakercity",
+			"name": "WenderHost/themakercity",
+			"cms": "wordpress",
 			"sha": "dd9e60fc75d376ba0a2737bec9f77d743b983283",
 			"shape": "project",
-			"wordpress": "^7",
-			"install": "composer",
-			"assessment": "pending",
-			"licence": "MIT",
-			"cms": "wordpress",
 			"core": "^7",
-			"name": "WenderHost/themakercity",
 			"credential": null,
 			"date": null,
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
-			"unknown": 0,
-			"total": 0,
+			"unknown": 11,
+			"total": 11,
 			"tested": [],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "pending",
 			"certification": null
@@ -22072,28 +22545,25 @@
 		{
 			"id": "bedrock-demo-northwind",
 			"repo": "https://github.com/goranstosic/bedrock-demo",
+			"name": "goranstosic/bedrock-demo",
+			"cms": "wordpress",
 			"sha": "0b9fa94deebab31423904d4bace11e7028a5ea70",
 			"shape": "project",
-			"wordpress": "~7.1.5",
-			"install": "composer",
-			"assessment": "pending",
-			"licence": "NOASSERTION",
-			"cms": "wordpress",
 			"core": "~7.1.5",
-			"name": "goranstosic/bedrock-demo",
 			"credential": null,
 			"date": null,
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
-			"unknown": 0,
-			"total": 0,
+			"unknown": 11,
+			"total": 11,
 			"tested": [],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "pending",
 			"certification": null
@@ -22101,28 +22571,395 @@
 		{
 			"id": "universsensoriel-store",
 			"repo": "https://github.com/HassanNdam/universsensoriel",
+			"name": "HassanNdam/universsensoriel",
+			"cms": "wordpress",
 			"sha": "fc5b851b09f1558986b3f53f81fd1c3c8a682319",
 			"shape": "project",
-			"wordpress": "7.1.4",
-			"install": "composer",
-			"assessment": "pending",
-			"licence": "MIT",
-			"cms": "wordpress",
 			"core": "7.1.4",
-			"name": "HassanNdam/universsensoriel",
 			"credential": null,
 			"date": null,
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
-			"unknown": 0,
-			"total": 0,
+			"unknown": 11,
+			"total": 11,
 			"tested": [],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "stock-joomla-cms-6.2.0",
+			"repo": "https://github.com/joomla/joomla-cms",
+			"name": "joomla/joomla-cms",
+			"cms": "joomla",
+			"sha": "d7b2268f9184b67866156afb5446717e0612d169",
+			"shape": "distribution",
+			"core": "6.2.0",
+			"credential": null,
+			"date": "2026-12-17",
+			"passed": 6,
+			"degraded": 1,
+			"unsupported": 3,
+			"unknown": 1,
+			"total": 10,
+			"tested": [
+				"install",
+				"anon render",
+				"auth render",
+				"form submit",
+				"cache rebuild",
+				"module workflow"
+			],
+			"missing": [
+				{
+					"caps": [
+						"entity crud"
+					],
+					"reason": "article 1 is listed without the updated title (the list shows \"corpus 88afa705\")"
+				},
+				{
+					"caps": [
+						"file rw"
+					],
+					"reason": "the upload answered 200 and the file is absent on the next request: the media manager writes under the interpreter's own filesystem, which lasts one request (docs/architecture/joomla.md), and no host file-store seam maps Joomla (src/db/file-store.ts keys only public:// URIs)"
+				},
+				{
+					"caps": [
+						"queue cron"
+					],
+					"reason": "no task run is logged"
+				},
+				{
+					"caps": [
+						"outbound http"
+					],
+					"reason": "Joomla's HTTP transport has no path to the host: the Drupal HttpsStreamWrapper is registered only by the Drupal module, and src/joomla and src/site/php/joomla mount no fetch shim"
+				}
+			],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "partial",
+			"certification": null
+		},
+		{
+			"id": "legacy-joomla-cms-5.4.112",
+			"repo": "https://github.com/joomla/joomla-cms",
+			"name": "joomla/joomla-cms",
+			"cms": "joomla",
+			"sha": "b36481307b388ac506363f9e2773ef804831c18c",
+			"shape": "distribution",
+			"core": "5.4.112",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 10,
+			"total": 10,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "legacy-joomla-cms-4.4.14",
+			"repo": "https://github.com/joomla/joomla-cms",
+			"name": "joomla/joomla-cms",
+			"cms": "joomla",
+			"sha": "e215057c5e76676b7711e603f36cdafaa21fe323",
+			"shape": "distribution",
+			"core": "4.4.14",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 10,
+			"total": 10,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "legacy-joomla-cms-3.10.12",
+			"repo": "https://github.com/joomla/joomla-cms",
+			"name": "joomla/joomla-cms",
+			"cms": "joomla",
+			"sha": "b0baf82cec2657ec693499ce2f78319e12fe2186",
+			"shape": "distribution",
+			"core": "3.10.12",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 10,
+			"total": 10,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "helix-ultimate",
+			"repo": "https://github.com/JoomShaper/helix-ultimate",
+			"name": "JoomShaper/helix-ultimate",
+			"cms": "joomla",
+			"sha": "7fda9115055f5fa84eccdd4ec91e4af100fa5f73",
+			"shape": "template",
+			"core": "unknown",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 10,
+			"total": 10,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "gantry5-framework",
+			"repo": "https://github.com/gantry/gantry5",
+			"name": "gantry/gantry5",
+			"cms": "joomla",
+			"sha": "68ea512c01bdb8369c639bc2765e69e2295a66d6",
+			"shape": "template",
+			"core": "5 (JED compatibility field J5)",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 10,
+			"total": 10,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "extly-extension-skeleton-for-joomla",
+			"repo": "https://github.com/Extly/extension-skeleton-for-joomla",
+			"name": "Extly/extension-skeleton-for-joomla",
+			"cms": "joomla",
+			"sha": "503cae23e5ae60999c12f8c21c8b850bcf634b01",
+			"shape": "extension",
+			"core": "unknown",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 10,
+			"total": 10,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "fabrik-3x-legacy",
+			"repo": "https://github.com/Fabrik/fabrik",
+			"name": "Fabrik/fabrik",
+			"cms": "joomla",
+			"sha": "4c41f4d9c3aab4d3f74c85115128297008626769",
+			"shape": "extension",
+			"core": "3.x only (repo description and opening README notice)",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 10,
+			"total": 10,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "phoca-gallery",
+			"repo": "https://github.com/PhocaCz/PhocaGallery",
+			"name": "PhocaCz/PhocaGallery",
+			"cms": "joomla",
+			"sha": "5465c0b1e060d91face3fd31d97b7c608651ee94",
+			"shape": "extension",
+			"core": "5 and 6 (JED text; repo version not read)",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 10,
+			"total": 10,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "kunena-forum-k7.1",
+			"repo": "https://github.com/Kunena/Kunena-Forum",
+			"name": "Kunena/Kunena-Forum",
+			"cms": "joomla",
+			"sha": "88f06adb90db57a8ce205c16d24950d61e4397cf",
+			"shape": "extension",
+			"core": "6.x and 5.x (repo description)",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 10,
+			"total": 10,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "dpcalendar-free",
+			"repo": "https://github.com/Digital-Peak/DPCalendar-Free",
+			"name": "Digital-Peak/DPCalendar-Free",
+			"cms": "joomla",
+			"sha": "04a6110d95a47440f798b29437f5268f3484c3cc",
+			"shape": "extension",
+			"core": "unknown (repo not read for target; JED lists J4 to J6)",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 10,
+			"total": 10,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "joomgallery-fork",
+			"repo": "https://github.com/JoomGalleryfriends/JoomGallery",
+			"name": "JoomGalleryfriends/JoomGallery",
+			"cms": "joomla",
+			"sha": "992af512179c0d3260358f14e6b1c08557bd797d",
+			"shape": "extension",
+			"core": "5.x and 6.x (JED compatibility field)",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 10,
+			"total": 10,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "attachments",
+			"repo": "https://github.com/jmcameron/attachments",
+			"name": "jmcameron/attachments",
+			"cms": "joomla",
+			"sha": "5b4cee7863addedab63e8d3adc95ba9ef9ebbff9",
+			"shape": "extension",
+			"core": "J3 to J6 (JED compatibility field)",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 10,
+			"total": 10,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
 			"blockedCause": null,
 			"state": "pending",
 			"certification": null

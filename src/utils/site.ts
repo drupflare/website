@@ -1,9 +1,9 @@
 export const SITE_NAME = 'Drupflare';
 export const SITE_URL = 'https://drupflare.com';
 export const SITE_DESCRIPTION =
-	'Drupal on Cloudflare Workers. No servers, no containers, no origin.';
+	'CMS hosting, minus the server. Drupal and more on Cloudflare Workers: no servers, no containers, no origin.';
 export const THEME_COLOR = '#0a0a0a';
-export const SITE_TAGLINE = 'Drupal on Cloudflare Workers';
+export const SITE_TAGLINE = 'CMS Hosting, Minus the Server';
 
 export const GITHUB_ORG = 'https://github.com/drupflare';
 export const WORKER_REPO = 'https://github.com/drupflare/worker';

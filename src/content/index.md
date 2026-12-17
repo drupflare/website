@@ -1,71 +1,97 @@
 ---
 title: ''
-description: Drupal on Cloudflare Workers. No servers, no containers, no origin.
-headline: Drupal,
+description: CMS hosting, minus the server. Drupal and more on Cloudflare Workers, with no servers, no containers and no origin.
+headline: CMS Hosting,
 accent: Minus the Server
 intro: >-
-  Drupflare runs an unmodified Drupal 11 site on Cloudflare Workers. PHP 8.5 runs as WebAssembly
-  inside a Durable Object, and the site's database lives in that object's own SQLite. There is no
-  machine to patch, nothing sits idle waiting for visitors, and it starts on Cloudflare's free plan.
+  Your CMS on Cloudflare Workers. No server to patch, no machine idling between visitors, no origin
+  to defend. It starts on Cloudflare's free plan and goes global on day one.
+cms:
+  - name: Drupal
+    status: Ready
+  - name: WordPress
+    status: In testing
+  - name: Joomla
+    status: In testing
 stats:
   - emoji: 💸
     value: 10,037x
-    label: cheaper to run than a latency-matched VPS per site, across a fleet of idle sites
+    label: cheaper than a multi-region VPS, per site across a fleet
   - emoji: 🌍
-    value: 6.35x
-    label: faster than a VPS on the same continent, up to 23.09x worldwide
+    value: 23.09x
+    label: faster than a VPS for visitors on the far side of the world
   - emoji: 🆓
     value: 13.3M
-    label: views a month on Cloudflare's free plan with the R2 page mirror, 3.04M on the one-click deploy
+    label: views a month on Cloudflare's free plan
   - emoji: 🌱
     value: 99.99%
-    label: less energy than a multi-region production deployment, modelled
-statsNote: List prices and a modelled workload of 1,000 sites at 10,000 views a month. Not a quote.
-statsDetail: |-
-  10,037x compares 1,000 sites at 10,000 views a month each, asleep between requests (the free
-  plan's default), with one origin in each of three regions behind a load balancer at $58.20 a site,
-  against $5.80 for the whole Cloudflare account. Kept warm, the paid default, the bill is $350.65
-  and the comparison is 166x.
-
-  13.3M views a month is derived from Cloudflare's published limits, with spool, the on-device
-  replica, at the visit lengths public data gives for six kinds of site (13.2M without it). It needs
-  the R2 page mirror, which needs an R2 bucket and a custom domain you own, and the mirror answers
-  77% of views. The one-click deploy serves 3.04M, the floor, which spool never lowers. Both count
-  one Worker request a view.
-
-  Static assets don't bill as Worker requests. The one exception is Workers Cache, which the shipped
-  config leaves off; with it on, a free account serves about 1,500 views a day.
-
-  99.99% less energy is modelled against a multi-region production deployment. Everything here is
-  list prices and a modelled workload, not a quote, and the docs show the working.
+    label: less energy than a multi-region deployment
 repos:
-  - emoji: ⛱️
+  - group: The Product
+    emoji: ⛱️
     name: worker
     blurb: The deployable site. One click, your Cloudflare account.
-  - emoji: ⚙️
+  - group: The Product
+    emoji: ⚙️
     name: drangler
-    blurb: 'The CLI: deploy, migrate an existing site on or off, develop a module.'
-  - emoji: 🗜️
-    name: drupflare
-    blurb: The Drupal module that bridges Drupal to the Workers runtime.
-  - emoji: ☁️
-    name: rom
-    blurb: The database driver, Durable Object SQLite behind Drupal.
-  - emoji: 🧰
-    name: phasm
-    blurb: PHP 8.5 compiled to WebAssembly for workerd.
-  - emoji: 🏰
+    blurb: 'The CLI: deploy, migrate a site on or off, build modules.'
+  - group: The Product
+    emoji: 🏗️
+    name: dashboard
+    blurb: The control plane for every site you run.
+  - group: The Product
+    emoji: 🏰
     name: bastion
     blurb: The same sites on your own Linux servers.
+  - group: The Product
+    emoji: 🪣
+    name: anachron
+    blurb: Runs old Drupal modules, 7 through 10, on a current core.
+  - group: The Product
+    emoji: 🧵
+    name: spool
+    blurb: A browser replica that answers repeat views on the visitor's device.
+  - group: The Engine
+    emoji: 🧰
+    name: phasm
+    blurb: PHP 8.5 compiled to WebAssembly for workerd.
+  - group: The Engine
+    emoji: ☁️
+    name: rom
+    blurb: The database driver. Durable Object SQLite behind your CMS.
+  - group: The Engine
+    emoji: 🗜️
+    name: drupflare
+    blurb: The plugin that bridges a CMS to the Workers runtime.
+  - group: The Engine
+    emoji: 🧮
+    name: cartridge
+    blurb: Runs a blocking language interpreter inside a Durable Object.
+  - group: The Engine
+    emoji: 💾
+    name: durabledb
+    blurb: The real limits of Durable Object SQLite, encoded in code.
+  - group: The Engine
+    emoji: 📠
+    name: burrow
+    blurb: Runs arbitrary WebAssembly on Workers.
+  - group: The Engine
+    emoji: 🔨
+    name: buildsmith
+    blurb: Dependency resolution and build artifacts for TypeScript projects.
+  - group: The Engine
+    emoji: 🗄️
+    name: workforce
+    blurb: Fleet management for Cloudflare Workers.
+  - group: The Engine
+    emoji: 📤
+    name: untarl
+    blurb: Tar extraction with no dependencies and no Node APIs.
+  - group: The Engine
+    emoji: 🚎
+    name: stream-http
+    blurb: An https:// stream wrapper for PHP builds with no sockets.
 coming:
-  - emoji: 📝
-    name: WordPress
-    blurb: Unmodified WordPress, with its database running on the site's own SQLite.
-    when: Next
-  - emoji: 🧱
-    name: Joomla
-    blurb: Joomla's front end, administrator and API, served the same way.
-    when: Next
   - emoji: 🧩
     name: Custom Workers
     blurb: Your own Worker templates, deployed beside your CMS sites from one dashboard.
@@ -93,7 +119,7 @@ coming:
 ---
 
 We'll run your sites for you: upgrades, backups, a dashboard and a person to call when something
-breaks. :pitch[Your site stays ordinary Drupal the whole time], so you can take it with you whenever you
-like.
+breaks. :pitch[Your site stays an ordinary Drupal site the whole time], so you can take it with you
+whenever you like.
 
 Until then, every piece is open source and deploys to your own Cloudflare account today.

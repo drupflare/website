@@ -6,8 +6,10 @@
 			<div class="max-w-sm space-y-2">
 				<p class="text-highlighted font-display font-bold">{{ SITE_NAME }}</p>
 				<p>
-					Open source under the MIT license. Drupal is a registered trademark of Dries Buytaert.
-					Drupflare is not affiliated with or endorsed by the Drupal Association or Cloudflare.
+					Open source under the MIT license, with the dashboard under AGPL-3.0. Drupal is a
+					registered trademark of Dries Buytaert, WordPress of the WordPress Foundation and Joomla!
+					of Open Source Matters, Inc. Drupflare is not affiliated with or endorsed by any of them,
+					or by Cloudflare.
 				</p>
 			</div>
 			<ul class="flex flex-wrap justify-center gap-x-6 sm:flex-col sm:justify-start">

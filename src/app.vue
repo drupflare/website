@@ -52,7 +52,7 @@ useSeoMeta({
 	ogImage: `${SITE_URL}/og.png`,
 	ogImageWidth: 1200,
 	ogImageHeight: 630,
-	ogImageAlt: 'Drupflare: Drupal, Minus the Server',
+	ogImageAlt: 'Drupflare: CMS Hosting, Minus the Server',
 	ogLocale: 'en_US',
 	ogType: 'website',
 	ogSiteName: SITE_NAME,

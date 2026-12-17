@@ -5,7 +5,8 @@ const item = z.object({
 	name: z.string(),
 	blurb: z.string(),
 	url: z.string().optional(),
-	when: z.string().optional()
+	when: z.string().optional(),
+	group: z.string().optional()
 });
 
 export default defineContentConfig({
@@ -25,8 +26,7 @@ export default defineContentConfig({
 				stats: z
 					.array(z.object({ emoji: z.string(), value: z.string(), label: z.string() }))
 					.default([]),
-				statsNote: z.string().optional(),
-				statsDetail: z.string().optional(),
+				cms: z.array(z.object({ name: z.string(), status: z.string() })).default([]),
 				repos: z.array(item).default([]),
 				coming: z.array(item).default([])
 			})

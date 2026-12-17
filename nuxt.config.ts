@@ -75,7 +75,7 @@ export default defineNuxtConfig({
 			url: 'https://drupflare.com',
 			logo: '/drupflare.png',
 			description:
-				'Open-source hosting that runs unmodified Drupal on Cloudflare Workers, with no servers to patch.',
+				'Open-source CMS hosting on Cloudflare Workers. Unmodified Drupal today, with no servers to patch.',
 			sameAs: ['https://github.com/drupflare', 'https://www.npmjs.com/package/@drupflare/drangler']
 		})
 	}

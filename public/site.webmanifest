@@ -1,7 +1,7 @@
 {
 	"name": "Drupflare",
 	"short_name": "Drupflare",
-	"description": "Drupal on Cloudflare Workers. No servers, no containers, no origin.",
+	"description": "CMS hosting, minus the server. Drupal and more on Cloudflare Workers: no servers, no containers, no origin.",
 	"theme_color": "#0a0a0a",
 	"background_color": "#0a0a0a",
 	"display": "standalone",

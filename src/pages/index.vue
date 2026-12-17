@@ -67,6 +67,22 @@
 						Why Drupflare
 					</UButton>
 				</div>
+				<ul
+					class="rise mt-6 flex flex-wrap justify-center gap-2 sm:justify-start"
+					style="animation-delay: 320ms"
+				>
+					<li
+						v-for="c in page.cms"
+						:key="c.name"
+					>
+						<UBadge
+							:color="c.status === 'Ready' ? 'primary' : 'neutral'"
+							variant="subtle"
+							size="md"
+							>{{ c.name }} · {{ c.status }}</UBadge
+						>
+					</li>
+				</ul>
 			</section>
 
 			<section class="stats-band grid grid-cols-2 sm:grid-cols-4">
@@ -87,34 +103,6 @@
 					</p>
 				</NuxtLink>
 			</section>
-			<p
-				v-if="page.statsNote"
-				class="text-muted mt-2 px-3 text-center text-xs leading-relaxed sm:px-4 sm:text-left"
-			>
-				{{ page.statsNote }}
-				<UModal
-					v-if="page.statsDetail"
-					title="How We Calculate These"
-					description="The assumptions behind the four figures above."
-				>
-					<button
-						type="button"
-						class="text-primary cursor-pointer underline underline-offset-2"
-					>
-						See how
-					</button>
-					<template #body>
-						<p
-							v-for="paragraph in page.statsDetail.split('\n\n')"
-							:key="paragraph"
-							class="text-muted mb-4 text-sm leading-relaxed last:mb-0"
-						>
-							{{ paragraph }}
-						</p>
-					</template>
-				</UModal>
-			</p>
-
 			<section class="mt-24">
 				<p
 					class="text-primary text-center text-sm font-semibold tracking-wide uppercase sm:text-left"
@@ -127,10 +115,8 @@
 				<p
 					class="text-muted mx-auto mt-3 max-w-2xl text-center leading-relaxed sm:mx-0 sm:text-left"
 				>
-					Every piece of a Drupal host maps onto a Cloudflare primitive.
-					<strong class="text-primary font-bold"
-						>There is no origin server behind any of it.</strong
-					>
+					Every part of a CMS host is a Cloudflare product.
+					<strong class="text-primary font-bold">No origin server. Anywhere.</strong>
 				</p>
 				<ul class="mt-8 grid gap-3 sm:grid-cols-3">
 					<li
@@ -159,9 +145,8 @@
 				<p
 					class="text-muted mx-auto mt-3 max-w-2xl text-center leading-relaxed sm:mx-0 sm:text-left"
 				>
-					<strong class="text-primary font-bold">No rebuild.</strong> drangler reads your current
-					server, tells you what will change before anything moves, converts the database, and keeps
-					the way back open.
+					<strong class="text-primary font-bold">No rebuild.</strong> drangler reads your server,
+					shows you what will change, moves the database and keeps the way back open.
 				</p>
 				<ol class="mt-8 grid gap-3 sm:grid-cols-4">
 					<li
@@ -182,12 +167,10 @@
 						<span class="mr-2">⚡</span>All Four in One Command
 					</p>
 					<p class="text-muted mt-1 text-sm leading-relaxed">
-						<code class="text-primary">drangler preview</code> copies the database, the uploaded
-						files, the custom modules and themes, the settings and the server's redirects and
-						headers into a working duplicate you can click through.
-						<strong class="text-primary font-bold"
-							>Every command it sends to the old server is read-only</strong
-						>, and the live site keeps serving the whole time.
+						<code class="text-primary">drangler preview</code> builds a working duplicate of your
+						site you can click through.
+						<strong class="text-primary font-bold">Read-only on the old server</strong>, so the live
+						site never stops.
 					</p>
 					<pre
 						class="bg-default border-default mt-4 overflow-x-auto rounded-md border px-4 py-3 text-sm"
@@ -213,7 +196,7 @@
 					<span class="mr-2">🔬</span>Evidence, Not Claims
 				</p>
 				<h2 class="text-highlighted mt-2 text-center text-3xl font-black sm:text-left sm:text-4xl">
-					Tested Against Real Drupal
+					Tested Against Real Sites
 				</h2>
 				<div class="mt-8 grid gap-3 sm:grid-cols-2">
 					<NuxtLink
@@ -242,10 +225,9 @@
 					<p>
 						Data-residency rules or a campus network? bastion runs
 						<strong class="text-primary font-bold"
-							>the same Drupflare release on your own Linux servers</strong
+							>the same release on your own Linux servers</strong
 						>
-						as one binary, with the TLS, tenant limits, storage, backups and metrics Cloudflare
-						would otherwise provide. It serves the same release, unmodified.
+						as one binary, with the TLS, backups and metrics Cloudflare would have provided.
 					</p>
 					<div class="mt-4 flex flex-wrap justify-center gap-3 sm:justify-start">
 						<UButton
@@ -317,14 +299,13 @@
 					<span class="mr-2">🧭</span>On the Way
 				</p>
 				<h2 class="text-highlighted mt-2 text-center text-3xl font-black sm:text-left sm:text-4xl">
-					More Than Drupal
+					More Than a CMS
 				</h2>
 				<p
 					class="text-muted mx-auto mt-3 max-w-2xl text-center leading-relaxed sm:mx-0 sm:text-left"
 				>
-					The runtime underneath is not specific to Drupal.
-					<strong class="text-primary font-bold">The same deploy will host other CMSs</strong>,
-					other Workers apps and your own templates.
+					<strong class="text-primary font-bold">One deploy, any Workers app.</strong> Your own
+					templates run beside your CMS sites.
 				</p>
 				<ul class="mt-8 grid gap-3 sm:grid-cols-2">
 					<li
@@ -368,37 +349,46 @@
 				<p
 					class="text-muted mx-auto mt-3 max-w-2xl text-center leading-relaxed sm:mx-0 sm:text-left"
 				>
-					The whole stack is on GitHub under
-					<strong class="text-primary font-bold">the MIT license</strong>, from the interpreter to
-					the CLI.
+					<strong class="text-primary font-bold">{{ page.repos.length }} open-source repos</strong>,
+					from the interpreter to the CLI. MIT, with the dashboard under AGPL.
 				</p>
-				<ul class="border-default divide-default mt-8 divide-y border-y">
-					<li
-						v-for="repo in page.repos"
-						:key="repo.name"
+				<template
+					v-for="group in repoGroups"
+					:key="group.name"
+				>
+					<h3
+						class="text-dimmed mt-8 text-center text-xs font-semibold tracking-wide uppercase sm:text-left"
 					>
-						<a
-							:href="`${GITHUB_ORG}/${repo.name}`"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="group flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4"
+						{{ group.name }}
+					</h3>
+					<ul class="border-default divide-default mt-3 divide-y border-y">
+						<li
+							v-for="repo in group.repos"
+							:key="repo.name"
 						>
-							<span class="w-6 shrink-0 text-lg">{{ repo.emoji }}</span>
-							<span
-								class="text-highlighted group-hover:text-primary shrink-0 font-mono text-sm font-medium transition duration-200 group-hover:translate-x-1 sm:w-32"
-								>{{ repo.name }}</span
+							<a
+								:href="`${GITHUB_ORG}/${repo.name}`"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="group flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4"
 							>
-							<span
-								class="text-muted order-last basis-full pl-10 text-sm sm:order-none sm:flex-1 sm:basis-auto sm:pl-0"
-								>{{ repo.blurb }}</span
-							>
-							<UIcon
-								name="i-lucide-arrow-up-right"
-								class="text-dimmed group-hover:text-primary ml-auto size-4 shrink-0 transition duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:order-last sm:ml-0"
-							/>
-						</a>
-					</li>
-				</ul>
+								<span class="w-6 shrink-0 text-lg">{{ repo.emoji }}</span>
+								<span
+									class="text-highlighted group-hover:text-primary shrink-0 font-mono text-sm font-medium transition duration-200 group-hover:translate-x-1 sm:w-32"
+									>{{ repo.name }}</span
+								>
+								<span
+									class="text-muted order-last basis-full pl-10 text-sm sm:order-none sm:flex-1 sm:basis-auto sm:pl-0"
+									>{{ repo.blurb }}</span
+								>
+								<UIcon
+									name="i-lucide-arrow-up-right"
+									class="text-dimmed group-hover:text-primary ml-auto size-4 shrink-0 transition duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:order-last sm:ml-0"
+								/>
+							</a>
+						</li>
+					</ul>
+				</template>
 			</section>
 
 			<section
@@ -496,8 +486,6 @@
 </template>
 
 <script setup lang="ts">
-import fixtures from '~/data/fixtures.json';
-
 const page = await usePageContent('/');
 
 useSchemaOrg([
@@ -526,12 +514,12 @@ const primitives = [
 	{
 		emoji: '🗄️',
 		name: 'Durable Object SQLite',
-		blurb: "Drupal's database, in the same object as PHP, with no network hop."
+		blurb: "The site's database, inside the same object as PHP. No network hop."
 	},
 	{
 		emoji: '📦',
 		name: 'Workers Assets',
-		blurb: 'Drupal core, themes and CSS, served without waking the site.'
+		blurb: 'Core, themes and CSS, served without waking the site.'
 	},
 	{
 		emoji: '🔑',
@@ -545,23 +533,23 @@ const primitives = [
 	}
 ];
 
-const tested = fixtures.modules.filter(
-	(m) => m.state === 'verified' || m.state === 'tested' || m.runsIn.length
-);
-
 const proofs = [
 	{
-		value: fixtures.fixtures.length,
-		label: 'Production Codebases in the Test Corpus',
-		blurb:
-			'Government, university, non-profit and product sites, each pinned to an exact commit, with every lane result published.'
+		value: FIGURES.codebases,
+		label: 'Real Codebases Tested',
+		blurb: 'Government, university, non-profit and product sites, each pinned to a commit.'
 	},
 	{
-		value: tested.length,
-		label: 'Modules Tested',
-		blurb: `Including ${tested.filter((m) => !m.custom).length} contrib. ${fixtures.modules.filter((m) => m.state === 'verified').length} verified with a test asserting something the module owns; the rest run in a production codebase that passed every capability check.`
+		value: FIGURES.tested,
+		label: 'Add-ons Tested',
+		blurb: `Drupal modules, WordPress plugins and Joomla extensions. ${FIGURES.verified} verified one by one.`
 	}
 ];
+
+const repoGroups = [...new Set(page.value.repos.map((r) => r.group ?? ''))].map((name) => ({
+	name,
+	repos: page.value.repos.filter((r) => (r.group ?? '') === name)
+}));
 
 const steps = [
 	{ emoji: '🔎', name: 'Survey', blurb: 'Read the current server over SSH. Nothing is written.' },

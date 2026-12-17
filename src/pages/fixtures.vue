@@ -33,8 +33,10 @@
 				/>
 			</div>
 			<p class="text-muted mt-2 text-sm">
-				<span class="text-highlighted font-semibold">{{ formatCount(testedAddons) }}</span> of
-				{{ formatCount(addons.length) }} tested, {{ formatCount(verifiedAddons) }} verified.
+				<span class="text-primary text-lg font-black">{{ formatCount(testedAddons) }}</span>
+				add-ons tested,
+				<span class="text-highlighted font-semibold">{{ formatCount(verifiedAddons) }}</span>
+				verified.
 			</p>
 			<div class="mt-5 flex flex-col gap-3">
 				<UInput
@@ -328,7 +330,21 @@
 									</div>
 								</td>
 								<td class="text-muted px-4 py-3 capitalize">{{ f.shape }}</td>
-								<td class="text-muted px-4 py-3 font-mono text-xs">{{ f.core }}</td>
+								<td class="text-muted px-4 py-3 font-mono text-xs">
+									<UTooltip
+										v-if="versionOf(f.core).note"
+										:text="versionOf(f.core).note"
+										:content="{ side: 'top' }"
+										:ui="{ content: 'h-auto max-w-72 py-2 whitespace-normal' }"
+									>
+										<span
+											tabindex="0"
+											class="cursor-help underline decoration-dotted underline-offset-4"
+											>{{ versionOf(f.core).text }}</span
+										>
+									</UTooltip>
+									<template v-else>{{ f.core }}</template>
+								</td>
 								<td class="px-4 py-3">
 									<a
 										:href="f.ref?.url ?? `${f.repo}/commit/${f.sha}`"
@@ -382,10 +398,7 @@
 													</p>
 													<p v-if="f.certNote">{{ f.certNote }}</p>
 													<p v-if="f.note">{{ f.note }}</p>
-													<p v-if="f.baseOnly">
-														None of this codebase's add-ons were enabled in the run, so these
-														results describe the base site.
-													</p>
+													<p v-if="f.baseOnly">Base site only: none of its add-ons were enabled.</p>
 													<p v-if="f.tested.length">
 														<span class="text-highlighted font-semibold">Passed:</span>
 														{{ f.tested.join(', ') }}
@@ -401,9 +414,7 @@
 													</p>
 													<p v-if="f.credential">
 														<span class="text-highlighted font-semibold">*</span>
-														Needs read access to {{ f.credential }}, passed to
-														<code>drangler build --project</code> in <code>auth.json</code>. The
-														test rig has no such credential.
+														Needs read access to {{ f.credential }}. The test rig has none.
 													</p>
 												</div>
 											</template>
@@ -487,6 +498,15 @@ const addons = data.modules.map((m) => ({
 const verifiedAddons = addons.filter((m) => m.status === 'verified').length;
 const testedAddons = addons.filter((m) => m.status !== 'untested').length;
 const untestedAddons = addons.length - testedAddons;
+
+// a lane records a version with its provenance in parentheses; the table shows the version and
+// keeps the rest in a tooltip
+const versionOf = (core: string) => {
+	const m = /^(.*?)\s*\((.+)\)\s*$/.exec(core);
+	if (!m) return { text: core, note: '' };
+	const note = m[2]!;
+	return { text: m[1]!, note: note.charAt(0).toUpperCase() + note.slice(1) };
+};
 
 const hostOf = (link: string) =>
 	link.includes('drupal.org')

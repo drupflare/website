@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-17",
+	"generated": "2026-12-18",
 	"modules": [
 		{
 			"name": "access_unpublished",
@@ -7955,6 +7955,18 @@
 			]
 		},
 		{
+			"name": "i18n",
+			"package": "drupal/i18n 7.x-1.35",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 7 (7.x-1.35) and run through anachron on Drupal 11. Enabled with `variable` on a local Drupflare site, and `/admin/config/regional/i18n` answered 200. Local run, 2026-12-18, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/i18n",
+			"runsIn": []
+		},
+		{
 			"name": "iconify_field",
 			"package": "drupal/iconify_field",
 			"cms": "drupal",
@@ -11023,6 +11035,18 @@
 			"runsIn": [
 				"Vardot/varbase"
 			]
+		},
+		{
+			"name": "metatags_quick",
+			"package": "drupal/metatags_quick",
+			"cms": "drupal",
+			"state": "verified",
+			"verified": "Written for Drupal 8 (8.x-3.0-alpha1) and run through anachron on Drupal 11. Enabled on a local Drupflare site, and `/admin/config/search/metatags_quick` answered 200. Local run, 2026-12-18, n=1. Not asserted: anything else the module does.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/metatags_quick",
+			"runsIn": []
 		},
 		{
 			"name": "migrate",
@@ -21005,10 +21029,11 @@
 				"intervalDays": 3
 			},
 			"ref": {
-				"kind": "tag",
-				"name": "4.1.0",
-				"url": "https://github.com/farmOS/farmOS/releases/tag/4.1.0"
-			}
+				"kind": "commit",
+				"name": "0d50db5",
+				"url": "https://github.com/farmOS/farmOS/commit/0d50db55aca98f95046b7dff9ea6d4b2945613ac"
+			},
+			"certNote": "Certified at 13b41e9 on 2026-12-17. Commit 0d50db5 is newer and not certified yet."
 		},
 		{
 			"id": "open_social",
@@ -21245,10 +21270,10 @@
 			},
 			"ref": {
 				"kind": "commit",
-				"name": "bbcf44f",
-				"url": "https://github.com/govCMS/GovCMS/commit/bbcf44f6869d130318af947d953874400b8231f9"
+				"name": "f1e8cdf",
+				"url": "https://github.com/govCMS/GovCMS/commit/f1e8cdfdee079cc457c8b78b2047c5f02b7c55ea"
 			},
-			"certNote": "Certified at b68803f on 2026-11-24. Commit bbcf44f is newer and not certified yet."
+			"certNote": "Certified at b68803f on 2026-11-24. Commit f1e8cdf is newer and not certified yet."
 		},
 		{
 			"id": "herbie",
@@ -21893,6 +21918,57 @@
 			"anachron": true,
 			"baseOnly": false,
 			"note": null,
+			"blockedCause": null,
+			"state": "partial",
+			"certification": null
+		},
+		{
+			"id": "mod-ubercart",
+			"repo": "https://git.drupalcode.org/project/ubercart.git",
+			"name": "ubercart",
+			"cms": "drupal",
+			"sha": "be5f80b043434155948423a8198b64340e646193",
+			"shape": "module",
+			"core": "~8.0",
+			"credential": null,
+			"date": "2026-12-18",
+			"passed": 11,
+			"degraded": 0,
+			"unsupported": 2,
+			"unknown": 0,
+			"total": 13,
+			"tested": [
+				"install",
+				"container build",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"cache rebuild",
+				"config import"
+			],
+			"missing": [
+				{
+					"caps": [
+						"update"
+					],
+					"reason": "the run halted: maintenance-off: maintenance mode is off mid-run, so a request could observe a half-updated schema"
+				},
+				{
+					"caps": [
+						"module workflow"
+					],
+					"reason": "/admin/store/products/files/action answered 500: The website encountered an unexpected error. Try again later."
+				}
+			],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": true,
+			"baseOnly": false,
+			"note": "Run with PLAN=paid.",
 			"blockedCause": null,
 			"state": "partial",
 			"certification": null
@@ -22796,8 +22872,8 @@
 			"date": "2026-12-17",
 			"passed": 6,
 			"degraded": 1,
-			"unsupported": 3,
-			"unknown": 1,
+			"unsupported": 1,
+			"unknown": 3,
 			"total": 10,
 			"tested": [
 				"install",
@@ -22818,7 +22894,7 @@
 					"caps": [
 						"file rw"
 					],
-					"reason": "the upload answered 200 and the file is absent on the next request: the media manager writes under the interpreter's own filesystem, which lasts one request (docs/architecture/joomla.md), and no host file-store seam maps Joomla (src/db/file-store.ts keys only public:// URIs)"
+					"reason": "built, not run: a per-request sync copies the named images/ and files/ paths to the file store and the changed files back (src/site/php/joomla/uploads.php, docs/architecture/joomla.md Uploads). Node tests drive the PHP against a fake store"
 				},
 				{
 					"caps": [
@@ -22830,7 +22906,7 @@
 					"caps": [
 						"outbound http"
 					],
-					"reason": "Joomla's HTTP transport has no path to the host: the Drupal HttpsStreamWrapper is registered only by the Drupal module, and src/joomla and src/site/php/joomla mount no fetch shim"
+					"reason": "built, not run: the 2026-12-17 run read unsupported because the Joomla pack lacked the curl shim classes. The pack now carries CurlShim with its park and fallback (scripts/gen/driver-assets.ts JOOMLA_CURL_CLASSES), so HttpFactory's curl transport parks each request. Node tests drive a GET through the park with the host stubbed. A run must show an extension update check or Install from URL answering 200 with site.lastPark state done and one trip per fetch"
 				}
 			],
 			"deployedDate": null,

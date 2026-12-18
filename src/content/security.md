@@ -3,11 +3,11 @@ title: Security
 description: What running a CMS in WebAssembly on Cloudflare Workers removes from the attack surface, and the evidence for each claim.
 headline: No Server to Take Over
 intro: >-
-  A bug in Drupal still compromises a Drupal site. Then the attacker lands in a PHP interpreter inside
-  three sandboxes, with no operating system to explore.
+  A bug in Drupal still compromises a Drupal site. Then the attacker lands in a PHP interpreter behind
+  three layers of isolation, with no operating system to explore.
 ---
 
-::claim{emoji="🧱" figure="3" title="Sandboxes Around PHP"}
+::claim{emoji="🧱" figure="3" title="Layers Around PHP"}
 PHP runs as WebAssembly inside a V8 isolate, inside Cloudflare's process sandbox, which
 :pitch[uses Linux namespaces and seccomp to prohibit all access to the filesystem and network], in
 Cloudflare's own words. No web server, PHP-FPM pool, SSH daemon or inbound socket. The interpreter's

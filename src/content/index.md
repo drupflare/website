@@ -22,7 +22,7 @@ stats:
     label: faster than a VPS for visitors on the far side of the world
   - emoji: 🆓
     value: 13.3M
-    label: views a month on Cloudflare's free plan
+    label: views a month on the free plan, with the R2 mirror
   - emoji: 🌱
     value: 99.99%
     label: less energy than a multi-region deployment

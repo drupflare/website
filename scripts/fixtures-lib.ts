@@ -427,7 +427,9 @@ export function judgeCodebase(
 	const fixture = {
 		id: repo.id,
 		repo: repo.repo,
-		name: repo.repo.replace('https://github.com/', ''),
+		name: repo.repo
+			.replace(/^https:\/\/(?:github\.com|git\.drupalcode\.org\/project)\//, '')
+			.replace(/\.git$/, ''),
 		cms: repo.cms,
 		sha: repo.sha,
 		shape: repo.shape,

@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-18",
+	"generated": "2026-12-27",
 	"modules": [
 		{
 			"name": "access_unpublished",
@@ -598,6 +598,20 @@
 			]
 		},
 		{
+			"name": "ai_ckeditor",
+			"package": "drupal/ai_ckeditor",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/ai_ckeditor",
+			"runsIn": [
+				"Vardot/varbase"
+			]
+		},
+		{
 			"name": "ai_content_review",
 			"package": "drupal/ai_content_review",
 			"cms": "drupal",
@@ -654,6 +668,20 @@
 			"runsIn": [
 				"Vardot/varbase",
 				"nextagencyio/drupalx-project"
+			]
+		},
+		{
+			"name": "ai_deepchat",
+			"package": "drupal/ai_deepchat",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/ai_deepchat",
+			"runsIn": [
+				"Vardot/varbase"
 			]
 		},
 		{
@@ -1164,12 +1192,16 @@
 				"localgovdrupal/localgov_microsites_project",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -1198,6 +1230,20 @@
 			"link": "https://www.drupal.org/project/antibot",
 			"runsIn": [
 				"Vardot/varbase"
+			]
+		},
+		{
+			"name": "asset",
+			"package": "asset",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/asset",
+			"runsIn": [
+				"farmOS/farmOS"
 			]
 		},
 		{
@@ -1306,12 +1352,16 @@
 				"aincient-labs/atelier-cms",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -1364,6 +1414,20 @@
 			]
 		},
 		{
+			"name": "ban",
+			"package": "ban",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/ban",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
 			"name": "basic_auth",
 			"package": "drupal/basic_auth",
 			"cms": "drupal",
@@ -1376,6 +1440,22 @@
 			"runsIn": [
 				"aincient-labs/atelier-cms",
 				"Islandora/islandora"
+			]
+		},
+		{
+			"name": "bedrock-disallow-indexing",
+			"package": "wordpress/bedrock-disallow-indexing",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://github.com/roots/bedrock-disallow-indexing",
+			"runsIn": [
+				"roots/bedrock",
+				"smededwards/portfolio",
+				"HassanNdam/universsensoriel"
 			]
 		},
 		{
@@ -1418,12 +1498,30 @@
 				"aincient-labs/atelier-cms",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
+			]
+		},
+		{
+			"name": "bigmenu",
+			"package": "bigmenu",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/bigmenu",
+			"runsIn": [
+				"govCMS/GovCMS"
 			]
 		},
 		{
@@ -1464,12 +1562,17 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard",
+				"stock-minimal"
 			]
 		},
 		{
@@ -1505,11 +1608,15 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -1804,12 +1911,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -1823,6 +1934,20 @@
 			"anachron": true,
 			"link": "https://www.drupal.org/project/breakpoints",
 			"runsIn": []
+		},
+		{
+			"name": "breeze",
+			"package": "wordpress/breeze",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://wordpress.org/plugins/breeze/",
+			"runsIn": [
+				"smededwards/portfolio"
+			]
 		},
 		{
 			"name": "cache_control_override",
@@ -2037,12 +2162,17 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard",
+				"stock-minimal"
 			]
 		},
 		{
@@ -2424,12 +2554,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -2603,12 +2737,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -2756,6 +2894,102 @@
 			"runsIn": [
 				"fflch/drupal"
 			]
+		},
+		{
+			"name": "com_gantry5",
+			"package": "joomla/com_gantry5",
+			"cms": "joomla",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://github.com/gantry/gantry5",
+			"runsIn": [
+				"gantry/gantry5"
+			]
+		},
+		{
+			"name": "com_jea",
+			"package": "joomla/com_jea",
+			"cms": "joomla",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://github.com/JoomlaEstateAgency/com_jea",
+			"runsIn": [
+				"JoomlaEstateAgency/com_jea"
+			]
+		},
+		{
+			"name": "com_k2",
+			"package": "joomla/com_k2",
+			"cms": "joomla",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://github.com/getk2/k2",
+			"runsIn": [
+				"getk2/k2"
+			]
+		},
+		{
+			"name": "com_kunena",
+			"package": "joomla/com_kunena",
+			"cms": "joomla",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://github.com/Kunena/Kunena-Forum",
+			"runsIn": [
+				"Kunena/Kunena-Forum"
+			]
+		},
+		{
+			"name": "com_phocagallery",
+			"package": "joomla/com_phocagallery",
+			"cms": "joomla",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://github.com/PhocaCz/PhocaGallery",
+			"runsIn": [
+				"PhocaCz/PhocaGallery"
+			]
+		},
+		{
+			"name": "com_testimonials",
+			"package": "joomla/com_testimonials",
+			"cms": "joomla",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://github.com/joomplace/joomla-testimonials",
+			"runsIn": [
+				"joomplace/joomla-testimonials"
+			]
+		},
+		{
+			"name": "com_weblinks",
+			"package": "joomla/com_weblinks",
+			"cms": "joomla",
+			"state": "verified",
+			"verified": "Written for Joomla 3 and run through anachron 0.3.0 on a local Drupflare site (Joomla 6.2.0). It installed, and the front, signed-in and administrator pages, saving content, forms, files and cron passed. Outbound requests and cache rebuild were degraded. Local run, 2026-12-26, n=1.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://github.com/joomla-extensions/weblinks",
+			"runsIn": []
 		},
 		{
 			"name": "comment",
@@ -3850,6 +4084,20 @@
 			]
 		},
 		{
+			"name": "complianz-gdpr",
+			"package": "wordpress/complianz-gdpr",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://wordpress.org/plugins/complianz-gdpr/",
+			"runsIn": [
+				"HassanNdam/universsensoriel"
+			]
+		},
+		{
 			"name": "components",
 			"package": "drupal/components",
 			"cms": "drupal",
@@ -3933,12 +4181,17 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard",
+				"stock-minimal"
 			]
 		},
 		{
@@ -4100,6 +4353,20 @@
 			]
 		},
 		{
+			"name": "consultation-consultation",
+			"package": "consultation-consultation",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/consultation-consultation",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
 			"name": "consumers",
 			"package": "drupal/consumers",
 			"cms": "drupal",
@@ -4169,6 +4436,20 @@
 			"link": "https://www.drupal.org/project/content_lock",
 			"runsIn": [
 				"thunder/thunder-distribution",
+				"Vardot/varbase"
+			]
+		},
+		{
+			"name": "content_lock_timeout",
+			"package": "content_lock_timeout",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/content_lock_timeout",
+			"runsIn": [
 				"Vardot/varbase"
 			]
 		},
@@ -4273,12 +4554,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -4696,12 +4981,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -4767,6 +5056,20 @@
 			]
 		},
 		{
+			"name": "dbal",
+			"package": "dbal",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/dbal",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
 			"name": "dblog",
 			"package": "drupal/dblog",
 			"cms": "drupal",
@@ -4784,12 +5087,17 @@
 				"localgovdrupal/localgov_microsites_project",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard",
+				"stock-minimal"
 			]
 		},
 		{
@@ -5058,12 +5366,17 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard",
+				"stock-minimal"
 			]
 		},
 		{
@@ -5144,12 +5457,17 @@
 				"aincient-labs/atelier-cms",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard",
+				"stock-minimal"
 			]
 		},
 		{
@@ -5726,12 +6044,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -5898,6 +6220,20 @@
 			]
 		},
 		{
+			"name": "encrypt",
+			"package": "encrypt",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/encrypt",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
 			"name": "entity",
 			"package": "drupal/entity",
 			"cms": "drupal",
@@ -5940,6 +6276,20 @@
 			]
 		},
 		{
+			"name": "entity_class_formatter",
+			"package": "entity_class_formatter",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/entity_class_formatter",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
 			"name": "entity_clone",
 			"package": "drupal/entity_clone",
 			"cms": "drupal",
@@ -5975,6 +6325,20 @@
 				"Vardot/varbase",
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360"
+			]
+		},
+		{
+			"name": "entity_hierarchy",
+			"package": "entity_hierarchy",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/entity_hierarchy",
+			"runsIn": [
+				"govCMS/GovCMS"
 			]
 		},
 		{
@@ -6034,6 +6398,35 @@
 			]
 		},
 		{
+			"name": "entity_reference_integrity",
+			"package": "entity_reference_integrity",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/entity_reference_integrity",
+			"runsIn": [
+				"farmOS/farmOS",
+				"victorstack-ai/drupal-entity-reference-integrity"
+			]
+		},
+		{
+			"name": "entity_reference_integrity_enforce",
+			"package": "entity_reference_integrity_enforce",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/entity_reference_integrity_enforce",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
 			"name": "entity_reference_revisions",
 			"package": "drupal/entity_reference_revisions",
 			"cms": "drupal",
@@ -6055,6 +6448,20 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"fflch/drupal"
+			]
+		},
+		{
+			"name": "entity_reference_validators",
+			"package": "entity_reference_validators",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/entity_reference_validators",
+			"runsIn": [
+				"farmOS/farmOS"
 			]
 		},
 		{
@@ -6169,6 +6576,146 @@
 			"link": "https://www.drupal.org/project/eva",
 			"runsIn": [
 				"Islandora/islandora"
+			]
+		},
+		{
+			"name": "event_log_track",
+			"package": "event_log_track",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/events_log_track",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
+			"name": "event_log_track_auth",
+			"package": "event_log_track_auth",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/events_log_track",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
+			"name": "event_log_track_config",
+			"package": "event_log_track_config",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/events_log_track",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
+			"name": "event_log_track_file",
+			"package": "event_log_track_file",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/events_log_track",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
+			"name": "event_log_track_menu",
+			"package": "event_log_track_menu",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/events_log_track",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
+			"name": "event_log_track_node",
+			"package": "event_log_track_node",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/events_log_track",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
+			"name": "event_log_track_syslog",
+			"package": "event_log_track_syslog",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/events_log_track",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
+			"name": "event_log_track_tfa",
+			"package": "event_log_track_tfa",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/events_log_track",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
+			"name": "event_log_track_user",
+			"package": "event_log_track_user",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/events_log_track",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
+			"name": "events_log_track",
+			"package": "events_log_track",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/events_log_track",
+			"runsIn": [
+				"govCMS/GovCMS"
 			]
 		},
 		{
@@ -6334,6 +6881,524 @@
 			"anachron": true,
 			"link": "https://www.drupal.org/project/faq",
 			"runsIn": []
+		},
+		{
+			"name": "farm",
+			"package": "farm",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_entity",
+			"package": "farm_entity",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_entity_access",
+			"package": "farm_entity_access",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_entity_fields",
+			"package": "farm_entity_fields",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_entity_views",
+			"package": "farm_entity_views",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_field",
+			"package": "farm_field",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_flag",
+			"package": "farm_flag",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_form",
+			"package": "farm_form",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_format",
+			"package": "farm_format",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_geo",
+			"package": "farm_geo",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_id_tag",
+			"package": "farm_id_tag",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_image",
+			"package": "farm_image",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_location",
+			"package": "farm_location",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_log",
+			"package": "farm_log",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_log_asset",
+			"package": "farm_log_asset",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_log_category",
+			"package": "farm_log_category",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_log_quantity",
+			"package": "farm_log_quantity",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_login",
+			"package": "farm_login",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_map",
+			"package": "farm_map",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_owner",
+			"package": "farm_owner",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_parent",
+			"package": "farm_parent",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_setup",
+			"package": "farm_setup",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_ui",
+			"package": "farm_ui",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_ui_action",
+			"package": "farm_ui_action",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_ui_breadcrumb",
+			"package": "farm_ui_breadcrumb",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_ui_dashboard",
+			"package": "farm_ui_dashboard",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_ui_help",
+			"package": "farm_ui_help",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_ui_location",
+			"package": "farm_ui_location",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_ui_map",
+			"package": "farm_ui_map",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_ui_menu",
+			"package": "farm_ui_menu",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_ui_metrics",
+			"package": "farm_ui_metrics",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_ui_term",
+			"package": "farm_ui_term",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_ui_theme",
+			"package": "farm_ui_theme",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_ui_user",
+			"package": "farm_ui_user",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_ui_views",
+			"package": "farm_ui_views",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_unit",
+			"package": "farm_unit",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "farm_update",
+			"package": "farm_update",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/farm",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
 		},
 		{
 			"name": "fast_404",
@@ -6547,12 +7612,17 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard",
+				"stock-minimal"
 			]
 		},
 		{
@@ -6685,12 +7755,16 @@
 				"aincient-labs/atelier-cms",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -6747,12 +7821,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -6815,6 +7893,20 @@
 			]
 		},
 		{
+			"name": "file_to_media",
+			"package": "file_to_media",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/file_to_media",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
 			"name": "filefield_sources",
 			"package": "drupal/filefield_sources",
 			"cms": "drupal",
@@ -6862,12 +7954,17 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard",
+				"stock-minimal"
 			]
 		},
 		{
@@ -7293,6 +8390,20 @@
 			]
 		},
 		{
+			"name": "forminator",
+			"package": "wordpress/forminator",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://wordpress.org/plugins/forminator/",
+			"runsIn": [
+				"HassanNdam/universsensoriel"
+			]
+		},
+		{
 			"name": "formtips",
 			"package": "drupal/formtips",
 			"cms": "drupal",
@@ -7304,6 +8415,20 @@
 			"link": "https://www.drupal.org/project/formtips",
 			"runsIn": [
 				"openculturas/openculturas-distribution"
+			]
+		},
+		{
+			"name": "fraction",
+			"package": "fraction",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/fraction",
+			"runsIn": [
+				"farmOS/farmOS"
 			]
 		},
 		{
@@ -7348,6 +8473,20 @@
 			"link": "https://www.drupal.org/project/fullcalendar_view",
 			"runsIn": [
 				"droptica/openintranet"
+			]
+		},
+		{
+			"name": "g5_helium",
+			"package": "joomla/g5_helium",
+			"cms": "joomla",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://github.com/gantry/gantry5",
+			"runsIn": [
+				"gantry/gantry5"
 			]
 		},
 		{
@@ -7688,6 +8827,48 @@
 			]
 		},
 		{
+			"name": "govcms",
+			"package": "govcms",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/govcms",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
+			"name": "govcms_dlm",
+			"package": "govcms_dlm",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/govcms_dlm",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
+			"name": "govcms_security",
+			"package": "govcms_security",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/govcms_security",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
 			"name": "graphql",
 			"package": "drupal/graphql",
 			"cms": "drupal",
@@ -7853,6 +9034,62 @@
 			]
 		},
 		{
+			"name": "HassanNdam/mails-echecs",
+			"package": "HassanNdam/universsensoriel:mails-echecs",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": false,
+			"link": "https://github.com/HassanNdam/universsensoriel",
+			"runsIn": [
+				"HassanNdam/universsensoriel"
+			]
+		},
+		{
+			"name": "HassanNdam/smtp",
+			"package": "HassanNdam/universsensoriel:smtp",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": false,
+			"link": "https://github.com/HassanNdam/universsensoriel",
+			"runsIn": [
+				"HassanNdam/universsensoriel"
+			]
+		},
+		{
+			"name": "HassanNdam/stripe",
+			"package": "HassanNdam/universsensoriel:stripe",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": false,
+			"link": "https://github.com/HassanNdam/universsensoriel",
+			"runsIn": [
+				"HassanNdam/universsensoriel"
+			]
+		},
+		{
+			"name": "HassanNdam/univers-sensoriel",
+			"package": "HassanNdam/universsensoriel:univers-sensoriel",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": false,
+			"link": "https://github.com/HassanNdam/universsensoriel",
+			"runsIn": [
+				"HassanNdam/universsensoriel"
+			]
+		},
+		{
 			"name": "hcaptcha",
 			"package": "drupal/hcaptcha",
 			"cms": "drupal",
@@ -7915,11 +9152,15 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -8015,12 +9256,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -8278,6 +9523,20 @@
 			]
 		},
 		{
+			"name": "inspire_tree",
+			"package": "inspire_tree",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/inspire_tree",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
 			"name": "Islandora/islandora",
 			"package": "Islandora/islandora:islandora",
 			"cms": "drupal",
@@ -8443,6 +9702,20 @@
 			"link": "https://www.drupal.org/project/jcarousel",
 			"runsIn": [
 				"fflch/drupal"
+			]
+		},
+		{
+			"name": "jigarius/c11n_migrate",
+			"package": "jigarius/drupal-migration-example:c11n_migrate",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/jigarius/drupal-migration-example",
+			"runsIn": [
+				"jigarius/drupal-migration-example"
 			]
 		},
 		{
@@ -8747,6 +10020,20 @@
 			]
 		},
 		{
+			"name": "jsonapi_schema",
+			"package": "jsonapi_schema",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/jsonapi_schema",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
 			"name": "jsonld",
 			"package": "drupal/jsonld",
 			"cms": "drupal",
@@ -8920,12 +10207,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -9120,12 +10411,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -9170,6 +10465,18 @@
 			"runsIn": [
 				"USEPA/webcms"
 			]
+		},
+		{
+			"name": "lazy-load",
+			"package": "wordpress/lazy-load",
+			"cms": "wordpress",
+			"state": "verified",
+			"verified": "Release 0.6.1, run through anachron 0.3.0 on a local Drupflare site. It activated, and login, the front page and the plugins page passed; it has no page of its own. Local run, 2026-12-26, n=1. Not yet in the plugin registry.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://wordpress.org/plugins/lazy-load/",
+			"runsIn": []
 		},
 		{
 			"name": "lb_accordion",
@@ -9723,12 +11030,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -10133,6 +11444,20 @@
 			]
 		},
 		{
+			"name": "log",
+			"package": "log",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/log",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
 			"name": "login_emailusername",
 			"package": "drupal/login_emailusername",
 			"cms": "drupal",
@@ -10145,6 +11470,20 @@
 			"runsIn": [
 				"Vardot/varbase",
 				"nextagencyio/drupalx-project"
+			]
+		},
+		{
+			"name": "login_security",
+			"package": "login_security",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/login_security",
+			"runsIn": [
+				"govCMS/GovCMS"
 			]
 		},
 		{
@@ -10356,12 +11695,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -10622,6 +11965,20 @@
 			]
 		},
 		{
+			"name": "media_vimeo_domain_privacy",
+			"package": "media_vimeo_domain_privacy",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/media_vimeo_domain_privacy",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
 			"name": "mediaelement",
 			"package": "drupal/mediaelement",
 			"cms": "drupal",
@@ -10746,12 +12103,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -10795,6 +12156,20 @@
 			"runsIn": []
 		},
 		{
+			"name": "menu_trail_by_path",
+			"package": "menu_trail_by_path",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/menu_trail_by_path",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
 			"name": "menu_ui",
 			"package": "drupal/menu_ui",
 			"cms": "drupal",
@@ -10815,12 +12190,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -11066,6 +12445,20 @@
 			]
 		},
 		{
+			"name": "migrate_file",
+			"package": "migrate_file",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/migrate_file",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
 			"name": "migrate_plus",
 			"package": "drupal/migrate_plus",
 			"cms": "drupal",
@@ -11126,7 +12519,22 @@
 			"anachron": false,
 			"link": "https://www.drupal.org/project/minimal",
 			"runsIn": [
-				"aincient-labs/atelier-cms"
+				"aincient-labs/atelier-cms",
+				"stock-minimal"
+			]
+		},
+		{
+			"name": "minisite",
+			"package": "minisite",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/minisite",
+			"runsIn": [
+				"govCMS/GovCMS"
 			]
 		},
 		{
@@ -11174,6 +12582,20 @@
 			]
 		},
 		{
+			"name": "modifiers",
+			"package": "modifiers",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/modifiers",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
 			"name": "module_filter",
 			"package": "drupal/module_filter",
 			"cms": "drupal",
@@ -11184,6 +12606,20 @@
 			"anachron": false,
 			"link": "https://www.drupal.org/project/module_filter",
 			"runsIn": []
+		},
+		{
+			"name": "module_permissions",
+			"package": "module_permissions",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/module_permissions",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
 		},
 		{
 			"name": "multiupload_filefield_widget",
@@ -11241,12 +12677,16 @@
 				"localgovdrupal/localgov_microsites_project",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -11338,12 +12778,17 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard",
+				"stock-minimal"
 			]
 		},
 		{
@@ -11476,11 +12921,15 @@
 				"localgovdrupal/localgov_microsites_project",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -14275,12 +15724,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -14296,6 +15749,18 @@
 			"runsIn": [
 				"localgovdrupal/localgov_microsites_project"
 			]
+		},
+		{
+			"name": "ozh-admin-drop-down-menu",
+			"package": "wordpress/ozh-admin-drop-down-menu",
+			"cms": "wordpress",
+			"state": "verified",
+			"verified": "Release 3.7.1, run through anachron 0.3.0 on a local Drupflare site. It activated, and login, the front page, the plugins page and its administrator page passed. Local run, 2026-12-26, n=1. Not yet in the plugin registry.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://wordpress.org/plugins/ozh-admin-drop-down-menu/",
+			"runsIn": []
 		},
 		{
 			"name": "package_manager",
@@ -14331,12 +15796,17 @@
 				"aincient-labs/atelier-cms",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard",
+				"stock-minimal"
 			]
 		},
 		{
@@ -14393,6 +15863,1378 @@
 			"link": "https://www.drupal.org/project/panels",
 			"runsIn": [
 				"fflch/drupal"
+			]
+		},
+		{
+			"name": "panopoly/actions_permissions",
+			"package": "panopoly/panopoly:actions_permissions",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/admin_views",
+			"package": "panopoly/panopoly:admin_views",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/apps",
+			"package": "panopoly/panopoly:apps",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/backports",
+			"package": "panopoly/panopoly:backports",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/breakpoints",
+			"package": "panopoly/panopoly:breakpoints",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/bulk_export",
+			"package": "panopoly/panopoly:bulk_export",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/caption_filter",
+			"package": "panopoly/panopoly:caption_filter",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/ctools",
+			"package": "panopoly/panopoly:ctools",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/ctools_access_ruleset",
+			"package": "panopoly/panopoly:ctools_access_ruleset",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/ctools_ajax_sample",
+			"package": "panopoly/panopoly:ctools_ajax_sample",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/ctools_custom_content",
+			"package": "panopoly/panopoly:ctools_custom_content",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/ctools_plugin_example",
+			"package": "panopoly/panopoly:ctools_plugin_example",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/current_search",
+			"package": "panopoly/panopoly:current_search",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/date",
+			"package": "panopoly/panopoly:date",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/date_all_day",
+			"package": "panopoly/panopoly:date_all_day",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/date_api",
+			"package": "panopoly/panopoly:date_api",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/date_context",
+			"package": "panopoly/panopoly:date_context",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/date_migrate",
+			"package": "panopoly/panopoly:date_migrate",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/date_migrate_example",
+			"package": "panopoly/panopoly:date_migrate_example",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/date_popup",
+			"package": "panopoly/panopoly:date_popup",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/date_popup_authored",
+			"package": "panopoly/panopoly:date_popup_authored",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/date_repeat",
+			"package": "panopoly/panopoly:date_repeat",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/date_repeat_field",
+			"package": "panopoly/panopoly:date_repeat_field",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/date_tools",
+			"package": "panopoly/panopoly:date_tools",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/date_views",
+			"package": "panopoly/panopoly:date_views",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/defaultconfig",
+			"package": "panopoly/panopoly:defaultconfig",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/devel",
+			"package": "panopoly/panopoly:devel",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/devel_generate",
+			"package": "panopoly/panopoly:devel_generate",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/devel_node_access",
+			"package": "panopoly/panopoly:devel_node_access",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/distro_update",
+			"package": "panopoly/panopoly:distro_update",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/entity",
+			"package": "panopoly/panopoly:entity",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/entity_token",
+			"package": "panopoly/panopoly:entity_token",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/entityreference",
+			"package": "panopoly/panopoly:entityreference",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/entityreference_behavior_example",
+			"package": "panopoly/panopoly:entityreference_behavior_example",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/facetapi",
+			"package": "panopoly/panopoly:facetapi",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/fape",
+			"package": "panopoly/panopoly:fape",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/features",
+			"package": "panopoly/panopoly:features",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/field_group",
+			"package": "panopoly/panopoly:field_group",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/fieldable_panels_panes",
+			"package": "panopoly/panopoly:fieldable_panels_panes",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/file_entity",
+			"package": "panopoly/panopoly:file_entity",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/i18n_panels",
+			"package": "panopoly/panopoly:i18n_panels",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/image_resize_filter",
+			"package": "panopoly/panopoly:image_resize_filter",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/jquery_update",
+			"package": "panopoly/panopoly:jquery_update",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/libraries",
+			"package": "panopoly/panopoly:libraries",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/linkit",
+			"package": "panopoly/panopoly:linkit",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/manualcrop",
+			"package": "panopoly/panopoly:manualcrop",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/media_internet",
+			"package": "panopoly/panopoly:media_internet",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/media_vimeo",
+			"package": "panopoly/panopoly:media_vimeo",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/media_wysiwyg",
+			"package": "panopoly/panopoly:media_wysiwyg",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/media_youtube",
+			"package": "panopoly/panopoly:media_youtube",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/menu_block",
+			"package": "panopoly/panopoly:menu_block",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/menu_block_export",
+			"package": "panopoly/panopoly:menu_block_export",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/module_filter",
+			"package": "panopoly/panopoly:module_filter",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/navbar",
+			"package": "panopoly/panopoly:navbar",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/page_manager",
+			"package": "panopoly/panopoly:page_manager",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/panelizer",
+			"package": "panopoly/panopoly:panelizer",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/panels",
+			"package": "panopoly/panopoly:panels",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/panels_breadcrumbs",
+			"package": "panopoly/panopoly:panels_breadcrumbs",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/panels_ipe",
+			"package": "panopoly/panopoly:panels_ipe",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/panels_mini",
+			"package": "panopoly/panopoly:panels_mini",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/panels_node",
+			"package": "panopoly/panopoly:panels_node",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/panopoly_admin",
+			"package": "panopoly/panopoly:panopoly_admin",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/panopoly_core",
+			"package": "panopoly/panopoly:panopoly_core",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/panopoly_images",
+			"package": "panopoly/panopoly:panopoly_images",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/panopoly_magic",
+			"package": "panopoly/panopoly:panopoly_magic",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/panopoly_pages",
+			"package": "panopoly/panopoly:panopoly_pages",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/panopoly_search",
+			"package": "panopoly/panopoly:panopoly_search",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/panopoly_theme",
+			"package": "panopoly/panopoly:panopoly_theme",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/panopoly_users",
+			"package": "panopoly/panopoly:panopoly_users",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/panopoly_widgets",
+			"package": "panopoly/panopoly:panopoly_widgets",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/panopoly_wysiwyg",
+			"package": "panopoly/panopoly:panopoly_wysiwyg",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/pathauto",
+			"package": "panopoly/panopoly:pathauto",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/pm_existing_pages",
+			"package": "panopoly/panopoly:pm_existing_pages",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/radix_layouts",
+			"package": "panopoly/panopoly:radix_layouts",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/save_draft",
+			"package": "panopoly/panopoly:save_draft",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/search_api",
+			"package": "panopoly/panopoly:search_api",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/search_api_db",
+			"package": "panopoly/panopoly:search_api_db",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/search_api_facetapi",
+			"package": "panopoly/panopoly:search_api_facetapi",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/search_api_solr",
+			"package": "panopoly/panopoly:search_api_solr",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/search_api_views",
+			"package": "panopoly/panopoly:search_api_views",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/simple_gmap",
+			"package": "panopoly/panopoly:simple_gmap",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/simplified_menu_admin",
+			"package": "panopoly/panopoly:simplified_menu_admin",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/strongarm",
+			"package": "panopoly/panopoly:strongarm",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/stylizer",
+			"package": "panopoly/panopoly:stylizer",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/tablefield",
+			"package": "panopoly/panopoly:tablefield",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/term_depth",
+			"package": "panopoly/panopoly:term_depth",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/token",
+			"package": "panopoly/panopoly:token",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/transliteration",
+			"package": "panopoly/panopoly:transliteration",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/user_picture_field",
+			"package": "panopoly/panopoly:user_picture_field",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/uuid",
+			"package": "panopoly/panopoly:uuid",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/uuid_path",
+			"package": "panopoly/panopoly:uuid_path",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/uuid_services",
+			"package": "panopoly/panopoly:uuid_services",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/uuid_services_example",
+			"package": "panopoly/panopoly:uuid_services_example",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/views_autocomplete_filters",
+			"package": "panopoly/panopoly:views_autocomplete_filters",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/views_bulk_operations",
+			"package": "panopoly/panopoly:views_bulk_operations",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/views_content",
+			"package": "panopoly/panopoly:views_content",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/wysiwyg",
+			"package": "panopoly/panopoly:wysiwyg",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
+			]
+		},
+		{
+			"name": "panopoly/wysiwyg_filter",
+			"package": "panopoly/panopoly:wysiwyg_filter",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": true,
+			"link": "https://github.com/panopoly/panopoly",
+			"runsIn": [
+				"panopoly/panopoly"
 			]
 		},
 		{
@@ -14641,12 +17483,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -14672,12 +17518,17 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard",
+				"stock-minimal"
 			]
 		},
 		{
@@ -14936,6 +17787,20 @@
 			]
 		},
 		{
+			"name": "quantity",
+			"package": "quantity",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/quantity",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
 			"name": "queue_ui",
 			"package": "drupal/queue_ui",
 			"cms": "drupal",
@@ -15001,6 +17866,20 @@
 			]
 		},
 		{
+			"name": "real_aes",
+			"package": "real_aes",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/real_aes",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
 			"name": "realname",
 			"package": "drupal/realname",
 			"cms": "drupal",
@@ -15030,6 +17909,20 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"fflch/drupal"
+			]
+		},
+		{
+			"name": "recaptcha_v3",
+			"package": "recaptcha_v3",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/recaptcha_v3",
+			"runsIn": [
+				"govCMS/GovCMS"
 			]
 		},
 		{
@@ -15299,6 +18192,20 @@
 			]
 		},
 		{
+			"name": "rest_menu_items",
+			"package": "rest_menu_items",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/rest_menu_items",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
 			"name": "restui",
 			"package": "drupal/restui",
 			"cms": "drupal",
@@ -15453,6 +18360,20 @@
 			]
 		},
 		{
+			"name": "robotstxt",
+			"package": "robotstxt",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/robotstxt",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
 			"name": "role_delegation",
 			"package": "drupal/role_delegation",
 			"cms": "drupal",
@@ -15592,6 +18513,20 @@
 			"link": "https://www.drupal.org/project/scheduled_publish",
 			"runsIn": [
 				"USEPA/webcms"
+			]
+		},
+		{
+			"name": "scheduled_transitions",
+			"package": "scheduled_transitions",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/scheduled_transitions",
+			"runsIn": [
+				"govCMS/GovCMS"
 			]
 		},
 		{
@@ -15897,7 +18832,8 @@
 			"anachron": false,
 			"link": "https://www.drupal.org/project/search",
 			"runsIn": [
-				"aincient-labs/atelier-cms"
+				"aincient-labs/atelier-cms",
+				"panopoly/panopoly"
 			]
 		},
 		{
@@ -15924,6 +18860,20 @@
 				"YCloudYUSA/yusaopeny_ymca360",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project"
+			]
+		},
+		{
+			"name": "search_api_attachments",
+			"package": "search_api_attachments",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/search_api_attachments",
+			"runsIn": [
+				"govCMS/GovCMS"
 			]
 		},
 		{
@@ -16030,6 +18980,20 @@
 			]
 		},
 		{
+			"name": "search_api_spellcheck",
+			"package": "search_api_spellcheck",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/search_api_spellcheck",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
 			"name": "search_gov_results_api",
 			"package": "drupal/search_gov_results_api",
 			"cms": "drupal",
@@ -16057,6 +19021,20 @@
 			]
 		},
 		{
+			"name": "secure-custom-fields",
+			"package": "wordpress/secure-custom-fields",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://wordpress.org/plugins/secure-custom-fields/",
+			"runsIn": [
+				"HassanNdam/universsensoriel"
+			]
+		},
+		{
 			"name": "security_review",
 			"package": "drupal/security_review",
 			"cms": "drupal",
@@ -16068,6 +19046,20 @@
 			"link": "https://www.drupal.org/project/security_review",
 			"runsIn": [
 				"Vardot/varbase"
+			]
+		},
+		{
+			"name": "securitytxt",
+			"package": "securitytxt",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/securitytxt",
+			"runsIn": [
+				"govCMS/GovCMS"
 			]
 		},
 		{
@@ -16175,6 +19167,20 @@
 			"link": "https://www.drupal.org/project/settings_tray",
 			"runsIn": [
 				"Vardot/varbase"
+			]
+		},
+		{
+			"name": "shaper_helixultimate",
+			"package": "joomla/shaper_helixultimate",
+			"cms": "joomla",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://github.com/JoomShaper/helix-ultimate",
+			"runsIn": [
+				"JoomShaper/helix-ultimate"
 			]
 		},
 		{
@@ -16335,6 +19341,20 @@
 			"runsIn": [
 				"Vardot/varbase",
 				"e0ipso/simple_oauth_21"
+			]
+		},
+		{
+			"name": "simple_oauth_password_grant",
+			"package": "simple_oauth_password_grant",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/simple_oauth_password_grant",
+			"runsIn": [
+				"farmOS/farmOS"
 			]
 		},
 		{
@@ -16513,6 +19533,48 @@
 				"openculturas/openculturas-distribution",
 				"droptica/openintranet",
 				"fflch/drupal"
+			]
+		},
+		{
+			"name": "smededwards/aeon",
+			"package": "smededwards/portfolio:aeon",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": false,
+			"link": "https://github.com/smededwards/portfolio",
+			"runsIn": [
+				"smededwards/portfolio"
+			]
+		},
+		{
+			"name": "smededwards/obel",
+			"package": "smededwards/portfolio:obel",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": false,
+			"link": "https://github.com/smededwards/portfolio",
+			"runsIn": [
+				"smededwards/portfolio"
+			]
+		},
+		{
+			"name": "smededwards/rune",
+			"package": "smededwards/portfolio:rune",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": true,
+			"anachron": false,
+			"link": "https://github.com/smededwards/portfolio",
+			"runsIn": [
+				"smededwards/portfolio"
 			]
 		},
 		{
@@ -16713,12 +19775,17 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard",
+				"stock-minimal"
 			]
 		},
 		{
@@ -16779,11 +19846,15 @@
 				"localgovdrupal/localgov_microsites_project",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -16799,7 +19870,22 @@
 			"runsIn": [
 				"unlcms/project-herbie",
 				"droptica/droopler",
-				"aincient-labs/atelier-cms"
+				"aincient-labs/atelier-cms",
+				"stock-minimal"
+			]
+		},
+		{
+			"name": "state_machine",
+			"package": "state_machine",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/state_machine",
+			"runsIn": [
+				"farmOS/farmOS"
 			]
 		},
 		{
@@ -16831,6 +19917,20 @@
 			]
 		},
 		{
+			"name": "strawberryfield",
+			"package": "strawberryfield",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/strawberryfield",
+			"runsIn": [
+				"esmero/strawberryfield"
+			]
+		},
+		{
 			"name": "strongarm",
 			"package": "drupal/strongarm 7.x-2.0",
 			"cms": "drupal",
@@ -16854,6 +19954,20 @@
 			"link": "https://www.drupal.org/project/structure_sync",
 			"runsIn": [
 				"USEPA/webcms"
+			]
+		},
+		{
+			"name": "subrequests",
+			"package": "subrequests",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/subrequests",
+			"runsIn": [
+				"farmOS/farmOS"
 			]
 		},
 		{
@@ -16890,6 +20004,20 @@
 			"link": "https://www.drupal.org/project/swiffy_slider",
 			"runsIn": [
 				"openculturas/openculturas-distribution"
+			]
+		},
+		{
+			"name": "symfony_mailer",
+			"package": "symfony_mailer",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/symfony_mailer",
+			"runsIn": [
+				"govCMS/GovCMS"
 			]
 		},
 		{
@@ -16945,12 +20073,17 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard",
+				"stock-minimal"
 			]
 		},
 		{
@@ -17048,12 +20181,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -17104,6 +20241,34 @@
 			]
 		},
 		{
+			"name": "term_merge",
+			"package": "term_merge",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/term_merge",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
+			"name": "term_reference_change",
+			"package": "term_reference_change",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/term_reference_change",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
 			"name": "text",
 			"package": "drupal/text",
 			"cms": "drupal",
@@ -17125,12 +20290,31 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard",
+				"stock-minimal"
+			]
+		},
+		{
+			"name": "tfa",
+			"package": "tfa",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/tfa",
+			"runsIn": [
+				"govCMS/GovCMS"
 			]
 		},
 		{
@@ -17534,6 +20718,20 @@
 			]
 		},
 		{
+			"name": "translatepress-multilingual",
+			"package": "wordpress/translatepress-multilingual",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://wordpress.org/plugins/translatepress-multilingual/",
+			"runsIn": [
+				"HassanNdam/universsensoriel"
+			]
+		},
+		{
 			"name": "transliterate_filenames",
 			"package": "drupal/transliterate_filenames",
 			"cms": "drupal",
@@ -17587,6 +20785,20 @@
 			"link": "https://www.drupal.org/project/tvi",
 			"runsIn": [
 				"droptica/droopler"
+			]
+		},
+		{
+			"name": "twentytwentyfive",
+			"package": "wordpress/twentytwentyfive",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://wordpress.org/themes/twentytwentyfive/",
+			"runsIn": [
+				"roots/bedrock"
 			]
 		},
 		{
@@ -17698,6 +20910,104 @@
 				"YCloudYUSA/yusaopeny",
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360"
+			]
+		},
+		{
+			"name": "uc_cart",
+			"package": "uc_cart",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/ubercart",
+			"runsIn": [
+				"ubercart"
+			]
+		},
+		{
+			"name": "uc_country",
+			"package": "uc_country",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/ubercart",
+			"runsIn": [
+				"ubercart"
+			]
+		},
+		{
+			"name": "uc_file",
+			"package": "uc_file",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/ubercart",
+			"runsIn": [
+				"ubercart"
+			]
+		},
+		{
+			"name": "uc_order",
+			"package": "uc_order",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/ubercart",
+			"runsIn": [
+				"ubercart"
+			]
+		},
+		{
+			"name": "uc_product",
+			"package": "uc_product",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/ubercart",
+			"runsIn": [
+				"ubercart"
+			]
+		},
+		{
+			"name": "uc_role",
+			"package": "uc_role",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/ubercart",
+			"runsIn": [
+				"ubercart"
+			]
+		},
+		{
+			"name": "uc_store",
+			"package": "uc_store",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://www.drupal.org/project/ubercart",
+			"runsIn": [
+				"ubercart"
 			]
 		},
 		{
@@ -18537,12 +21847,17 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard",
+				"stock-minimal"
 			]
 		},
 		{
@@ -18991,12 +22306,17 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard",
+				"stock-minimal"
 			]
 		},
 		{
@@ -19459,12 +22779,16 @@
 				"YCloudYUSA/yusaopeny_activity_finder",
 				"YCloudYUSA/yusaopeny_ymca360",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -19700,6 +23024,20 @@
 			]
 		},
 		{
+			"name": "views_geojson",
+			"package": "views_geojson",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/views_geojson",
+			"runsIn": [
+				"farmOS/farmOS"
+			]
+		},
+		{
 			"name": "views_infinite_scroll",
 			"package": "drupal/views_infinite_scroll",
 			"cms": "drupal",
@@ -19833,12 +23171,16 @@
 				"localgovdrupal/localgov_microsites_project",
 				"Islandora/islandora",
 				"sealionking/fairwell-drupal",
+				"panopoly/panopoly",
 				"commerceguys/commerce_kickstart",
+				"GetDKAN/dkan-drops-7",
 				"e0ipso/simple_oauth_21",
 				"lagoon-examples/drupal-cachebackend",
 				"fflch/drupal",
 				"nextagencyio/drupalx-project",
-				"earth-app/mantle2"
+				"earth-app/mantle2",
+				"stock",
+				"stock-standard"
 			]
 		},
 		{
@@ -20108,6 +23450,76 @@
 			]
 		},
 		{
+			"name": "woocommerce",
+			"package": "wordpress/woocommerce",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://wordpress.org/plugins/woocommerce/",
+			"runsIn": [
+				"HassanNdam/universsensoriel"
+			]
+		},
+		{
+			"name": "woocommerce-gateway-stripe",
+			"package": "wordpress/woocommerce-gateway-stripe",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://wordpress.org/plugins/woocommerce-gateway-stripe/",
+			"runsIn": [
+				"HassanNdam/universsensoriel"
+			]
+		},
+		{
+			"name": "woocommerce-product-price-based-on-countries",
+			"package": "wordpress/woocommerce-product-price-based-on-countries",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://wordpress.org/plugins/woocommerce-product-price-based-on-countries/",
+			"runsIn": [
+				"HassanNdam/universsensoriel"
+			]
+		},
+		{
+			"name": "wordpress-seo",
+			"package": "wordpress/wordpress-seo",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://wordpress.org/plugins/wordpress-seo/",
+			"runsIn": [
+				"HassanNdam/universsensoriel"
+			]
+		},
+		{
+			"name": "workbench_access",
+			"package": "workbench_access",
+			"cms": "drupal",
+			"state": "tested",
+			"verified": null,
+			"shipping": false,
+			"custom": false,
+			"anachron": false,
+			"link": "https://www.drupal.org/project/workbench_access",
+			"runsIn": [
+				"govCMS/GovCMS"
+			]
+		},
+		{
 			"name": "workflows",
 			"package": "drupal/workflows",
 			"cms": "drupal",
@@ -20127,6 +23539,42 @@
 				"YCloudYUSA/yusaopeny_ymca360",
 				"nextagencyio/drupalx-project"
 			]
+		},
+		{
+			"name": "wp-ajax-edit-comments",
+			"package": "wordpress/wp-ajax-edit-comments",
+			"cms": "wordpress",
+			"state": "verified",
+			"verified": "Release 6.1, run through anachron 0.3.0 on a local Drupflare site. It activated, and login, the front page, the plugins page and its administrator page passed. Local run, 2026-12-26, n=1. Not yet in the plugin registry.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://wordpress.org/plugins/wp-ajax-edit-comments/",
+			"runsIn": []
+		},
+		{
+			"name": "wp-super-edit",
+			"package": "wordpress/wp-super-edit",
+			"cms": "wordpress",
+			"state": "tested",
+			"verified": "Release 2.5.4, run through anachron 0.3.0 on a local Drupflare site. It activated, and login and the front page passed. Its plugins and administrator pages showed a warning from its own code, which stock PHP 8.5 shows too. Local run, 2026-12-26, n=1. Not yet in the plugin registry.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://wordpress.org/plugins/wp-super-edit/",
+			"runsIn": []
+		},
+		{
+			"name": "wp-syntax-highlighter",
+			"package": "wordpress/wp-syntax-highlighter",
+			"cms": "wordpress",
+			"state": "verified",
+			"verified": "Release 0.5.1, run through anachron 0.3.0 on a local Drupflare site. It activated, and login, the front page and the plugins page passed; it has no page of its own. Local run, 2026-12-26, n=1. Not yet in the plugin registry.",
+			"shipping": false,
+			"custom": false,
+			"anachron": true,
+			"link": "https://wordpress.org/plugins/wp-syntax-highlighter/",
+			"runsIn": []
 		},
 		{
 			"name": "ws_code_block",
@@ -21001,39 +24449,45 @@
 			"total": 0,
 			"tested": [],
 			"missing": [],
-			"deployedDate": "2026-12-17",
+			"deployedDate": "2026-12-18",
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "certified",
+			"state": "deployed",
 			"certification": {
 				"cms": "drupal",
-				"state": "certified",
-				"sha": "13b41e973e0a46cb191c09d5563ec7c718b83a77",
-				"release": "1.1.0+32c865e",
-				"plan": "paid",
-				"date": "2026-12-17",
-				"at": "2026-12-17T10:35:41.177Z",
-				"source": "scheduled",
-				"expires": "2026-12-17",
-				"streak": 3,
-				"failing": [],
-				"last_certified_by": "13b41e973e0a46cb191c09d5563ec7c718b83a77",
-				"last_certified_date": "2026-12-17",
-				"head": "13b41e973e0a46cb191c09d5563ec7c718b83a77",
+				"state": "deployed",
+				"sha": "0d50db55aca98f95046b7dff9ea6d4b2945613ac",
+				"release": "1.1.0+9fd118a",
+				"plan": "free",
+				"date": "2026-12-18",
+				"at": "2026-12-18T01:13:59.359Z",
+				"source": "manual",
+				"expires": "2026-12-16",
+				"streak": 0,
+				"failing": [
+					"install",
+					"container build",
+					"anon render",
+					"auth render",
+					"entity crud",
+					"form submit",
+					"file rw",
+					"queue cron",
+					"outbound http",
+					"update",
+					"cache rebuild",
+					"config import",
+					"module workflow"
+				],
+				"head": "c5c2b5933f42f062d8e6499095dcbc5b227c33a2",
 				"branch": "4.x",
-				"tag": "4.1.0",
-				"tag_commit": "13b41e973e0a46cb191c09d5563ec7c718b83a77",
+				"tag": "4.1.1",
+				"tag_commit": "7fc39f58e6ac006ec66feb849d708571ea35cd1c",
 				"intervalDays": 3
-			},
-			"ref": {
-				"kind": "commit",
-				"name": "0d50db5",
-				"url": "https://github.com/farmOS/farmOS/commit/0d50db55aca98f95046b7dff9ea6d4b2945613ac"
-			},
-			"certNote": "Certified at 13b41e9 on 2026-12-17. Commit 0d50db5 is newer and not certified yet."
+			}
 		},
 		{
 			"id": "open_social",
@@ -21157,7 +24611,7 @@
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "certified",
+			"state": "deployed",
 			"certification": {
 				"cms": "drupal",
 				"state": "certified",
@@ -21167,17 +24621,23 @@
 				"date": "2026-11-24",
 				"at": "2026-11-24T08:16:18.812Z",
 				"source": "manual",
-				"expires": "2026-12-08",
+				"expires": "2026-11-24",
 				"streak": 3,
 				"failing": [],
+				"last_certified_by": "50686db3e03c3749588dc9aa7a65cf8cea8b0879",
+				"last_certified_date": "2026-11-24",
+				"head": "7d36f43399f7de69fcadee7e9241a26f8a5daaa6",
+				"branch": "8.4.x",
+				"tag": "8.4.8",
+				"tag_commit": "7d36f43399f7de69fcadee7e9241a26f8a5daaa6",
 				"intervalDays": 3
 			},
 			"ref": {
 				"kind": "commit",
-				"name": "ff17a42",
-				"url": "https://github.com/thunder/thunder-distribution/commit/ff17a42db579d95f6a7d5b884a4b99c148d52811"
+				"name": "7d36f43",
+				"url": "https://github.com/thunder/thunder-distribution/commit/7d36f43399f7de69fcadee7e9241a26f8a5daaa6"
 			},
-			"certNote": "Certified at 50686db on 2026-11-24. Commit ff17a42 is newer and not certified yet."
+			"certNote": "Certified at 50686db on 2026-11-24. Commit 7d36f43 is newer and not certified yet."
 		},
 		{
 			"id": "varbase",
@@ -21188,10 +24648,10 @@
 			"shape": "profile",
 			"core": "~11.4.0",
 			"credential": null,
-			"date": "2026-12-11",
-			"passed": 11,
-			"degraded": 2,
-			"unsupported": 2,
+			"date": "2026-12-27",
+			"passed": 13,
+			"degraded": 1,
+			"unsupported": 0,
 			"unknown": 0,
 			"total": 13,
 			"tested": [
@@ -21203,31 +24663,20 @@
 				"form submit",
 				"file rw",
 				"queue cron",
+				"outbound http",
 				"update",
 				"cache rebuild",
+				"config import",
 				"module workflow"
 			],
-			"missing": [
-				{
-					"caps": [
-						"outbound http"
-					],
-					"reason": "Try Again Try Again in a Moment The site restarted while answering this request."
-				},
-				{
-					"caps": [
-						"config import"
-					],
-					"reason": "import answered 200, confirm 200, read 200"
-				}
-			],
+			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
+			"state": "verified",
 			"certification": null
 		},
 		{
@@ -21253,7 +24702,7 @@
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "certified",
+			"state": "deployed",
 			"certification": {
 				"cms": "drupal",
 				"state": "certified",
@@ -21263,9 +24712,15 @@
 				"date": "2026-11-24",
 				"at": "2026-11-24T08:05:22.309Z",
 				"source": "manual",
-				"expires": "2026-12-08",
+				"expires": "2026-11-24",
 				"streak": 3,
 				"failing": [],
+				"last_certified_by": "b68803ff8d0f71d62a58a747b3dfac3a992f3991",
+				"last_certified_date": "2026-11-24",
+				"head": "f1e8cdfdee079cc457c8b78b2047c5f02b7c55ea",
+				"branch": "4.x-develop",
+				"tag": "4.7.3",
+				"tag_commit": "2886d58242da51091f4e7af160f652712d72d25a",
 				"intervalDays": 3
 			},
 			"ref": {
@@ -21982,7 +25437,7 @@
 			"shape": "profile",
 			"core": "7.x",
 			"credential": null,
-			"date": "2026-12-11",
+			"date": "2026-12-27",
 			"passed": 13,
 			"degraded": 0,
 			"unsupported": 0,
@@ -22120,47 +25575,48 @@
 		},
 		{
 			"id": "dkan7",
-			"repo": "https://github.com/GetDKAN/dkan",
-			"name": "GetDKAN/dkan",
+			"repo": "https://github.com/GetDKAN/dkan-drops-7",
+			"name": "GetDKAN/dkan-drops-7",
 			"cms": "drupal",
-			"sha": "21c18b6650c3f601057602fa978023fed9e95fda",
+			"sha": "46bb89e36d4efffef433b7af6469c2c243691d8d",
 			"shape": "profile",
 			"core": "7.x",
 			"credential": null,
-			"date": "2026-12-08",
-			"passed": 0,
+			"date": "2026-12-26",
+			"passed": 12,
 			"degraded": 0,
-			"unsupported": 13,
+			"unsupported": 1,
 			"unknown": 0,
 			"total": 13,
-			"tested": [],
+			"tested": [
+				"install",
+				"container build",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"update",
+				"cache rebuild",
+				"module workflow"
+			],
 			"missing": [
 				{
 					"caps": [
-						"install",
-						"container build",
-						"anon render",
-						"auth render",
-						"entity crud",
-						"form submit",
-						"file rw",
-						"queue cron",
-						"outbound http",
-						"update",
-						"cache rebuild",
-						"config import",
-						"module workflow"
+						"config import"
 					],
-					"reason": "The dkan codebase's own installer failed in the test rig, before anything reached Drupflare"
+					"reason": "import answered 200, confirm 302, read 200"
 				}
 			],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
-			"note": "The fixture's own build failed before anachron loaded, so this is not a compatibility result. drush make could not check out the deep_diff ref in recline.make, two entity patches did not apply, and drush 8.4.12 left an 8.x-layout entity module, so entity_token was missing and the installer stopped.",
-			"blockedCause": "native install of Drupal 7 dkan failed: DOWNLOAD_ERROR: Unable to checkout revision                            [warning] | Exception: Required modules: Required modules not found.                 [error] | documentation page. in _drupal_trigger_error_with_delayed_logging()",
-			"state": "blocked",
+			"note": null,
+			"blockedCause": null,
+			"state": "partial",
 			"certification": null
 		},
 		{
@@ -22264,7 +25720,7 @@
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "certified",
+			"state": "deployed",
 			"certification": {
 				"cms": "drupal",
 				"state": "certified",
@@ -22274,9 +25730,13 @@
 				"date": "2026-11-24",
 				"at": "2026-11-24T05:31:24.594Z",
 				"source": "manual",
-				"expires": "2026-12-08",
+				"expires": "2026-11-24",
 				"streak": 3,
 				"failing": [],
+				"last_certified_by": "dc070ad689afcb0b5a055b27788b991c62df7a0e",
+				"last_certified_date": "2026-11-24",
+				"head": "1bc7945f79d56766bc2440e35340a4b47f6e338b",
+				"branch": "main",
 				"intervalDays": 3
 			},
 			"ref": {
@@ -22485,6 +25945,143 @@
 			}
 		},
 		{
+			"id": "stock",
+			"repo": "pack",
+			"name": "stock",
+			"cms": "drupal",
+			"sha": "pack",
+			"shape": "pack",
+			"core": "11",
+			"credential": null,
+			"date": "2026-12-27",
+			"passed": 10,
+			"degraded": 0,
+			"unsupported": 1,
+			"unknown": 0,
+			"total": 11,
+			"tested": [
+				"install",
+				"container build",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"cache rebuild",
+				"config import"
+			],
+			"missing": [
+				{
+					"caps": [
+						"baked claim"
+					],
+					"reason": "the claim did not finish in one invocation: warm skipped in 12 ms"
+				}
+			],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "partial",
+			"certification": null
+		},
+		{
+			"id": "stock-standard",
+			"repo": "pack",
+			"name": "stock-standard",
+			"cms": "drupal",
+			"sha": "pack",
+			"shape": "pack",
+			"core": "11",
+			"credential": null,
+			"date": "2026-12-27",
+			"passed": 10,
+			"degraded": 0,
+			"unsupported": 1,
+			"unknown": 0,
+			"total": 11,
+			"tested": [
+				"install",
+				"container build",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"cache rebuild",
+				"config import"
+			],
+			"missing": [
+				{
+					"caps": [
+						"baked claim"
+					],
+					"reason": "the claim did not finish in one invocation: warm skipped in 15 ms"
+				}
+			],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "partial",
+			"certification": null
+		},
+		{
+			"id": "stock-minimal",
+			"repo": "pack",
+			"name": "stock-minimal",
+			"cms": "drupal",
+			"sha": "pack",
+			"shape": "pack",
+			"core": "11",
+			"credential": null,
+			"date": "2026-12-27",
+			"passed": 9,
+			"degraded": 0,
+			"unsupported": 2,
+			"unknown": 0,
+			"total": 11,
+			"tested": [
+				"install",
+				"container build",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"cache rebuild"
+			],
+			"missing": [
+				{
+					"caps": [
+						"config import"
+					],
+					"reason": "import answered 200, confirm 200, read 200"
+				},
+				{
+					"caps": [
+						"baked claim"
+					],
+					"reason": "the claim did not finish in one invocation: warm skipped in 9 ms"
+				}
+			],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "partial",
+			"certification": null
+		},
+		{
 			"id": "bedrock",
 			"repo": "https://github.com/roots/bedrock",
 			"name": "roots/bedrock",
@@ -22493,7 +26090,7 @@
 			"shape": "project",
 			"core": "7.1.5",
 			"credential": null,
-			"date": "2026-12-17",
+			"date": "2026-12-27",
 			"passed": 11,
 			"degraded": 0,
 			"unsupported": 0,
@@ -22635,13 +26232,25 @@
 			"shape": "project",
 			"core": "~7.1.3",
 			"credential": null,
-			"date": null,
-			"passed": 0,
+			"date": "2026-12-27",
+			"passed": 11,
 			"degraded": 0,
 			"unsupported": 0,
-			"unknown": 11,
+			"unknown": 0,
 			"total": 11,
-			"tested": [],
+			"tested": [
+				"install",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"update",
+				"cache rebuild",
+				"module workflow"
+			],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
@@ -22649,7 +26258,7 @@
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "verified",
 			"certification": null
 		},
 		{
@@ -22843,13 +26452,25 @@
 			"shape": "project",
 			"core": "7.1.4",
 			"credential": null,
-			"date": null,
-			"passed": 0,
+			"date": "2026-12-27",
+			"passed": 11,
 			"degraded": 0,
 			"unsupported": 0,
-			"unknown": 11,
+			"unknown": 0,
 			"total": 11,
-			"tested": [],
+			"tested": [
+				"install",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"update",
+				"cache rebuild",
+				"module workflow"
+			],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
@@ -22857,7 +26478,83 @@
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "verified",
+			"certification": null
+		},
+		{
+			"id": "stock-wordpress-default",
+			"repo": "pack",
+			"name": "stock-wordpress-default",
+			"cms": "wordpress",
+			"sha": "pack",
+			"shape": "pack",
+			"core": "7.1.4",
+			"credential": null,
+			"date": "2026-12-27",
+			"passed": 11,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 11,
+			"tested": [
+				"install",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"update",
+				"cache rebuild",
+				"module workflow"
+			],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "verified",
+			"certification": null
+		},
+		{
+			"id": "stock-wordpress-bare",
+			"repo": "pack",
+			"name": "stock-wordpress-bare",
+			"cms": "wordpress",
+			"sha": "pack",
+			"shape": "pack",
+			"core": "7.1.4",
+			"credential": null,
+			"date": "2026-12-27",
+			"passed": 11,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 11,
+			"tested": [
+				"install",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"update",
+				"cache rebuild",
+				"module workflow"
+			],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "verified",
 			"certification": null
 		},
 		{
@@ -22869,44 +26566,71 @@
 			"shape": "distribution",
 			"core": "6.2.0",
 			"credential": null,
-			"date": "2026-12-17",
-			"passed": 6,
-			"degraded": 1,
-			"unsupported": 1,
-			"unknown": 3,
+			"date": "2026-12-27",
+			"passed": 10,
+			"degraded": 2,
+			"unsupported": 0,
+			"unknown": 0,
 			"total": 10,
 			"tested": [
 				"install",
 				"anon render",
 				"auth render",
+				"entity crud",
 				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"cache rebuild",
+				"module workflow"
+			],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "verified",
+			"certification": null
+		},
+		{
+			"id": "legacy-joomla-cms-5.4.12",
+			"repo": "https://github.com/joomla/joomla-cms",
+			"name": "joomla/joomla-cms",
+			"cms": "joomla",
+			"sha": "84191b0d68f40f895282f28196a17236aa598c8b",
+			"shape": "distribution",
+			"core": "5.4.12",
+			"credential": null,
+			"date": "2026-12-27",
+			"passed": 8,
+			"degraded": 1,
+			"unsupported": 2,
+			"unknown": 0,
+			"total": 10,
+			"tested": [
+				"install",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"queue cron",
 				"cache rebuild",
 				"module workflow"
 			],
 			"missing": [
 				{
 					"caps": [
-						"entity crud"
-					],
-					"reason": "article 1 is listed without the updated title (the list shows \"corpus 88afa705\")"
-				},
-				{
-					"caps": [
 						"file rw"
 					],
-					"reason": "built, not run: a per-request sync copies the named images/ and files/ paths to the file store and the changed files back (src/site/php/joomla/uploads.php, docs/architecture/joomla.md Uploads). Node tests drive the PHP against a fake store"
-				},
-				{
-					"caps": [
-						"queue cron"
-					],
-					"reason": "no task run is logged"
+					"reason": "the media upload answered 500:"
 				},
 				{
 					"caps": [
 						"outbound http"
 					],
-					"reason": "built, not run: the 2026-12-17 run read unsupported because the Joomla pack lacked the curl shim classes. The pack now carries CurlShim with its park and fallback (scripts/gen/driver-assets.ts JOOMLA_CURL_CLASSES), so HttpFactory's curl transport parks each request. Node tests drive a GET through the park with the host stubbed. A run must show an extension update check or Install from URL answering 200 with site.lastPark state done and one trip per fetch"
+					"reason": "update.find answered 303 to /administrator/index.php?option=com_installer&view=update"
 				}
 			],
 			"deployedDate": null,
@@ -22916,32 +26640,6 @@
 			"note": null,
 			"blockedCause": null,
 			"state": "partial",
-			"certification": null
-		},
-		{
-			"id": "legacy-joomla-cms-5.4.112",
-			"repo": "https://github.com/joomla/joomla-cms",
-			"name": "joomla/joomla-cms",
-			"cms": "joomla",
-			"sha": "b36481307b388ac506363f9e2773ef804831c18c",
-			"shape": "distribution",
-			"core": "5.4.112",
-			"credential": null,
-			"date": null,
-			"passed": 0,
-			"degraded": 0,
-			"unsupported": 0,
-			"unknown": 10,
-			"total": 10,
-			"tested": [],
-			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
-			"anachron": false,
-			"baseOnly": false,
-			"note": null,
-			"blockedCause": null,
-			"state": "pending",
 			"certification": null
 		},
 		{
@@ -23003,23 +26701,34 @@
 			"cms": "joomla",
 			"sha": "7fda9115055f5fa84eccdd4ec91e4af100fa5f73",
 			"shape": "template",
-			"core": "unknown",
+			"core": "6.2.0",
 			"credential": null,
-			"date": null,
-			"passed": 0,
-			"degraded": 0,
+			"date": "2026-12-27",
+			"passed": 10,
+			"degraded": 2,
 			"unsupported": 0,
-			"unknown": 10,
+			"unknown": 0,
 			"total": 10,
-			"tested": [],
+			"tested": [
+				"install",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"cache rebuild",
+				"module workflow"
+			],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
-			"anachron": false,
+			"anachron": true,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "verified",
 			"certification": null
 		},
 		{
@@ -23029,23 +26738,71 @@
 			"cms": "joomla",
 			"sha": "68ea512c01bdb8369c639bc2765e69e2295a66d6",
 			"shape": "template",
-			"core": "5 (JED compatibility field J5)",
+			"core": "6.2.0",
 			"credential": null,
-			"date": null,
-			"passed": 0,
-			"degraded": 0,
+			"date": "2026-12-27",
+			"passed": 10,
+			"degraded": 2,
 			"unsupported": 0,
-			"unknown": 10,
+			"unknown": 0,
 			"total": 10,
-			"tested": [],
+			"tested": [
+				"install",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"cache rebuild",
+				"module workflow"
+			],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
-			"anachron": false,
+			"anachron": true,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "verified",
+			"certification": null
+		},
+		{
+			"id": "helium",
+			"repo": "https://github.com/gantry/gantry5",
+			"name": "gantry/gantry5",
+			"cms": "joomla",
+			"sha": "68ea512c01bdb8369c639bc2765e69e2295a66d6",
+			"shape": "template",
+			"core": "6.2.0",
+			"credential": null,
+			"date": "2026-12-27",
+			"passed": 10,
+			"degraded": 2,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 10,
+			"tested": [
+				"install",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"cache rebuild",
+				"module workflow"
+			],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": true,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "verified",
 			"certification": null
 		},
 		{
@@ -23107,23 +26864,34 @@
 			"cms": "joomla",
 			"sha": "5465c0b1e060d91face3fd31d97b7c608651ee94",
 			"shape": "extension",
-			"core": "5 and 6 (JED text; repo version not read)",
+			"core": "6.2.0",
 			"credential": null,
-			"date": null,
-			"passed": 0,
-			"degraded": 0,
+			"date": "2026-12-27",
+			"passed": 10,
+			"degraded": 2,
 			"unsupported": 0,
-			"unknown": 10,
+			"unknown": 0,
 			"total": 10,
-			"tested": [],
+			"tested": [
+				"install",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"cache rebuild",
+				"module workflow"
+			],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
-			"anachron": false,
+			"anachron": true,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "verified",
 			"certification": null
 		},
 		{
@@ -23133,23 +26901,34 @@
 			"cms": "joomla",
 			"sha": "88f06adb90db57a8ce205c16d24950d61e4397cf",
 			"shape": "extension",
-			"core": "6.x and 5.x (repo description)",
+			"core": "6.2.0",
 			"credential": null,
-			"date": null,
-			"passed": 0,
-			"degraded": 0,
+			"date": "2026-12-27",
+			"passed": 10,
+			"degraded": 2,
 			"unsupported": 0,
-			"unknown": 10,
+			"unknown": 0,
 			"total": 10,
-			"tested": [],
+			"tested": [
+				"install",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"cache rebuild",
+				"module workflow"
+			],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
-			"anachron": false,
+			"anachron": true,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "verified",
 			"certification": null
 		},
 		{
@@ -23228,6 +27007,121 @@
 			"note": null,
 			"blockedCause": null,
 			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "j3-com-jea",
+			"repo": "https://github.com/JoomlaEstateAgency/com_jea",
+			"name": "JoomlaEstateAgency/com_jea",
+			"cms": "joomla",
+			"sha": "a0b96480d7dee6a526eeec9e5eff7cc023cc9e03",
+			"shape": "extension",
+			"core": "6.2.0",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 10,
+			"total": 10,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "j3-com-testimonials",
+			"repo": "https://github.com/joomplace/joomla-testimonials",
+			"name": "joomplace/joomla-testimonials",
+			"cms": "joomla",
+			"sha": "969486274ae500a99bcd771d40bb82e41f468a1c",
+			"shape": "extension",
+			"core": "6.2.0",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 10,
+			"total": 10,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "j3-com-k2",
+			"repo": "https://github.com/getk2/k2",
+			"name": "getk2/k2",
+			"cms": "joomla",
+			"sha": "90726aa48d9aca0a2a705fc7796be92f826500a5",
+			"shape": "extension",
+			"core": "6.2.0",
+			"credential": null,
+			"date": null,
+			"passed": 0,
+			"degraded": 0,
+			"unsupported": 0,
+			"unknown": 10,
+			"total": 10,
+			"tested": [],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": false,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "pending",
+			"certification": null
+		},
+		{
+			"id": "j3-com-weblinks",
+			"repo": "https://github.com/joomla-extensions/weblinks",
+			"name": "joomla-extensions/weblinks",
+			"cms": "joomla",
+			"sha": "0ec12bf0d73060d06b2cbafb5d88d6d069b05b68",
+			"shape": "extension",
+			"core": "6.2.0",
+			"credential": null,
+			"date": "2026-12-27",
+			"passed": 10,
+			"degraded": 2,
+			"unsupported": 0,
+			"unknown": 0,
+			"total": 10,
+			"tested": [
+				"install",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"cache rebuild",
+				"module workflow"
+			],
+			"missing": [],
+			"deployedDate": null,
+			"deployedPlan": null,
+			"anachron": true,
+			"baseOnly": false,
+			"note": null,
+			"blockedCause": null,
+			"state": "verified",
 			"certification": null
 		}
 	]

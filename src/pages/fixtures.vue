@@ -397,6 +397,7 @@
 														Run with anachron, which loads code written for an older core.
 													</p>
 													<p v-if="f.certNote">{{ f.certNote }}</p>
+													<p v-if="f.run?.release">Last run on worker {{ f.run.release }}.</p>
 													<p v-if="f.note">{{ f.note }}</p>
 													<p v-if="f.baseOnly">Base site only: none of its add-ons were enabled.</p>
 													<p v-if="f.tested.length">

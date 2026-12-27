@@ -2,8 +2,11 @@ import { describe, expect, test } from 'bun:test';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { displayCertification } from '../src/utils/certification';
 import {
 	addonLink,
+	addonRunRows,
+	anachronExtensionRow,
 	anachronModuleRow,
 	applyCertification,
 	applyingRows,
@@ -185,6 +188,16 @@ describe('the certified commit a row names', () => {
 		expect(none?.ref).toBeUndefined();
 	});
 
+	test('for a week after upstream moves it stays Certified and names the certified commit', () => {
+		const e = certified({ head: N, moved_at: '2026-12-20' });
+		const at = (day: string) => displayCertification(URL, e, new Date(day));
+		expect(at('2026-12-26')).toMatchObject({
+			state: 'certified',
+			ref: { kind: 'commit', name: C.slice(0, 7), url: `${URL}/commit/${C}` }
+		});
+		expect(at('2026-12-28').state).toBe('deployed');
+	});
+
 	test('a newer commit demotes the row to Deployed, names the commit and notes the certified one', () => {
 		const [f] = applyCertification(
 			[fixture()],
@@ -245,6 +258,32 @@ describe('drops', () => {
 		const before = snap([fixture()]);
 		const after = snap([fixture({ state: 'certified' })]);
 		expect(drops(before, after)).toEqual([]);
+	});
+
+	test('certified may fall to deployed and no further', () => {
+		const certified = snap([fixture({ state: 'certified' })]);
+		expect(drops(certified, snap([fixture({ state: 'deployed' })]))).toEqual([]);
+		expect(drops(certified, snap([fixture({ state: 'verified' })]))).toContain(
+			'fixture a: certified -> verified'
+		);
+		expect(
+			drops(snap([fixture({ state: 'deployed' })]), snap([fixture({ state: 'verified' })]))
+		).toContain('fixture a: deployed -> verified');
+	});
+
+	test('a verified fixture keeps every row, even when another is gained', () => {
+		const before = snap([fixture({ tested: ['install', 'update'], passed: 2 })]);
+		const after = snap([fixture({ tested: ['install', 'cron'], passed: 2 })]);
+		expect(drops(before, after)).toEqual(['fixture a: lost update']);
+	});
+
+	test('a partial fixture may trade rows but not lose count', () => {
+		const partial = (passed: number, tested: string[]) =>
+			snap([fixture({ state: 'partial', passed, tested })]);
+		const before = partial(2, ['install', 'update']);
+		expect(drops(before, partial(2, ['install', 'cron']))).toEqual([]);
+		expect(drops(before, partial(3, ['install', 'cron', 'file rw']))).toEqual([]);
+		expect(drops(before, partial(1, ['install']))).toEqual(['fixture a: 2 -> 1 rows passing']);
 	});
 
 	test('a falling module count is refused', () => {
@@ -341,6 +380,22 @@ describe('addonLink', () => {
 
 	test('a CMS with no rule is an error', () => {
 		expect(() => addonLink({ cms: 'typo3', name: 'x' })).toThrow();
+	});
+});
+
+describe('anachronExtensionRow', () => {
+	test('carries the state the run earned, tagged anachron', () => {
+		const row = anachronExtensionRow({
+			name: 'wp-super-edit',
+			cms: 'wordpress',
+			state: 'tested',
+			link: 'https://wordpress.org/plugins/wp-super-edit/',
+			note: 'two pages warned'
+		});
+		expect(row.state).toBe('tested');
+		expect(row.anachron).toBe(true);
+		expect(row.package).toBe('wordpress/wp-super-edit');
+		expect(row.verified).toBe('two pages warned');
 	});
 });
 
@@ -522,5 +577,24 @@ describe('the reason a failed row shows', () => {
 
 	test('cuts an unknown note at its first separator and drops its markup', () => {
 		expect(reason('<b>refused</b> by the host; page markup follows')).toBe('refused by the host');
+	});
+});
+
+describe('an add-on seen only in run logs', () => {
+	const fixtures = [{ id: 'a', name: 'owner/site', repo: 'https://github.com/owner/site' }];
+	const rec = { name: 'woocommerce', cms: 'wordpress', link: '', custom: false, anachron: false };
+
+	test('is listed as tested, linked to the codebase when it has no page', () => {
+		const [row] = addonRunRows({ ...rec, fixtures: ['a', 'gone'] }, fixtures);
+		expect(row!.key).toBe('wordpress/woocommerce');
+		expect(row!.module.state).toBe('tested');
+		expect(row!.module.link).toBe('https://github.com/owner/site');
+		expect(row!.runsIn).toEqual(['owner/site']);
+	});
+
+	test('keys a codebase own add-on by its codebase', () => {
+		const [row] = addonRunRows({ ...rec, custom: true, fixtures: ['a'] }, fixtures);
+		expect(row!.key).toBe('owner/site:woocommerce');
+		expect(row!.module.name).toBe('owner/woocommerce');
 	});
 });

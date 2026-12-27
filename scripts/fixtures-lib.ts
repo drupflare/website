@@ -15,6 +15,8 @@ export type StatusEntry = {
 	expires: string;
 	streak: number;
 	anachron?: string;
+	/** the worker version and commit the run was built from */
+	release?: string;
 	failing: string[];
 	head?: string;
 	branch?: string;
@@ -44,6 +46,9 @@ export type FixtureRow = {
 	sha: string;
 	state: string;
 	total: number;
+	passed?: number;
+	/** the rows that passed */
+	tested?: string[];
 	deployedDate: string | null;
 	certification?: Certification | null;
 	ref?: FixtureRef;
@@ -223,6 +228,79 @@ export function anachronModuleRow(rec: AnachronRecord) {
 	};
 }
 
+/** an old WordPress or Joomla add-on that a Drupflare site ran through anachron */
+export function anachronExtensionRow(rec: {
+	name: string;
+	cms: string;
+	state: 'verified' | 'tested';
+	link: string;
+	note: string;
+}) {
+	return {
+		name: rec.name,
+		package: `${rec.cms}/${rec.name}`,
+		cms: rec.cms,
+		state: rec.state,
+		verified: rec.note,
+		shipping: false,
+		custom: false,
+		anachron: true,
+		link: rec.link
+	};
+}
+
+/** an add-on a run installed or tried to install that no current record names */
+export type AddonRun = {
+	name: string;
+	cms: string;
+	/** empty when the add-on has no page of its own; the codebase's repository stands in */
+	link: string;
+	custom: boolean;
+	anachron: boolean;
+	/** corpus ids of the codebases it ran in */
+	fixtures: string[];
+};
+
+/**
+ * Where an add-on run lands in the list: one entry per codebase for a codebase's own add-on, one
+ * entry otherwise. A codebase the site does not list is dropped from `runsIn`.
+ */
+export function addonRunRows(
+	rec: AddonRun,
+	fixtures: readonly { id: string; name: string; repo: string }[]
+) {
+	const found = fixtures.filter((f) => rec.fixtures.includes(f.id));
+	const row = (key: string, name: string, link: string, runsIn: string[]) => ({
+		key,
+		runsIn,
+		module: {
+			name,
+			package: key,
+			cms: rec.cms,
+			state: 'tested' as const,
+			verified: null,
+			shipping: false,
+			custom: rec.custom,
+			anachron: rec.anachron,
+			link,
+			runsIn: [] as string[]
+		}
+	});
+	if (rec.custom)
+		return found.map((f) =>
+			row(`${f.name}:${rec.name}`, `${f.name.split('/')[0]}/${rec.name}`, f.repo, [f.name])
+		);
+	const key = rec.cms === 'drupal' ? rec.name : `${rec.cms}/${rec.name}`;
+	return [
+		row(
+			key,
+			rec.name,
+			rec.link || (found[0]?.repo ?? ''),
+			found.map((f) => f.name)
+		)
+	];
+}
+
 /** the states a lane counts as a pass */
 export const passing = new Set(['inline', 'parked', 'degraded']);
 
@@ -374,7 +452,7 @@ export function judgeCodebase(
 		own.length > 0 && own.every(([, row]) => row.note?.startsWith('needs upgrade:'));
 	// such a codebase is judged by its anachron run when one exists for the same commit
 	const viaAnachron =
-		(refusedCore || (own.length === 0 && applying === undefined)) &&
+		(refusedCore || current === undefined) &&
 		withAnachron !== undefined &&
 		withAnachron.sha === repo.sha &&
 		Object.keys(withAnachron.rows).length > 0;
@@ -427,9 +505,12 @@ export function judgeCodebase(
 	const fixture = {
 		id: repo.id,
 		repo: repo.repo,
-		name: repo.repo
-			.replace(/^https:\/\/(?:github\.com|git\.drupalcode\.org\/project)\//, '')
-			.replace(/\.git$/, ''),
+		name:
+			repo.repo === 'pack'
+				? repo.id
+				: repo.repo
+						.replace(/^https:\/\/(?:github\.com|git\.drupalcode\.org\/project)\//, '')
+						.replace(/\.git$/, ''),
 		cms: repo.cms,
 		sha: repo.sha,
 		shape: repo.shape,
@@ -485,7 +566,30 @@ export function headline(s: Snapshot) {
 
 const ranOf = (f: FixtureRow) => (f.total > 0 && f.state !== 'pending') || !!f.certification;
 
-/** every headline count that would fall from `before` to `after`, and every fixture that stops counting as run */
+// lowest first; anything not listed (pending, blocked, needs-upgrade) ranks under partial
+const RANK = ['partial', 'verified', 'deployed', 'certified'];
+
+/**
+ * What one fixture would lose. The status job may take `certified` back to `deployed`; nothing
+ * else may fall, a verified or better fixture keeps every passing row, and a partial one keeps at
+ * least as many.
+ */
+function fixtureDrops(was: FixtureRow, now: FixtureRow): string[] {
+	const from = RANK.indexOf(was.state);
+	const uncertified = was.state === 'certified' && now.state === 'deployed';
+	const lost: string[] = [];
+	if (RANK.indexOf(now.state) < from && !uncertified)
+		lost.push(`fixture ${was.id}: ${was.state} -> ${now.state}`);
+	if (from >= RANK.indexOf('verified')) {
+		const rows = (was.tested ?? []).filter((row) => !(now.tested ?? []).includes(row));
+		if (rows.length > 0) lost.push(`fixture ${was.id}: lost ${rows.join(', ')}`);
+	} else if (was.state === 'partial' && (now.passed ?? 0) < (was.passed ?? 0)) {
+		lost.push(`fixture ${was.id}: ${was.passed} -> ${now.passed} rows passing`);
+	}
+	return lost;
+}
+
+/** every headline count and every fixture that would fall from `before` to `after` */
 export function drops(before: Snapshot, after: Snapshot): string[] {
 	const b = headline(before);
 	const a = headline(after);
@@ -495,8 +599,9 @@ export function drops(before: Snapshot, after: Snapshot): string[] {
 		.map((f) => `fixture ${f.id}: ran -> not run (${f.state} -> ${next.get(f.id)!.state})`);
 	return [
 		...(Object.keys(b) as (keyof typeof b)[])
-			.filter((k) => a[k] < b[k])
+			.filter((k) => a[k] < b[k] && k !== 'certified')
 			.map((k) => `${k}: ${b[k]} -> ${a[k]}`),
-		...lost
+		...lost,
+		...before.fixtures.flatMap((f) => (next.has(f.id) ? fixtureDrops(f, next.get(f.id)!) : []))
 	];
 }

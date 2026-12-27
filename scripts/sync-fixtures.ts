@@ -2,6 +2,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import {
 	addonLink,
+	addonRunRows,
+	anachronExtensionRow,
 	anachronModuleRow,
 	applyCertification,
 	applyingRows,
@@ -10,6 +12,7 @@ import {
 	judgeCodebase,
 	keepTier,
 	loadStatus,
+	type AddonRun,
 	type AnachronRecord,
 	type Run,
 	type Snapshot
@@ -45,7 +48,24 @@ const ANACHRON_MODULES = resolve(
 			'results.json'
 		)
 );
+// WordPress and Joomla add-ons run through anachron on Drupflare; ANACHRON_EXTENSIONS overrides
+const ANACHRON_EXTENSIONS = resolve(
+	process.env.ANACHRON_EXTENSIONS ??
+		join(
+			ROOT,
+			'..',
+			'roadmap-evidence',
+			'surveys',
+			'anachron-cms-extensions-2026-12-26',
+			'results.json'
+		)
+);
 const COMMITTED = join(ROOT, 'src', 'data', 'fixtures.json');
+// add-ons seen in run logs and older records; ADDON_RUNS names another file
+const ADDON_RUNS = resolve(
+	process.env.ADDON_RUNS ??
+		join(ROOT, '..', 'roadmap-evidence', 'surveys', 'addon-runs-2026-12-27', 'results.json')
+);
 
 type Census = { modules: Record<string, { why?: string; verified?: string; shipping?: boolean }> };
 type Corpus = {
@@ -147,8 +167,9 @@ const modules = Object.entries(census.modules)
 // every run that tried a codebase on its pinned commit, whatever it found, with the arm it ran on
 // every run that tried a codebase on its pinned commit, whatever it found, with the arm it ran on
 const tried: { id: string; run: Run; arm: 'main' | 'anachron' }[] = [];
-// the stock-pack entry (shape `pack`) is a harness mode with no upstream repository, not a codebase
-const upstream = (corpus?.repos ?? []).filter((r) => r.shape !== 'pack');
+// pack entries are harness modes with no upstream repository; the three stock Drupal ones have recorded runs and are listed
+const SHOWN_PACKS = new Set(['stock', 'stock-standard', 'stock-minimal']);
+const upstream = (corpus?.repos ?? []).filter((r) => r.shape !== 'pack' || SHOWN_PACKS.has(r.id));
 const fixtures = upstream.map((r) => {
 	const judged = judgeCodebase(
 		{ ...r, cms: 'drupal' },
@@ -175,7 +196,12 @@ for (const cc of [wordpress, joomla]) {
 				core: r.wordpress ?? r.joomla ?? 'unknown',
 				cms: cc!.cms
 			},
-			{ base: results?.repos[r.id], applying, rowCount: applying.length }
+			{
+				base: results?.repos[r.id],
+				anachron: anachronResults?.repos[r.id],
+				applying,
+				rowCount: applying.length
+			}
 		);
 		fixtures.push(judged.fixture);
 	}
@@ -250,6 +276,19 @@ for (const rec of anachronModules) {
 	byKey.set(key, { ...row, runsIn: prior?.runsIn ?? [] });
 	forcedAnachron.add(key);
 }
+const anachronExtensions: Parameters<typeof anachronExtensionRow>[0][] = existsSync(
+	ANACHRON_EXTENSIONS
+)
+	? JSON.parse(readFileSync(ANACHRON_EXTENSIONS, 'utf8'))
+	: [];
+if (anachronExtensions.length === 0)
+	console.error(`no anachron extension record at ${ANACHRON_EXTENSIONS}`);
+for (const rec of anachronExtensions) {
+	const row = anachronExtensionRow(rec);
+	if (byKey.has(row.package)) continue;
+	byKey.set(row.package, { ...row, runsIn: [] });
+	forcedAnachron.add(row.package);
+}
 for (const [key, m] of byKey) {
 	m.anachron =
 		forcedAnachron.has(key) ||
@@ -257,7 +296,20 @@ for (const [key, m] of byKey) {
 			arms.get(key)?.has('anachron') === true &&
 			!arms.get(key)?.has('main'));
 }
-// the one WordPress plugin a lane has run, on a stock site, once
+// add-ons that ran or were tried and that no current record names, from run logs and older records
+const addonRuns: AddonRun[] = existsSync(ADDON_RUNS)
+	? JSON.parse(readFileSync(ADDON_RUNS, 'utf8'))
+	: [];
+if (addonRuns.length === 0) console.error(`no add-on run record at ${ADDON_RUNS}`);
+for (const rec of addonRuns) {
+	for (const { key, runsIn, module } of addonRunRows(rec, fixtures)) {
+		const m = byKey.get(key) ?? module;
+		byKey.set(key, m);
+		for (const name of runsIn) if (!m.runsIn.includes(name)) m.runsIn.push(name);
+		if (rec.anachron && m === module) forcedAnachron.add(key);
+	}
+}
+// classic-editor is verified on its own, outside any codebase
 const classicEditor: Module = {
 	name: 'classic-editor',
 	package: 'wordpress/classic-editor',

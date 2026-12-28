@@ -549,6 +549,38 @@ describe('judging a WordPress or Joomla codebase', () => {
 		expect(fixture.tested).toEqual(['install']);
 	});
 
+	test('ends pending on a run at its pin even when every row came back unknown', () => {
+		const base = { sha: 'abc', date: 'd', run: 'r', rows: {} } as Run;
+		const rows = Object.fromEntries(applying.map((r) => [r, { state: 'unknown' }]));
+		const { fixture } = judgeCodebase(wp, { base: { ...base, rows }, applying, rowCount: 11 });
+		expect(fixture.state).toBe('partial');
+		expect(fixture.passed).toBe(0);
+		expect(fixture.unknown).toBe(11);
+		expect(fixture.date).toBe('d');
+	});
+
+	test('ends pending on a failed run, and a failure is never a pass', () => {
+		const rows = Object.fromEntries(applying.map((r) => [r, cell('unsupported', '500 on /')]));
+		const { fixture } = judgeCodebase(wp, {
+			base: { sha: 'abc', date: 'd', run: 'r', rows } as Run,
+			applying,
+			rowCount: 11
+		});
+		expect(fixture.state).toBe('partial');
+		expect(fixture.passed).toBe(0);
+		expect(fixture.missing.length).toBeGreaterThan(0);
+	});
+
+	test('stays pending on a run at another commit', () => {
+		const rows = Object.fromEntries(applying.map((r) => [r, cell('inline')]));
+		const { fixture } = judgeCodebase(wp, {
+			base: { sha: 'zzz', date: 'd', run: 'r', rows } as Run,
+			applying,
+			rowCount: 11
+		});
+		expect(fixture.state).toBe('pending');
+	});
+
 	test('reads verified only when every applying row passed', () => {
 		const rows = Object.fromEntries(applying.map((r) => [r, cell('parked')]));
 		const { fixture } = judgeCodebase(wp, {

@@ -1,0 +1,547 @@
+{
+	"pantheon-wordpress-composer": {
+		"sha": "30900e7e389a1bc811a710208f74c30cb495101f",
+		"date": "2026-12-27",
+		"run": "je-1226/wpl2/logs/pantheon.log",
+		"rows": {
+			"install": {
+				"state": "unknown",
+				"note": "the project layout was not confirmed: siteurl equals home, so the site serves the stock layout"
+			},
+			"anon render": {
+				"state": "unknown",
+				"note": "the project layout was not confirmed: siteurl equals home, so the site serves the stock layout"
+			},
+			"auth render": {
+				"state": "unknown",
+				"note": "the project layout was not confirmed: siteurl equals home, so the site serves the stock layout"
+			},
+			"entity crud": {
+				"state": "unknown",
+				"note": "the project layout was not confirmed: siteurl equals home, so the site serves the stock layout"
+			},
+			"form submit": {
+				"state": "unknown",
+				"note": "the project layout was not confirmed: siteurl equals home, so the site serves the stock layout"
+			},
+			"file rw": {
+				"state": "unknown",
+				"note": "the project layout was not confirmed: siteurl equals home, so the site serves the stock layout"
+			},
+			"queue cron": {
+				"state": "unknown",
+				"note": "the project layout was not confirmed: siteurl equals home, so the site serves the stock layout"
+			},
+			"outbound http": {
+				"state": "unknown",
+				"note": "the project layout was not confirmed: siteurl equals home, so the site serves the stock layout"
+			},
+			"update": {
+				"state": "unknown",
+				"note": "the project layout was not confirmed: siteurl equals home, so the site serves the stock layout"
+			},
+			"cache rebuild": {
+				"state": "unknown",
+				"note": "the project layout was not confirmed: siteurl equals home, so the site serves the stock layout"
+			},
+			"module workflow": {
+				"state": "unknown",
+				"note": "the project layout was not confirmed: siteurl equals home, so the site serves the stock layout"
+			}
+		}
+	},
+	"underscores": {
+		"sha": "a783f9786c5474b9fe62babeb63eefc7763ac658",
+		"date": "2026-12-27",
+		"run": "corpus-w2/run-underscores.log",
+		"rows": {
+			"install": {
+				"state": "unknown",
+				"note": "underscores names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"anon render": {
+				"state": "unknown",
+				"note": "underscores names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"auth render": {
+				"state": "unknown",
+				"note": "underscores names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"entity crud": {
+				"state": "unknown",
+				"note": "underscores names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"form submit": {
+				"state": "unknown",
+				"note": "underscores names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"file rw": {
+				"state": "unknown",
+				"note": "underscores names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"queue cron": {
+				"state": "unknown",
+				"note": "underscores names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"outbound http": {
+				"state": "unknown",
+				"note": "underscores names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"update": {
+				"state": "unknown",
+				"note": "underscores names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"cache rebuild": {
+				"state": "unknown",
+				"note": "underscores names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"module workflow": {
+				"state": "unknown",
+				"note": "underscores names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			}
+		}
+	},
+	"hpmv4": {
+		"sha": "146ee07309ada3d3f3da2a39a8e7f098ebbe0802",
+		"date": "2026-12-27",
+		"run": "corpus-w2/run-hpmv4.log",
+		"rows": {
+			"install": {
+				"state": "unknown",
+				"note": "web/app/themes holds hpmv4, code in the repository"
+			},
+			"anon render": {
+				"state": "unknown",
+				"note": "web/app/themes holds hpmv4, code in the repository"
+			},
+			"auth render": {
+				"state": "unknown",
+				"note": "web/app/themes holds hpmv4, code in the repository"
+			},
+			"entity crud": {
+				"state": "unknown",
+				"note": "web/app/themes holds hpmv4, code in the repository"
+			},
+			"form submit": {
+				"state": "unknown",
+				"note": "web/app/themes holds hpmv4, code in the repository"
+			},
+			"file rw": {
+				"state": "unknown",
+				"note": "web/app/themes holds hpmv4, code in the repository"
+			},
+			"queue cron": {
+				"state": "unknown",
+				"note": "web/app/themes holds hpmv4, code in the repository"
+			},
+			"outbound http": {
+				"state": "unknown",
+				"note": "web/app/themes holds hpmv4, code in the repository"
+			},
+			"update": {
+				"state": "unknown",
+				"note": "web/app/themes holds hpmv4, code in the repository"
+			},
+			"cache rebuild": {
+				"state": "unknown",
+				"note": "web/app/themes holds hpmv4, code in the repository"
+			},
+			"module workflow": {
+				"state": "unknown",
+				"note": "web/app/themes holds hpmv4, code in the repository"
+			}
+		}
+	},
+	"yardinternet-brave": {
+		"sha": "f0dcc0f8043250e4b1b0b86f684cb9ab41cabe21",
+		"date": "2026-12-27",
+		"run": "corpus-w2/run-yardinternet-brave.log",
+		"rows": {
+			"install": {
+				"state": "unknown",
+				"note": "web/app/themes holds sage, code in the repository"
+			},
+			"anon render": {
+				"state": "unknown",
+				"note": "web/app/themes holds sage, code in the repository"
+			},
+			"auth render": {
+				"state": "unknown",
+				"note": "web/app/themes holds sage, code in the repository"
+			},
+			"entity crud": {
+				"state": "unknown",
+				"note": "web/app/themes holds sage, code in the repository"
+			},
+			"form submit": {
+				"state": "unknown",
+				"note": "web/app/themes holds sage, code in the repository"
+			},
+			"file rw": {
+				"state": "unknown",
+				"note": "web/app/themes holds sage, code in the repository"
+			},
+			"queue cron": {
+				"state": "unknown",
+				"note": "web/app/themes holds sage, code in the repository"
+			},
+			"outbound http": {
+				"state": "unknown",
+				"note": "web/app/themes holds sage, code in the repository"
+			},
+			"update": {
+				"state": "unknown",
+				"note": "web/app/themes holds sage, code in the repository"
+			},
+			"cache rebuild": {
+				"state": "unknown",
+				"note": "web/app/themes holds sage, code in the repository"
+			},
+			"module workflow": {
+				"state": "unknown",
+				"note": "web/app/themes holds sage, code in the repository"
+			}
+		}
+	},
+	"themakercity": {
+		"sha": "dd9e60fc75d376ba0a2737bec9f77d743b983283",
+		"date": "2026-12-27",
+		"run": "corpus-w2/run-themakercity.log",
+		"rows": {
+			"install": {
+				"state": "unknown",
+				"note": "composer repositories name a vcs source, which the lane cannot deliver"
+			},
+			"anon render": {
+				"state": "unknown",
+				"note": "composer repositories name a vcs source, which the lane cannot deliver"
+			},
+			"auth render": {
+				"state": "unknown",
+				"note": "composer repositories name a vcs source, which the lane cannot deliver"
+			},
+			"entity crud": {
+				"state": "unknown",
+				"note": "composer repositories name a vcs source, which the lane cannot deliver"
+			},
+			"form submit": {
+				"state": "unknown",
+				"note": "composer repositories name a vcs source, which the lane cannot deliver"
+			},
+			"file rw": {
+				"state": "unknown",
+				"note": "composer repositories name a vcs source, which the lane cannot deliver"
+			},
+			"queue cron": {
+				"state": "unknown",
+				"note": "composer repositories name a vcs source, which the lane cannot deliver"
+			},
+			"outbound http": {
+				"state": "unknown",
+				"note": "composer repositories name a vcs source, which the lane cannot deliver"
+			},
+			"update": {
+				"state": "unknown",
+				"note": "composer repositories name a vcs source, which the lane cannot deliver"
+			},
+			"cache rebuild": {
+				"state": "unknown",
+				"note": "composer repositories name a vcs source, which the lane cannot deliver"
+			},
+			"module workflow": {
+				"state": "unknown",
+				"note": "composer repositories name a vcs source, which the lane cannot deliver"
+			}
+		}
+	},
+	"timber-starter-theme": {
+		"sha": "c3977b7522dfcc222bb73234606dcfbc4fc3166d",
+		"date": "2026-12-27",
+		"run": "corpus-w2/run-timber-starter-theme.log",
+		"rows": {
+			"install": {
+				"state": "unknown",
+				"note": "timber-starter-theme names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"anon render": {
+				"state": "unknown",
+				"note": "timber-starter-theme names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"auth render": {
+				"state": "unknown",
+				"note": "timber-starter-theme names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"entity crud": {
+				"state": "unknown",
+				"note": "timber-starter-theme names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"form submit": {
+				"state": "unknown",
+				"note": "timber-starter-theme names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"file rw": {
+				"state": "unknown",
+				"note": "timber-starter-theme names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"queue cron": {
+				"state": "unknown",
+				"note": "timber-starter-theme names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"outbound http": {
+				"state": "unknown",
+				"note": "timber-starter-theme names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"update": {
+				"state": "unknown",
+				"note": "timber-starter-theme names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"cache rebuild": {
+				"state": "unknown",
+				"note": "timber-starter-theme names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			},
+			"module workflow": {
+				"state": "unknown",
+				"note": "timber-starter-theme names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+			}
+		}
+	},
+	"bedrock-demo-northwind": {
+		"sha": "0b9fa94deebab31423904d4bace11e7028a5ea70",
+		"date": "2026-12-27",
+		"run": "corpus-w2/run-bedrock-demo-northwind.log",
+		"rows": {
+			"install": {
+				"state": "unknown",
+				"note": "web/app/themes holds northwind, code in the repository"
+			},
+			"anon render": {
+				"state": "unknown",
+				"note": "web/app/themes holds northwind, code in the repository"
+			},
+			"auth render": {
+				"state": "unknown",
+				"note": "web/app/themes holds northwind, code in the repository"
+			},
+			"entity crud": {
+				"state": "unknown",
+				"note": "web/app/themes holds northwind, code in the repository"
+			},
+			"form submit": {
+				"state": "unknown",
+				"note": "web/app/themes holds northwind, code in the repository"
+			},
+			"file rw": {
+				"state": "unknown",
+				"note": "web/app/themes holds northwind, code in the repository"
+			},
+			"queue cron": {
+				"state": "unknown",
+				"note": "web/app/themes holds northwind, code in the repository"
+			},
+			"outbound http": {
+				"state": "unknown",
+				"note": "web/app/themes holds northwind, code in the repository"
+			},
+			"update": {
+				"state": "unknown",
+				"note": "web/app/themes holds northwind, code in the repository"
+			},
+			"cache rebuild": {
+				"state": "unknown",
+				"note": "web/app/themes holds northwind, code in the repository"
+			},
+			"module workflow": {
+				"state": "unknown",
+				"note": "web/app/themes holds northwind, code in the repository"
+			}
+		}
+	},
+	"legacy-joomla-cms-4.4.14": {
+		"sha": "e215057c5e76676b7711e603f36cdafaa21fe323",
+		"date": "2026-12-27",
+		"run": "corpus-A/run-mb2-legacy-joomla-cms-4.4.14.log",
+		"rows": {
+			"install": {
+				"state": "unsupported",
+				"note": "GET /administrator/index.php answered 500: {\"ok\":false,\"error\":\"RuntimeException: Failed to start the session because headers have already been sent by \\\"php-wasm run script\\\" at line 9.\",\"path\":\"/administrator/index.php\"}"
+			},
+			"anon render": {
+				"state": "unsupported",
+				"note": "GET / answered 500: {\"ok\":false,\"error\":\"Error: Call to a member function getTag() on null\",\"path\":\"/\"}"
+			},
+			"auth render": {
+				"state": "unsupported",
+				"note": "GET /administrator/index.php answered 500: {\"ok\":false,\"error\":\"RuntimeException: Failed to start the session because headers have already been sent by \\\"php-wasm run script\\\" at line 9.\",\"path\":\"/administrator/index.php\"}"
+			},
+			"entity crud": {
+				"state": "unsupported",
+				"note": "GET /administrator/index.php?option=com_media answered 500: {\"ok\":false,\"error\":\"RuntimeException: Failed to start the session because headers have already been sent by \\\"php-wasm run script\\\" at line 9.\",\"path\":\"/administrator/index.php?option=com_media\"}"
+			},
+			"form submit": {
+				"state": "unsupported",
+				"note": "GET the site login page answered 500: {\"ok\":false,\"error\":\"Error: Call to a member function getTag() on null\",\"path\":\"/index.php?option=com_users&view=login\"}"
+			},
+			"file rw": {
+				"state": "unsupported",
+				"note": "GET /administrator/index.php?option=com_media answered 500: {\"ok\":false,\"error\":\"RuntimeException: Failed to start the session because headers have already been sent by \\\"php-wasm run script\\\" at line 9.\",\"path\":\"/administrator/index.php?option=com_media\"}"
+			},
+			"queue cron": {
+				"state": "unsupported",
+				"note": "GET /administrator/index.php?option=com_media answered 500: {\"ok\":false,\"error\":\"RuntimeException: Failed to start the session because headers have already been sent by \\\"php-wasm run script\\\" at line 9.\",\"path\":\"/administrator/index.php?option=com_media\"}"
+			},
+			"outbound http": {
+				"state": "unsupported",
+				"note": "GET /administrator/index.php?option=com_media answered 500: {\"ok\":false,\"error\":\"RuntimeException: Failed to start the session because headers have already been sent by \\\"php-wasm run script\\\" at line 9.\",\"path\":\"/administrator/index.php?option=com_media\"}"
+			},
+			"cache rebuild": {
+				"state": "unsupported",
+				"note": "GET /administrator/index.php?option=com_media answered 500: {\"ok\":false,\"error\":\"RuntimeException: Failed to start the session because headers have already been sent by \\\"php-wasm run script\\\" at line 9.\",\"path\":\"/administrator/index.php?option=com_media\"}"
+			},
+			"module workflow": {
+				"state": "unsupported",
+				"note": "GET /administrator/index.php?option=com_media answered 500: {\"ok\":false,\"error\":\"RuntimeException: Failed to start the session because headers have already been sent by \\\"php-wasm run script\\\" at line 9.\",\"path\":\"/administrator/index.php?option=com_media\"}"
+			}
+		}
+	},
+	"j3-com-jea": {
+		"sha": "a0b96480d7dee6a526eeec9e5eff7cc023cc9e03",
+		"date": "2026-12-27",
+		"run": "jx-1227/logs/jeafix-j3-com-jea.log",
+		"rows": {
+			"install": {
+				"state": "inline",
+				"note": "claim, then login answered 303; the site reports com_jea 4.0.8; the site reports Joomla 6.2.0"
+			},
+			"anon render": {
+				"state": "inline",
+				"note": "GET / 200 with the Joomla generator tag; Cache-Control private, no-store; x-cfw-cache RENDER; a guest session cookie; front com_jea 200"
+			},
+			"auth render": {
+				"state": "inline",
+				"note": "login answered 303 with a session cookie; /administrator/index.php 200 with cpanel-modules; front com_jea 200; administrator com_jea 200"
+			},
+			"entity crud": {
+				"state": "inline",
+				"note": "article 1: saved and listed with its title; article.apply answered 303 and the next page says \"Article saved.\"; the edit form answered 200; updated and listed with the new title; article.apply answered 303 and the next page says \"Article saved.\"; the edit form answered 200; trashed, deleted; the list no longer shows it"
+			},
+			"form submit": {
+				"state": "inline",
+				"note": "the site login form posted (303); profile.save answered 303 and the edit form reads the new name back"
+			},
+			"file rw": {
+				"state": "inline",
+				"note": "a 1x1 RGB PNG of 69 bytes, plain base64, with mediatypes=0,1,2,3 (the media manager's default; the API's own default is images only); the upload answered 200 with the X-CSRF-Token header and the listing returns the same bytes"
+			},
+			"queue cron": {
+				"state": "inline",
+				"note": "task 2 shortened to 1 minute and saved (\"Item saved.\"); the lazy runner answered 1 time(s) and the scheduler logs went from 0 to 1 run row(s)"
+			},
+			"outbound http": {
+				"state": "degraded",
+				"note": "update.find answered 303 to /administrator/index.php?option=com_installer&view=update; the update view says \"Before updating ensure that the update is compatible with your Joomla! installation. You are strongly advised to make a backup of your site's files and database before you start updating.\" and lists 0 row(s); a failed fetch reads the same, so the page does not show the host answered"
+			},
+			"cache rebuild": {
+				"state": "degraded",
+				"note": "before: _media_version 1, language 5 (6 items); deleteAll answered 303 to http://localhost:8861/administrator/index.php?option=com_cache&view=cache, the next page says \"All cache group(s) have been cleared.\"; after: _media_version 1, language 5 (6 items); the count did not fall and a group a page request does not write is still listed: the clear and the refill share one request pair, so this view cannot separate them"
+			},
+			"module workflow": {
+				"state": "inline",
+				"note": "quickicon extension update plugin: listed enabled, then disabled, then restored"
+			}
+		}
+	},
+	"j3-com-k2": {
+		"sha": "90726aa48d9aca0a2a705fc7796be92f826500a5",
+		"date": "2026-12-27",
+		"run": "jx-1227/logs/k2fix-j3-com-k2.log",
+		"rows": {
+			"install": {
+				"state": "inline",
+				"note": "claim, then login answered 303; the site reports com_k2 2.28; the site reports Joomla 6.2.0"
+			},
+			"anon render": {
+				"state": "inline",
+				"note": "GET / 200 with the Joomla generator tag; Cache-Control private, no-store; x-cfw-cache RENDER; a guest session cookie; front com_k2 200"
+			},
+			"auth render": {
+				"state": "inline",
+				"note": "login answered 303 with a session cookie; /administrator/index.php 200 with cpanel-modules; front com_k2 200; administrator com_k2 200"
+			},
+			"entity crud": {
+				"state": "inline",
+				"note": "article 1: saved and listed with its title; article.apply answered 303 and the next page says \"Article saved.\"; the edit form answered 200; updated and listed with the new title; article.apply answered 303 and the next page says \"Article saved.\"; the edit form answered 200; trashed, deleted; the list no longer shows it"
+			},
+			"form submit": {
+				"state": "unsupported",
+				"note": "GET /index.php?option=com_users&view=profile&layout=edit answered 500: Error: 0: 0 Failed opening required &#039;/joomla/components/com_users/controller.php&#039; (include_path=&#039;.:&#039;)"
+			},
+			"file rw": {
+				"state": "inline",
+				"note": "a 1x1 RGB PNG of 69 bytes, plain base64, with mediatypes=0,1,2,3 (the media manager's default; the API's own default is images only); the upload answered 200 with the X-CSRF-Token header and the listing returns the same bytes"
+			},
+			"queue cron": {
+				"state": "inline",
+				"note": "task 2 shortened to 1 minute and saved (\"Item saved.\"); the lazy runner answered 1 time(s) and the scheduler logs went from 0 to 1 run row(s)"
+			},
+			"outbound http": {
+				"state": "degraded",
+				"note": "update.find answered 303 to /administrator/index.php?option=com_installer&view=update; the update view says \"Before updating ensure that the update is compatible with your Joomla! installation. You are strongly advised to make a backup of your site's files and database before you start updating.\" and lists 0 row(s); a failed fetch reads the same, so the page does not show the host answered"
+			},
+			"cache rebuild": {
+				"state": "degraded",
+				"note": "before: _media_version 1, language 7 (8 items); deleteAll answered 303 to http://localhost:8861/administrator/index.php?option=com_cache&view=cache, the next page says \"All cache group(s) have been cleared.\"; after: _media_version 1, language 7 (8 items); the count did not fall and a group a page request does not write is still listed: the clear and the refill share one request pair, so this view cannot separate them"
+			},
+			"module workflow": {
+				"state": "inline",
+				"note": "quickicon extension update plugin: listed enabled, then disabled, then restored"
+			}
+		}
+	},
+	"j3-com-testimonials": {
+		"sha": "969486274ae500a99bcd771d40bb82e41f468a1c",
+		"date": "2026-12-27",
+		"run": "jx-1227/logs/tmfinal-j3-com-testimonials.log",
+		"rows": {
+			"install": {
+				"state": "inline",
+				"note": "claim, then login answered 303; the site reports com_testimonials 1.7.9; the site reports Joomla 6.2.0"
+			},
+			"anon render": {
+				"state": "inline",
+				"note": "GET / 200 with the Joomla generator tag; Cache-Control private, no-store; x-cfw-cache RENDER; a guest session cookie; front com_testimonials 200"
+			},
+			"auth render": {
+				"state": "inline",
+				"note": "login answered 303 with a session cookie; /administrator/index.php 200 with cpanel-modules; front com_testimonials 200; administrator com_testimonials 200"
+			},
+			"entity crud": {
+				"state": "inline",
+				"note": "article 1: saved and listed with its title; article.apply answered 303 and the next page says \"Article saved.\"; the edit form answered 200; updated and listed with the new title; article.apply answered 303 and the next page says \"Article saved.\"; the edit form answered 200; trashed, deleted; the list no longer shows it"
+			},
+			"form submit": {
+				"state": "inline",
+				"note": "the site login form posted (303); profile.save answered 303 and the edit form reads the new name back"
+			},
+			"file rw": {
+				"state": "inline",
+				"note": "a 1x1 RGB PNG of 69 bytes, plain base64, with mediatypes=0,1,2,3 (the media manager's default; the API's own default is images only); the upload answered 200 with the X-CSRF-Token header and the listing returns the same bytes"
+			},
+			"queue cron": {
+				"state": "inline",
+				"note": "task 2 shortened to 1 minute and saved (\"Item saved.\"); the lazy runner answered 1 time(s) and the scheduler logs went from 0 to 1 run row(s)"
+			},
+			"outbound http": {
+				"state": "degraded",
+				"note": "update.find answered 303 to /administrator/index.php?option=com_installer&view=update; the update view says \"Before updating ensure that the update is compatible with your Joomla! installation. You are strongly advised to make a backup of your site's files and database before you start updating.\" and lists 0 row(s); a failed fetch reads the same, so the page does not show the host answered"
+			},
+			"cache rebuild": {
+				"state": "degraded",
+				"note": "before: _media_version 1, language 5 (6 items); deleteAll answered 303 to http://localhost:8861/administrator/index.php?option=com_cache&view=cache, the next page says \"All cache group(s) have been cleared.\"; after: _media_version 1, language 5 (6 items); the count did not fall and a group a page request does not write is still listed: the clear and the refill share one request pair, so this view cannot separate them"
+			},
+			"module workflow": {
+				"state": "inline",
+				"note": "quickicon extension update plugin: listed enabled, then disabled, then restored"
+			}
+		}
+	}
+}

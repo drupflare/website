@@ -61,6 +61,8 @@ const ANACHRON_EXTENSIONS = resolve(
 		)
 );
 const COMMITTED = join(ROOT, 'src', 'data', 'fixtures.json');
+// runs read from logs for codebases the worker's compatibility record does not yet carry
+const RUN_RECORDS = resolve(process.env.RUN_RECORDS ?? join(ROOT, 'scripts', 'run-records.json'));
 // add-ons seen in run logs and older records; ADDON_RUNS names another file
 const ADDON_RUNS = resolve(
 	process.env.ADDON_RUNS ??
@@ -145,6 +147,13 @@ const anachronResults: Results | null = existsSync(anachronPath)
 	? JSON.parse(readFileSync(anachronPath, 'utf8'))
 	: null;
 
+const runRecords: Record<string, Run> = existsSync(RUN_RECORDS)
+	? JSON.parse(readFileSync(RUN_RECORDS, 'utf8'))
+	: {};
+// the run at the pinned commit, from the worker's record or a log record; a record at another commit describes another codebase
+const judgedRun = (id: string, sha: string) =>
+	[results?.repos[id], runRecords[id]].find((r) => r?.sha === sha) ?? results?.repos[id];
+
 // a drupal.org project is keyed by its machine name whether a lane wrote drupal/foo or foo
 const projectKey = (name: string) => name.replace(/^drupal\//, '');
 
@@ -174,7 +183,7 @@ const fixtures = upstream.map((r) => {
 	const judged = judgeCodebase(
 		{ ...r, cms: 'drupal' },
 		{
-			base: results?.repos[r.id],
+			base: judgedRun(r.id, r.sha),
 			anachron: anachronResults?.repos[r.id],
 			rowCount: corpus?.rows.length ?? 13
 		}
@@ -197,7 +206,7 @@ for (const cc of [wordpress, joomla]) {
 				cms: cc!.cms
 			},
 			{
-				base: results?.repos[r.id],
+				base: judgedRun(r.id, r.sha),
 				anachron: anachronResults?.repos[r.id],
 				applying,
 				rowCount: applying.length

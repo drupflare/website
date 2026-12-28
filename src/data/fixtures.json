@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-27",
+	"generated": "2026-12-28",
 	"modules": [
 		{
 			"name": "access_unpublished",
@@ -26128,21 +26128,38 @@
 			"shape": "project",
 			"core": "7.1.5",
 			"credential": null,
-			"date": null,
+			"date": "2026-12-27",
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
 			"unknown": 11,
 			"total": 11,
 			"tested": [],
-			"missing": [],
+			"missing": [
+				{
+					"caps": [
+						"install",
+						"anon render",
+						"auth render",
+						"entity crud",
+						"form submit",
+						"file rw",
+						"queue cron",
+						"outbound http",
+						"update",
+						"cache rebuild",
+						"module workflow"
+					],
+					"reason": "the project layout was not confirmed: siteurl equals home, so the site serves the stock layout"
+				}
+			],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "partial",
 			"certification": null
 		},
 		{
@@ -26154,21 +26171,38 @@
 			"shape": "theme",
 			"core": "unknown",
 			"credential": null,
-			"date": null,
+			"date": "2026-12-27",
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
 			"unknown": 11,
 			"total": 11,
 			"tested": [],
-			"missing": [],
+			"missing": [
+				{
+					"caps": [
+						"install",
+						"anon render",
+						"auth render",
+						"entity crud",
+						"form submit",
+						"file rw",
+						"queue cron",
+						"outbound http",
+						"update",
+						"cache rebuild",
+						"module workflow"
+					],
+					"reason": "underscores names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+				}
+			],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "partial",
 			"certification": null
 		},
 		{
@@ -26180,21 +26214,38 @@
 			"shape": "project",
 			"core": "7.1.5",
 			"credential": null,
-			"date": null,
+			"date": "2026-12-27",
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
 			"unknown": 11,
 			"total": 11,
 			"tested": [],
-			"missing": [],
+			"missing": [
+				{
+					"caps": [
+						"install",
+						"anon render",
+						"auth render",
+						"entity crud",
+						"form submit",
+						"file rw",
+						"queue cron",
+						"outbound http",
+						"update",
+						"cache rebuild",
+						"module workflow"
+					],
+					"reason": "web/app/themes holds hpmv4, code in the repository"
+				}
+			],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "partial",
 			"certification": null
 		},
 		{
@@ -26206,21 +26257,38 @@
 			"shape": "project",
 			"core": "7.1.*",
 			"credential": null,
-			"date": null,
+			"date": "2026-12-27",
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
 			"unknown": 11,
 			"total": 11,
 			"tested": [],
-			"missing": [],
+			"missing": [
+				{
+					"caps": [
+						"install",
+						"anon render",
+						"auth render",
+						"entity crud",
+						"form submit",
+						"file rw",
+						"queue cron",
+						"outbound http",
+						"update",
+						"cache rebuild",
+						"module workflow"
+					],
+					"reason": "web/app/themes holds sage, code in the repository"
+				}
+			],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "partial",
 			"certification": null
 		},
 		{
@@ -26348,21 +26416,38 @@
 			"shape": "theme",
 			"core": "unknown",
 			"credential": null,
-			"date": null,
+			"date": "2026-12-27",
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
 			"unknown": 11,
 			"total": 11,
 			"tested": [],
-			"missing": [],
+			"missing": [
+				{
+					"caps": [
+						"install",
+						"anon render",
+						"auth render",
+						"entity crud",
+						"form submit",
+						"file rw",
+						"queue cron",
+						"outbound http",
+						"update",
+						"cache rebuild",
+						"module workflow"
+					],
+					"reason": "timber-starter-theme names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
+				}
+			],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "partial",
 			"certification": null
 		},
 		{
@@ -26400,21 +26485,38 @@
 			"shape": "project",
 			"core": "^7",
 			"credential": null,
-			"date": null,
+			"date": "2026-12-27",
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
 			"unknown": 11,
 			"total": 11,
 			"tested": [],
-			"missing": [],
+			"missing": [
+				{
+					"caps": [
+						"install",
+						"anon render",
+						"auth render",
+						"entity crud",
+						"form submit",
+						"file rw",
+						"queue cron",
+						"outbound http",
+						"update",
+						"cache rebuild",
+						"module workflow"
+					],
+					"reason": "composer repositories name a vcs source, which the lane cannot deliver"
+				}
+			],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "partial",
 			"certification": null
 		},
 		{
@@ -26426,21 +26528,38 @@
 			"shape": "project",
 			"core": "~7.1.5",
 			"credential": null,
-			"date": null,
+			"date": "2026-12-27",
 			"passed": 0,
 			"degraded": 0,
 			"unsupported": 0,
 			"unknown": 11,
 			"total": 11,
 			"tested": [],
-			"missing": [],
+			"missing": [
+				{
+					"caps": [
+						"install",
+						"anon render",
+						"auth render",
+						"entity crud",
+						"form submit",
+						"file rw",
+						"queue cron",
+						"outbound http",
+						"update",
+						"cache rebuild",
+						"module workflow"
+					],
+					"reason": "web/app/themes holds northwind, code in the repository"
+				}
+			],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "partial",
 			"certification": null
 		},
 		{
@@ -26651,21 +26770,52 @@
 			"shape": "distribution",
 			"core": "4.4.14",
 			"credential": null,
-			"date": null,
+			"date": "2026-12-27",
 			"passed": 0,
 			"degraded": 0,
-			"unsupported": 0,
-			"unknown": 10,
+			"unsupported": 10,
+			"unknown": 0,
 			"total": 10,
 			"tested": [],
-			"missing": [],
+			"missing": [
+				{
+					"caps": [
+						"install",
+						"auth render"
+					],
+					"reason": "GET /administrator/index.php answered 500:"
+				},
+				{
+					"caps": [
+						"anon render"
+					],
+					"reason": "GET / answered 500:"
+				},
+				{
+					"caps": [
+						"entity crud",
+						"file rw",
+						"queue cron",
+						"outbound http",
+						"cache rebuild",
+						"module workflow"
+					],
+					"reason": "GET /administrator/index.php?option=com_media answered 500:"
+				},
+				{
+					"caps": [
+						"form submit"
+					],
+					"reason": "GET the site login page answered 500:"
+				}
+			],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "partial",
 			"certification": null
 		},
 		{
@@ -27018,13 +27168,24 @@
 			"shape": "extension",
 			"core": "6.2.0",
 			"credential": null,
-			"date": null,
-			"passed": 0,
-			"degraded": 0,
+			"date": "2026-12-27",
+			"passed": 10,
+			"degraded": 2,
 			"unsupported": 0,
-			"unknown": 10,
+			"unknown": 0,
 			"total": 10,
-			"tested": [],
+			"tested": [
+				"install",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"cache rebuild",
+				"module workflow"
+			],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
@@ -27032,7 +27193,7 @@
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "verified",
 			"certification": null
 		},
 		{
@@ -27044,13 +27205,24 @@
 			"shape": "extension",
 			"core": "6.2.0",
 			"credential": null,
-			"date": null,
-			"passed": 0,
-			"degraded": 0,
+			"date": "2026-12-27",
+			"passed": 10,
+			"degraded": 2,
 			"unsupported": 0,
-			"unknown": 10,
+			"unknown": 0,
 			"total": 10,
-			"tested": [],
+			"tested": [
+				"install",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"form submit",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"cache rebuild",
+				"module workflow"
+			],
 			"missing": [],
 			"deployedDate": null,
 			"deployedPlan": null,
@@ -27058,7 +27230,7 @@
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "verified",
 			"certification": null
 		},
 		{
@@ -27070,21 +27242,38 @@
 			"shape": "extension",
 			"core": "6.2.0",
 			"credential": null,
-			"date": null,
-			"passed": 0,
-			"degraded": 0,
-			"unsupported": 0,
-			"unknown": 10,
+			"date": "2026-12-27",
+			"passed": 9,
+			"degraded": 2,
+			"unsupported": 1,
+			"unknown": 0,
 			"total": 10,
-			"tested": [],
-			"missing": [],
+			"tested": [
+				"install",
+				"anon render",
+				"auth render",
+				"entity crud",
+				"file rw",
+				"queue cron",
+				"outbound http",
+				"cache rebuild",
+				"module workflow"
+			],
+			"missing": [
+				{
+					"caps": [
+						"form submit"
+					],
+					"reason": "GET /index.php?option=com_users&view=profile&layout=edit answered 500: Error: 0: 0 Failed opening required &#039"
+				}
+			],
 			"deployedDate": null,
 			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
+			"state": "partial",
 			"certification": null
 		},
 		{

@@ -409,6 +409,15 @@ export type Run = {
 	};
 };
 
+/**
+ * The run that judges a codebase: the one at its pinned commit. Any run there ends pending, whatever
+ * it found, because a run that failed or came back unknown is still a run. A run at another commit
+ * describes a different codebase, so it does not count.
+ */
+export function runAt(base: Run | undefined, sha: string): Run | undefined {
+	return base && base.sha === sha ? base : undefined;
+}
+
 /** the fields of a corpus entry the judgement reads */
 export type CodebaseInput = {
 	id: string;
@@ -440,7 +449,7 @@ export function judgeCodebase(
 	const { base, anachron: withAnachron, applying, rowCount } = src;
 	const tried: { run: Run; arm: 'main' | 'anachron' }[] = [];
 	// a result for an older commit describes a different codebase, so it does not count
-	const current = base && base.sha === repo.sha ? base : undefined;
+	const current = runAt(base, repo.sha);
 	const own: [string, { state: string; note?: string }][] =
 		applying !== undefined
 			? applying.map((row) => [row, current?.rows[row] ?? { state: 'unknown' }])

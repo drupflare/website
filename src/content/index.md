@@ -10,9 +10,9 @@ cms:
   - name: Drupal
     status: Ready
   - name: WordPress
-    status: In testing
+    status: Stable
   - name: Joomla
-    status: In testing
+    status: Stable
 stats:
   - emoji: 💸
     value: 10,037x
@@ -39,6 +39,7 @@ repos:
     emoji: 🏗️
     name: dashboard
     blurb: The control plane for every site you run.
+    license: AGPL-3.0
   - group: The Product
     emoji: 🏰
     name: bastion
@@ -79,6 +80,7 @@ repos:
     emoji: 🔨
     name: buildsmith
     blurb: Dependency resolution and build artifacts for TypeScript projects.
+    license: AGPL-3.0
   - group: The Engine
     emoji: 🗄️
     name: workforce
@@ -91,31 +93,37 @@ repos:
     emoji: 🚎
     name: stream-http
     blurb: An https:// stream wrapper for PHP builds with no sockets.
-coming:
-  - emoji: 🧩
-    name: Custom Workers
-    blurb: Your own Worker templates, deployed beside your CMS sites from one dashboard.
-    when: Next
-  - emoji: 📰
-    name: nuxtpress
+supported:
+  - name: WordPress
+    blurb: WordPress sites, themes and plugins, scored row by row on a Drupflare site.
+    url: /fixtures
+    status: Stable
+    from: '#21759B'
+    to: '#0E3A4D'
+  - name: Joomla
+    blurb: Joomla 6.2 sites and their extensions, scored row by row like a Drupal codebase.
+    url: /fixtures
+    status: Stable
+    from: '#C23218'
+    to: '#5A150B'
+  - name: nuxtpress
     blurb: Blogging on Workers, with posts stored in KV and D1 instead of git commits.
     url: https://github.com/gmitch215/nuxtpress
-    when: Next
-  - emoji: 🧠
-    name: MyLoRA
-    blurb: A control plane for fine-tuning LoRA adapters, driven from a Workers UI.
-    url: https://github.com/gmitch215/MyLoRA
-    when: Next
-  - emoji: 💬
-    name: smoke
+    status: Next
+    from: '#04724D'
+    to: '#020420'
+  - name: smoke
     blurb: A self-hostable support desk whose tickets only the operator can read.
     url: https://github.com/earth-app/smoke
-    when: Next
-  - emoji: 🐧
-    name: gmux
-    blurb: A real Linux machine per site, running inside a Worker deployment.
-    url: https://github.com/gmitch215/gmux
-    when: Later
+    status: Next
+    from: '#4338CA'
+    to: '#1E1B4B'
+  - name: MyLoRA
+    blurb: A control plane for fine-tuning LoRA adapters, driven from a Workers UI.
+    url: https://github.com/gmitch215/MyLoRA
+    status: Next
+    from: '#7E22CE'
+    to: '#3B0764'
 ---
 
 We'll run your sites for you: upgrades, backups, a dashboard and a person to call when something

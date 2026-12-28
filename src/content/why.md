@@ -42,7 +42,7 @@ With 32 visitors at once, :pitch[3.59x as many requests a second].
 ::
 
 ::claim{emoji="🧠" figure="3 GB" title="No RAM Tier to Buy"}
-A Worker holds 128 MB. Keel, the paged interpreter, gives PHP up to :pitch[3 GB] on the same isolate,
+A Worker holds 128 MB. Keel, the paged interpreter, caps PHP's memory at :pitch[3 GB] on the same isolate,
 free plan included. Big pages page through storage. **Nothing to size, nothing to upgrade.**
 ::
 

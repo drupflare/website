@@ -25,7 +25,7 @@ A deploy creates these on your account. R2 file storage is optional and off by d
 
 ## 🧬 Which CMS
 
-**Drupal 11 ships today.** Every deploy route below gives you Drupal. WordPress and Joomla run in the
+**Drupal, WordPress and Joomla run today.** Every deploy route below gives you Drupal. WordPress and Joomla run in the
 same runtime with their own builds in the [worker repo](https://github.com/drupflare/worker), and the
 [fixtures page](/fixtures) tracks how far each has been proven. Claiming, domains, spool, mail and the
 owner routes work the same for every CMS.

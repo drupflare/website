@@ -6,7 +6,17 @@ const item = z.object({
 	blurb: z.string(),
 	url: z.string().optional(),
 	when: z.string().optional(),
-	group: z.string().optional()
+	group: z.string().optional(),
+	license: z.string().optional()
+});
+
+const card = z.object({
+	name: z.string(),
+	blurb: z.string(),
+	url: z.string(),
+	status: z.string(),
+	from: z.string(),
+	to: z.string()
 });
 
 export default defineContentConfig({
@@ -28,7 +38,7 @@ export default defineContentConfig({
 					.default([]),
 				cms: z.array(z.object({ name: z.string(), status: z.string() })).default([]),
 				repos: z.array(item).default([]),
-				coming: z.array(item).default([])
+				supported: z.array(card).default([])
 			})
 		})
 	}

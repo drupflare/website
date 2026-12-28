@@ -14,6 +14,7 @@
     "sync:fixtures": "bun scripts/sync-fixtures.ts"
   },
   "devDependencies": {
+    "@iconify-json/simple-icons": "^1.2.107",
     "@types/node": "^26.6.3",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",

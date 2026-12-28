@@ -318,7 +318,7 @@
 							>
 								<td class="px-4 py-3">
 									<a
-										:href="f.repo"
+										:href="f.repo.startsWith('http') ? f.repo : undefined"
 										target="_blank"
 										rel="noopener noreferrer"
 										class="text-highlighted font-medium underline-offset-4 hover:underline"
@@ -347,7 +347,10 @@
 								</td>
 								<td class="px-4 py-3">
 									<a
-										:href="f.ref?.url ?? `${f.repo}/commit/${f.sha}`"
+										:href="
+											f.ref?.url ??
+											(f.repo.startsWith('http') ? `${f.repo}/commit/${f.sha}` : undefined)
+										"
 										target="_blank"
 										rel="noopener noreferrer"
 										class="text-muted hover:text-primary font-mono text-xs"

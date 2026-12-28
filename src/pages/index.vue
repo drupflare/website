@@ -22,7 +22,10 @@
 					style="animation-delay: 80ms"
 				>
 					{{ page.headline }}
-					<span class="text-primary block">{{ page.accent }}</span>
+					<span
+						class="block bg-linear-to-r from-brand-600 to-[#5b8fd6] bg-clip-text pb-1 text-transparent"
+						>{{ page.accent }}</span
+					>
 				</h1>
 				<p
 					class="rise text-muted mx-auto mt-6 max-w-2xl text-lg leading-relaxed sm:mx-0"
@@ -76,7 +79,7 @@
 						:key="c.name"
 					>
 						<UBadge
-							:color="c.status === 'Ready' ? 'primary' : 'neutral'"
+							:color="c.status === 'In testing' ? 'neutral' : 'primary'"
 							variant="subtle"
 							size="md"
 							>{{ c.name }} · {{ c.status }}</UBadge
@@ -87,14 +90,15 @@
 
 			<section class="stats-band grid grid-cols-2 sm:grid-cols-4">
 				<NuxtLink
-					v-for="stat in page.stats"
+					v-for="(stat, i) in page.stats"
 					:key="stat.value"
 					to="/why"
 					class="group hover:bg-muted/60 my-2 rounded-lg px-3 py-5 text-center sm:text-left transition-colors duration-200 sm:px-4"
 				>
 					<p class="wiggle inline-block text-2xl">{{ stat.emoji }}</p>
 					<p
-						class="font-display text-primary mt-2 text-4xl font-black transition-transform duration-200 group-hover:-translate-y-0.5 sm:text-5xl"
+						class="font-display mt-2 text-4xl font-black transition-transform duration-200 group-hover:-translate-y-0.5 sm:text-5xl"
+						:class="statTone[i % statTone.length]"
 					>
 						<CountUp :value="stat.value" />
 					</p>
@@ -103,6 +107,7 @@
 					</p>
 				</NuxtLink>
 			</section>
+
 			<section class="mt-24">
 				<p
 					class="text-primary text-center text-sm font-semibold tracking-wide uppercase sm:text-left"
@@ -122,13 +127,22 @@
 					<li
 						v-for="part in primitives"
 						:key="part.name"
-						class="group border-default rounded-lg border p-4"
+						class="group border-default motion-safe:hover:-translate-y-1 rounded-xl border bg-linear-to-br p-4 transition duration-200 motion-safe:transition-transform"
+						:class="part.wash"
 					>
-						<p class="flex items-center gap-2">
-							<span class="wiggle inline-block text-xl">{{ part.emoji }}</span>
+						<p class="flex items-center gap-3">
+							<span
+								class="grid size-10 shrink-0 place-items-center rounded-lg text-white shadow-md"
+								:class="part.tile"
+							>
+								<UIcon
+									:name="part.icon"
+									class="size-5"
+								/>
+							</span>
 							<span class="text-highlighted font-semibold">{{ part.name }}</span>
 						</p>
-						<p class="text-muted mt-1 text-sm">{{ part.blurb }}</p>
+						<p class="text-muted mt-2 text-sm">{{ part.blurb }}</p>
 					</li>
 				</ul>
 			</section>
@@ -152,17 +166,27 @@
 					<li
 						v-for="(step, i) in steps"
 						:key="step.name"
-						class="group border-default rounded-lg border p-4"
+						class="group border-default motion-safe:hover:-translate-y-1 rounded-xl border p-4 transition duration-200 motion-safe:transition-transform"
 					>
 						<p class="flex items-center justify-between">
-							<span class="wiggle inline-block text-2xl">{{ step.emoji }}</span>
+							<span
+								class="grid size-10 place-items-center rounded-full text-white shadow-md"
+								:class="step.tile"
+							>
+								<UIcon
+									:name="step.icon"
+									class="size-5"
+								/>
+							</span>
 							<span class="text-dimmed font-mono text-sm">0{{ i + 1 }}</span>
 						</p>
 						<p class="text-highlighted mt-3 font-semibold">{{ step.name }}</p>
 						<p class="text-muted mt-1 text-sm">{{ step.blurb }}</p>
 					</li>
 				</ol>
-				<div class="border-default bg-muted/40 mt-6 rounded-lg border p-5">
+				<div
+					class="border-brand-500 mt-6 rounded-lg border-l-4 bg-linear-to-r from-brand-500/15 to-transparent p-5"
+				>
 					<p class="text-highlighted font-semibold">
 						<span class="mr-2">⚡</span>All Four in One Command
 					</p>
@@ -200,12 +224,20 @@
 				</h2>
 				<div class="mt-8 grid gap-3 sm:grid-cols-2">
 					<NuxtLink
-						v-for="proof in proofs"
+						v-for="(proof, i) in proofs"
 						:key="proof.label"
 						to="/fixtures"
-						class="group border-default hover:border-primary/60 rounded-lg border p-5 transition duration-200 hover:-translate-y-1"
+						class="group border-default rounded-xl border bg-linear-to-br p-5 transition duration-200 motion-safe:hover:-translate-y-1"
+						:class="
+							i === 0
+								? 'from-[#5b8fd6]/15 hover:border-[#5b8fd6]'
+								: 'from-brand-500/15 hover:border-brand-500'
+						"
 					>
-						<p class="font-display text-primary text-5xl font-black">
+						<p
+							class="font-display text-5xl font-black"
+							:class="i === 0 ? 'text-[#2a548e] dark:text-[#8db6ee]' : 'text-primary'"
+						>
 							<CountUp :value="String(proof.value)" />
 						</p>
 						<p class="text-highlighted mt-2 font-semibold">{{ proof.label }}</p>
@@ -214,7 +246,53 @@
 				</div>
 			</section>
 
-			<section class="border-default mt-24 grid gap-6 rounded-lg border p-6 sm:grid-cols-5 sm:p-8">
+			<section class="mt-24">
+				<p
+					class="text-primary text-center text-sm font-semibold tracking-wide uppercase sm:text-left"
+				>
+					<span class="mr-2">🔀</span>Compatibility
+				</p>
+				<h2 class="text-highlighted mt-2 text-center text-3xl font-black sm:text-left sm:text-4xl">
+					Mix and Match Versions
+				</h2>
+				<p
+					class="text-muted mx-auto mt-3 max-w-2xl text-center leading-relaxed sm:mx-0 sm:text-left"
+				>
+					<strong class="text-primary font-bold"
+						>Compatibility across versions is a feature.</strong
+					>
+					Old modules, extensions and themes keep running beside current core, so you do not upgrade
+					everything in one move.
+				</p>
+				<ul class="mt-8 grid gap-3 sm:grid-cols-3">
+					<li
+						v-for="item in versions"
+						:key="item.title"
+						class="group border-default motion-safe:hover:-translate-y-1 relative overflow-hidden rounded-xl border bg-linear-to-br p-5 transition duration-200"
+						:class="item.wash"
+					>
+						<span
+							class="mb-4 grid size-12 place-items-center rounded-xl text-white shadow-lg ring-1 ring-white/20"
+							:class="item.tile"
+						>
+							<UIcon
+								:name="item.icon"
+								class="size-6 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-110"
+							/>
+						</span>
+						<p class="text-highlighted font-semibold">{{ item.title }}</p>
+						<p class="text-muted mt-2 text-sm leading-relaxed">{{ item.blurb }}</p>
+					</li>
+				</ul>
+				<p class="text-dimmed mt-4 text-sm leading-relaxed">
+					Loading is not the same as working. Each result is one local run unless noted, and the
+					known differences are listed in anachron's docs.
+				</p>
+			</section>
+
+			<section
+				class="border-default mt-24 grid gap-6 rounded-xl border bg-linear-to-br from-[#5b8fd6]/15 via-transparent to-brand-500/15 p-6 sm:grid-cols-5 sm:p-8"
+			>
 				<div class="text-center sm:col-span-2 sm:text-left">
 					<p class="text-primary text-sm font-semibold tracking-wide uppercase">
 						<span class="mr-2">🏰</span>Self-Hosted
@@ -296,45 +374,62 @@
 				<p
 					class="text-primary text-center text-sm font-semibold tracking-wide uppercase sm:text-left"
 				>
-					<span class="mr-2">🧭</span>On the Way
+					<span class="mr-2">🧭</span>Supported
 				</p>
 				<h2 class="text-highlighted mt-2 text-center text-3xl font-black sm:text-left sm:text-4xl">
-					More Than a CMS
+					More Than Drupal
 				</h2>
 				<p
 					class="text-muted mx-auto mt-3 max-w-2xl text-center leading-relaxed sm:mx-0 sm:text-left"
 				>
-					<strong class="text-primary font-bold">One deploy, any Workers app.</strong> Your own
-					templates run beside your CMS sites.
+					WordPress and Joomla are stable today. nuxtpress, smoke and MyLoRA are next.
 				</p>
-				<ul class="mt-8 grid gap-3 sm:grid-cols-2">
-					<li
-						v-for="item in page.coming"
-						:key="item.name"
-					>
-						<component
-							:is="item.url ? 'a' : 'div'"
-							:href="item.url"
-							:target="item.url ? '_blank' : undefined"
-							:rel="item.url ? 'noopener noreferrer' : undefined"
-							class="group border-default hover:border-primary/60 flex h-full items-start gap-4 rounded-lg border p-4 transition duration-200 hover:-translate-y-1"
+				<div
+					class="marquee mt-8"
+					role="region"
+					aria-label="Supported CMSs and projects"
+				>
+					<ul class="marquee-track flex w-max py-2">
+						<li
+							v-for="card in marquee"
+							:key="card.key"
+							class="mr-4 w-64 shrink-0 sm:w-72"
+							:class="card.copy && 'motion-reduce:hidden'"
+							:aria-hidden="card.copy || undefined"
 						>
-							<span class="wiggle inline-block text-2xl leading-none">{{ item.emoji }}</span>
-							<span class="min-w-0 flex-1">
-								<span class="flex items-center gap-2">
-									<span class="text-highlighted font-semibold">{{ item.name }}</span>
-									<UBadge
-										:color="item.when === 'Next' ? 'primary' : 'neutral'"
-										variant="subtle"
-										size="sm"
-										>{{ item.when }}</UBadge
+							<a
+								:href="card.url"
+								:target="card.url.startsWith('/') ? undefined : '_blank'"
+								:rel="card.url.startsWith('/') ? undefined : 'noopener noreferrer'"
+								:tabindex="card.copy ? -1 : undefined"
+								class="group flex h-full flex-col justify-between rounded-xl p-5 text-white shadow-lg ring-1 ring-white/10 transition-transform duration-200 motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+								:style="{
+									backgroundImage: `linear-gradient(150deg, ${card.from}, ${card.to})`
+								}"
+							>
+								<span class="flex items-start justify-between gap-3">
+									<span
+										class="grid size-12 place-items-center rounded-lg bg-white/15 ring-1 ring-white/25"
 									>
+										<UIcon
+											:name="cardIcons[card.name]"
+											class="size-6 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:rotate-6"
+										/>
+									</span>
+									<span class="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold">
+										{{ card.status }}
+									</span>
 								</span>
-								<span class="text-muted mt-1 block text-sm">{{ item.blurb }}</span>
-							</span>
-						</component>
-					</li>
-				</ul>
+								<span class="mt-10 block">
+									<span class="block text-xl font-black">{{ card.name }}</span>
+									<span class="mt-1 block text-sm leading-relaxed text-white/85">
+										{{ card.blurb }}
+									</span>
+								</span>
+							</a>
+						</li>
+					</ul>
+				</div>
 			</section>
 
 			<section class="mt-24">
@@ -350,7 +445,7 @@
 					class="text-muted mx-auto mt-3 max-w-2xl text-center leading-relaxed sm:mx-0 sm:text-left"
 				>
 					<strong class="text-primary font-bold">{{ page.repos.length }} open-source repos</strong>,
-					from the interpreter to the CLI. MIT, with the dashboard under AGPL.
+					from the interpreter to the CLI. MIT, except dashboard and buildsmith, which are AGPL-3.0.
 				</p>
 				<template
 					v-for="group in repoGroups"
@@ -370,20 +465,28 @@
 								:href="`${GITHUB_ORG}/${repo.name}`"
 								target="_blank"
 								rel="noopener noreferrer"
-								class="group flex flex-wrap items-baseline gap-x-4 gap-y-1 py-4"
+								class="group -mx-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 rounded-lg px-3 py-4 transition-colors duration-200 hover:bg-linear-to-r hover:from-brand-500/15 hover:to-transparent"
 							>
 								<span class="w-6 shrink-0 text-lg">{{ repo.emoji }}</span>
 								<span
-									class="text-highlighted group-hover:text-primary shrink-0 font-mono text-sm font-medium transition duration-200 group-hover:translate-x-1 sm:w-32"
+									class="text-highlighted group-hover:text-primary shrink-0 font-mono text-sm font-medium transition duration-200 motion-safe:group-hover:translate-x-1 sm:w-32"
 									>{{ repo.name }}</span
 								>
 								<span
 									class="text-muted order-last basis-full pl-10 text-sm sm:order-none sm:flex-1 sm:basis-auto sm:pl-0"
-									>{{ repo.blurb }}</span
+									>{{ repo.blurb
+									}}<UBadge
+										v-if="repo.license"
+										color="neutral"
+										variant="outline"
+										size="sm"
+										class="ml-2 align-middle"
+										>{{ repo.license }}</UBadge
+									></span
 								>
 								<UIcon
 									name="i-lucide-arrow-up-right"
-									class="text-dimmed group-hover:text-primary ml-auto size-4 shrink-0 transition duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:order-last sm:ml-0"
+									class="text-dimmed group-hover:text-primary ml-auto size-4 shrink-0 transition duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 sm:order-last sm:ml-0"
 								/>
 							</a>
 						</li>
@@ -404,7 +507,7 @@
 						width="96"
 						height="96"
 						loading="lazy"
-						class="border-default size-24 rounded-full border"
+						class="border-default size-24 rounded-full border-2 border-brand-500 shadow-lg shadow-brand-500/20"
 					/>
 					<div>
 						<p class="text-primary text-sm font-semibold tracking-wide uppercase">
@@ -463,6 +566,7 @@
 								color="neutral"
 								variant="outline"
 								size="sm"
+								class="lift"
 							>
 								{{ link.name }}
 							</UButton>
@@ -474,6 +578,7 @@
 								color="neutral"
 								variant="outline"
 								size="sm"
+								class="lift"
 							>
 								{{ PERSON_EMAIL }}
 							</UButton>
@@ -500,36 +605,51 @@ useSchemaOrg([
 	})
 ]);
 
+// tile: solid icon chip; wash: a faint gradient card. Full class names so the scanner keeps them.
+const statTone = ['text-brand-600', 'text-[#2a548e] dark:text-[#8db6ee]'];
+
 const primitives = [
 	{
-		emoji: '⚡',
+		icon: 'i-lucide-zap',
 		name: 'Workers',
-		blurb: 'The front door: routing, redirects, headers and the edge page cache.'
+		blurb: 'The front door: routing, redirects, headers and the edge page cache.',
+		tile: 'bg-linear-to-br from-brand-500 to-brand-600',
+		wash: 'from-brand-500/15 to-transparent hover:border-brand-500'
 	},
 	{
-		emoji: '🧱',
+		icon: 'i-lucide-box',
 		name: 'Durable Objects',
-		blurb: 'One per site, holding PHP 8.5 as WebAssembly and the site itself.'
+		blurb: 'One per site, holding PHP 8.5 as WebAssembly and the site itself.',
+		tile: 'bg-linear-to-br from-[#5b8fd6] to-[#2a548e]',
+		wash: 'from-[#5b8fd6]/15 to-transparent hover:border-[#5b8fd6]'
 	},
 	{
-		emoji: '🗄️',
+		icon: 'i-lucide-database',
 		name: 'Durable Object SQLite',
-		blurb: "The site's database, inside the same object as PHP. No network hop."
+		blurb: "The site's database, inside the same object as PHP. No network hop.",
+		tile: 'bg-linear-to-br from-violet-500 to-violet-700',
+		wash: 'from-violet-500/15 to-transparent hover:border-violet-500'
 	},
 	{
-		emoji: '📦',
+		icon: 'i-lucide-package',
 		name: 'Workers Assets',
-		blurb: 'Core, themes and CSS, served without waking the site.'
+		blurb: 'Core, themes and CSS, served without waking the site.',
+		tile: 'bg-linear-to-br from-teal-600 to-teal-700',
+		wash: 'from-teal-500/15 to-transparent hover:border-teal-500'
 	},
 	{
-		emoji: '🔑',
+		icon: 'i-lucide-key-round',
 		name: 'KV',
-		blurb: 'Runtime settings, and stored pages shared across locations.'
+		blurb: 'Runtime settings, and stored pages shared across locations.',
+		tile: 'bg-linear-to-br from-amber-600 to-amber-700',
+		wash: 'from-amber-500/15 to-transparent hover:border-amber-500'
 	},
 	{
-		emoji: '📋',
+		icon: 'i-lucide-clipboard-list',
 		name: 'D1',
-		blurb: 'An inventory of every site, once you run more than one.'
+		blurb: 'An inventory of every site, once you run more than one.',
+		tile: 'bg-linear-to-br from-rose-500 to-rose-700',
+		wash: 'from-rose-500/15 to-transparent hover:border-rose-500'
 	}
 ];
 
@@ -546,15 +666,77 @@ const proofs = [
 	}
 ];
 
+// literal names so the icon scanner bundles them
+const cardIcons: Record<string, string> = {
+	WordPress: 'i-simple-icons-wordpress',
+	Joomla: 'i-simple-icons-joomla',
+	nuxtpress: 'i-simple-icons-nuxt',
+	smoke: 'i-lucide-life-buoy',
+	MyLoRA: 'i-lucide-brain'
+};
+
+// the track repeats the cards once so the loop has no seam; the copy is hidden from assistive tech
+const marquee = [
+	...page.value.supported.map((c) => ({ ...c, key: c.name, copy: false })),
+	...page.value.supported.map((c) => ({ ...c, key: `${c.name}-copy`, copy: true }))
+];
+
+const versions = [
+	{
+		icon: 'i-simple-icons-drupal',
+		tile: 'bg-linear-to-br from-[#0678BE] to-[#024a7a]',
+		wash: 'from-[#0678BE]/15 to-transparent hover:border-[#0678BE]',
+		title: 'Drupal 7 to 10 on Drupal 11',
+		blurb:
+			'anachron supplies the hooks and APIs old modules call. In local runs on Drupal 11.4, 60 of 61 modules written for Drupal 7 to 10 installed and passed their module workflow.'
+	},
+	{
+		icon: 'i-simple-icons-joomla',
+		tile: 'bg-linear-to-br from-[#F44321] to-[#a52c14]',
+		wash: 'from-[#F44321]/15 to-transparent hover:border-[#F44321]',
+		title: 'Joomla 3 to 5 on Joomla 4 to 6',
+		blurb:
+			'Five test extensions install and render on Joomla 5.4 and 6.2. On Joomla 4.4, two of them hit limits in Joomla itself.'
+	},
+	{
+		icon: 'i-simple-icons-wordpress',
+		tile: 'bg-linear-to-br from-[#21759B] to-[#124a62]',
+		wash: 'from-[#21759B]/15 to-transparent hover:border-[#21759B]',
+		title: 'WordPress 4.7 to 7.2 on PHP 8.5',
+		blurb:
+			'Five WordPress versions run twice, on their original PHP and rewritten for PHP 8.5, and the visible text of their pages has to match.'
+	}
+];
+
 const repoGroups = [...new Set(page.value.repos.map((r) => r.group ?? ''))].map((name) => ({
 	name,
 	repos: page.value.repos.filter((r) => (r.group ?? '') === name)
 }));
 
 const steps = [
-	{ emoji: '🔎', name: 'Survey', blurb: 'Read the current server over SSH. Nothing is written.' },
-	{ emoji: '🚦', name: 'Verdict', blurb: 'GO, GO WITH CHANGES or NO, with a reason for each.' },
-	{ emoji: '🔁', name: 'Convert', blurb: 'The database moves to SQLite, backed up first.' },
-	{ emoji: '🚀', name: 'Deploy', blurb: 'Cut over with a checklist, and move back any time.' }
+	{
+		icon: 'i-lucide-scan-search',
+		tile: 'bg-linear-to-br from-brand-500 to-brand-600',
+		name: 'Survey',
+		blurb: 'Read the current server over SSH. Nothing is written.'
+	},
+	{
+		icon: 'i-lucide-traffic-cone',
+		tile: 'bg-linear-to-br from-amber-600 to-amber-700',
+		name: 'Verdict',
+		blurb: 'GO, GO WITH CHANGES or NO, with a reason for each.'
+	},
+	{
+		icon: 'i-lucide-refresh-cw',
+		tile: 'bg-linear-to-br from-[#5b8fd6] to-[#2a548e]',
+		name: 'Convert',
+		blurb: 'The database moves to SQLite, backed up first.'
+	},
+	{
+		icon: 'i-lucide-rocket',
+		tile: 'bg-linear-to-br from-violet-500 to-violet-700',
+		name: 'Deploy',
+		blurb: 'Cut over with a checklist, and move back any time.'
+	}
 ];
 </script>

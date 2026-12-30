@@ -37,6 +37,18 @@ const brands: Record<string, { label: string; icon?: string; color: string; tint
 		icon: 'i-simple-icons-joomla',
 		color: 'text-[#F44321]',
 		tint: 'bg-[#F44321]/15'
+	},
+	laravel: {
+		label: 'Laravel',
+		icon: 'i-simple-icons-laravel',
+		color: 'text-[#FF2D20]',
+		tint: 'bg-[#FF2D20]/15'
+	},
+	symfony: {
+		label: 'Symfony',
+		icon: 'i-simple-icons-symfony',
+		color: 'text-neutral-900 dark:text-white',
+		tint: 'bg-neutral-500/15'
 	}
 };
 

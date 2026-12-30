@@ -81,7 +81,7 @@ type Corpus = {
 		credential?: string;
 	}[];
 };
-// the WordPress and Joomla corpora: a file-level `cms` and `not_verifiable`, and a version per fixture
+// the other CMS and framework corpora: a file-level `cms` and `not_verifiable`, and a version per fixture
 type CmsCorpus = {
 	cms: string;
 	rows: string[];
@@ -93,6 +93,8 @@ type CmsCorpus = {
 		shape: string;
 		wordpress?: string;
 		joomla?: string;
+		laravel?: string;
+		symfony?: string;
 		not_verifiable?: Record<string, string>;
 	}[];
 };
@@ -137,6 +139,8 @@ if (!census) throw new Error(`no module census at ${WORKER}/config/modules.yml`)
 const corpus = read<Corpus>(join(WORKER, 'config', 'corpus.yml'));
 const wordpress = read<CmsCorpus>(join(WORKER, 'config', 'wp-corpus.yml'));
 const joomla = read<CmsCorpus>(join(WORKER, 'config', 'joomla-corpus.yml'));
+const laravel = read<CmsCorpus>(join(WORKER, 'config', 'laravel-corpus.yml'));
+const symfony = read<CmsCorpus>(join(WORKER, 'config', 'symfony-corpus.yml'));
 const resultsPath = join(WORKER, 'docs', 'compatibility.json');
 const results: Results | null = existsSync(resultsPath)
 	? JSON.parse(readFileSync(resultsPath, 'utf8'))
@@ -192,8 +196,8 @@ const fixtures = upstream.map((r) => {
 	return judged.fixture;
 });
 
-// WordPress and Joomla codebases are judged on the rows that apply to their CMS; the rest are left out
-for (const cc of [wordpress, joomla]) {
+// every other codebase is judged on the rows that apply to its platform; the rest are left out
+for (const cc of [wordpress, joomla, laravel, symfony]) {
 	for (const r of cc?.repos ?? []) {
 		const applying = applyingRows(cc!.rows, { ...cc!.not_verifiable, ...r.not_verifiable });
 		const judged = judgeCodebase(
@@ -202,7 +206,7 @@ for (const cc of [wordpress, joomla]) {
 				repo: r.repo,
 				sha: r.sha,
 				shape: r.shape,
-				core: r.wordpress ?? r.joomla ?? 'unknown',
+				core: r.wordpress ?? r.joomla ?? r.laravel ?? r.symfony ?? 'unknown',
 				cms: cc!.cms
 			},
 			{

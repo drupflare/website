@@ -19,7 +19,9 @@
 
 		<section class="border-default mt-12 border-t pt-10">
 			<div class="flex flex-wrap items-center justify-between gap-3">
-				<h2 class="text-highlighted text-2xl font-black">🧩 Add-ons</h2>
+				<h2 class="text-highlighted flex items-center text-2xl font-black">
+					<IconTile icon="i-lucide-puzzle" />Add-ons
+				</h2>
 				<UButton
 					color="neutral"
 					variant="ghost"
@@ -179,7 +181,12 @@
 
 		<section class="border-default mt-12 border-t pt-10">
 			<div class="flex flex-wrap items-baseline justify-between gap-3">
-				<h2 class="text-highlighted text-2xl font-black">🏛️ Codebases</h2>
+				<h2 class="text-highlighted flex items-center text-2xl font-black">
+					<IconTile
+						icon="i-lucide-landmark"
+						tone="blue"
+					/>Codebases
+				</h2>
 				<p class="text-muted text-sm">
 					<span class="text-primary font-semibold">{{ formatCount(verifiedFixtures) }}</span> of
 					{{ formatCount(fixtures.length) }} verified<template v-if="deployedFixtures"
@@ -212,8 +219,7 @@
 								v-for="c in editorial"
 								:key="c.key"
 							>
-								<span class="text-highlighted font-medium">{{ c.label }}</span
-								>: {{ c.why }}
+								<span class="text-highlighted font-medium">{{ c.label }}</span>: {{ c.why }}
 							</li>
 						</ul>
 						<p class="mt-3">Any site can run without these:</p>
@@ -222,8 +228,7 @@
 								v-for="c in optional"
 								:key="c.key"
 							>
-								<span class="text-highlighted font-medium">{{ c.label }}</span
-								>: {{ c.why }}
+								<span class="text-highlighted font-medium">{{ c.label }}</span>: {{ c.why }}
 							</li>
 						</ul>
 						<p class="mt-3">
@@ -288,14 +293,12 @@
 				id="fixture-list"
 				class="border-default mt-3 overflow-x-auto rounded-lg border"
 			>
-				<table class="w-full min-w-[40rem] text-sm">
+				<table class="w-full text-sm">
 					<thead class="bg-muted text-left">
 						<tr>
-							<th class="text-highlighted px-4 py-3 font-semibold">Codebase</th>
-							<th class="text-highlighted px-4 py-3 font-semibold">Shape</th>
-							<th class="text-highlighted px-4 py-3 font-semibold">Version</th>
-							<th class="text-highlighted px-4 py-3 font-semibold">Commit</th>
-							<th class="text-highlighted px-4 py-3 font-semibold">Status</th>
+							<th class="text-highlighted px-4 py-2 font-semibold">Codebase</th>
+							<th class="text-highlighted px-4 py-2 font-semibold">Version</th>
+							<th class="text-highlighted px-4 py-2 font-semibold">Status</th>
 						</tr>
 					</thead>
 					<tbody class="divide-default divide-y">
@@ -305,18 +308,28 @@
 						>
 							<tr class="bg-muted">
 								<th
-									colspan="5"
+									colspan="3"
 									class="text-highlighted px-4 py-2 text-left text-xs font-semibold tracking-wide uppercase"
 								>
 									{{ g.label }}
 									<span class="text-muted font-normal">{{ formatCount(g.rows.length) }}</span>
+									<UButton
+										v-if="g.key === 'pending' && !pendingAsked"
+										color="neutral"
+										variant="link"
+										size="xs"
+										class="ml-2"
+										:label="showPending ? 'Hide' : 'Show'"
+										:aria-expanded="showPending"
+										@click="showPending = !showPending"
+									/>
 								</th>
 							</tr>
 							<tr
-								v-for="f in g.rows"
+								v-for="f in g.key === 'pending' && !pendingAsked && !showPending ? [] : g.rows"
 								:key="f.id"
 							>
-								<td class="px-4 py-3">
+								<td class="px-4 py-2">
 									<a
 										:href="f.repo.startsWith('http') ? f.repo : undefined"
 										target="_blank"
@@ -327,10 +340,11 @@
 									<div class="mt-1 flex flex-wrap gap-1">
 										<CmsBadge :cms="f.cms" />
 										<AnachronBadge v-if="f.anachron" />
+										<span class="text-dimmed text-xs capitalize">{{ f.shape }}</span>
 									</div>
 								</td>
-								<td class="text-muted px-4 py-3 capitalize">{{ f.shape }}</td>
-								<td class="text-muted px-4 py-3 font-mono text-xs">
+
+								<td class="text-muted px-4 py-2 font-mono text-xs">
 									<UTooltip
 										v-if="versionOf(f.core).note"
 										:text="versionOf(f.core).note"
@@ -344,20 +358,21 @@
 										>
 									</UTooltip>
 									<template v-else>{{ f.core }}</template>
+									<div>
+										<a
+											:href="
+												f.ref?.url ??
+												(f.repo.startsWith('http') ? `${f.repo}/commit/${f.sha}` : undefined)
+											"
+											target="_blank"
+											rel="noopener noreferrer"
+											class="text-dimmed hover:text-primary font-mono text-xs"
+											>{{ f.ref?.name ?? f.sha.slice(0, 8) }}</a
+										>
+									</div>
 								</td>
-								<td class="px-4 py-3">
-									<a
-										:href="
-											f.ref?.url ??
-											(f.repo.startsWith('http') ? `${f.repo}/commit/${f.sha}` : undefined)
-										"
-										target="_blank"
-										rel="noopener noreferrer"
-										class="text-muted hover:text-primary font-mono text-xs"
-										>{{ f.ref?.name ?? f.sha.slice(0, 8) }}</a
-									>
-								</td>
-								<td class="px-4 py-3">
+
+								<td class="px-4 py-2">
 									<div class="flex flex-wrap items-center gap-1.5">
 										<UPopover
 											v-if="hasDetail(f)"
@@ -540,7 +555,9 @@ const stateText: Record<Status, string> = {
 const cmsLabels: Record<string, string> = {
 	drupal: 'Drupal',
 	wordpress: 'WordPress',
-	joomla: 'Joomla'
+	joomla: 'Joomla',
+	laravel: 'Laravel',
+	symfony: 'Symfony'
 };
 const addonFilters = [
 	{ key: 'all', label: 'All', count: addons.length },
@@ -558,6 +575,7 @@ const addonFilters = [
 ].filter((f) => f.key === 'all' || f.count > 0);
 
 const showMore = ref(false);
+const showPending = ref(false);
 const showAddons = ref(false);
 const fixtureQuery = ref('');
 const fixtureFilter = ref('all');
@@ -681,6 +699,10 @@ const groups = computed(() =>
 		.filter((g) => g.rows.length)
 );
 const shownFixtures = computed(() => groups.value.reduce((n, g) => n + g.rows.length, 0));
+// a search or a filter asks for pending rows, so they open on their own
+const pendingAsked = computed(
+	() => !!fixtureQuery.value.trim() || fixtureFilter.value !== 'all' || !!tagFilter.value
+);
 const fixtureFilters = computed(() => [
 	{ key: 'all', label: 'All', count: live.value.length },
 	...Object.entries(groupLabels)

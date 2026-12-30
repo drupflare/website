@@ -80,6 +80,52 @@ html {
 	}
 }
 
+/* orange in steps, deeper on white so light text stays readable */
+.orange-steps {
+	background-image: linear-gradient(
+		90deg,
+		var(--color-brand-500),
+		var(--color-brand-600) 40%,
+		var(--color-brand-700) 70%,
+		var(--color-brand-800)
+	);
+}
+
+.dark .orange-steps {
+	background-image: linear-gradient(
+		90deg,
+		var(--color-brand-300),
+		var(--color-brand-400) 30%,
+		var(--color-brand-500) 60%,
+		var(--color-brand-600)
+	);
+}
+
+/* the three washes: brand orange, anachron blue and leaf green, each fading into the page */
+.wash-orange {
+	background: linear-gradient(
+		135deg,
+		color-mix(in oklab, var(--color-brand-500) 18%, var(--ui-bg)),
+		var(--ui-bg) 75%
+	);
+}
+
+.wash-blue {
+	background: linear-gradient(
+		135deg,
+		color-mix(in oklab, #3f74bd 22%, var(--ui-bg)),
+		var(--ui-bg) 75%
+	);
+}
+
+.wash-green {
+	background: linear-gradient(
+		135deg,
+		color-mix(in oklab, var(--color-leaf-500) 16%, var(--ui-bg)),
+		var(--ui-bg) 75%
+	);
+}
+
 /* one soft wash behind the hero; stronger on black than on white */
 .hero-glow {
 	background: radial-gradient(
@@ -151,34 +197,12 @@ html {
 }
 
 .marquee {
-	overflow: hidden;
+	scrollbar-width: none;
 	mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	.marquee-track {
-		animation: marquee 48s linear infinite;
-	}
-	.marquee:hover .marquee-track,
-	.marquee:focus-within .marquee-track {
-		animation-play-state: paused;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.marquee {
-		overflow-x: auto;
-		mask-image: none;
-	}
-}
-
-@keyframes marquee {
-	from {
-		transform: translateX(0);
-	}
-	to {
-		transform: translateX(-50%);
-	}
+.marquee::-webkit-scrollbar {
+	display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

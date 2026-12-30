@@ -7,7 +7,7 @@ intro: >-
   command takes --json.
 ---
 
-## 📦 Install
+## :icon-tile{icon="i-lucide-package" tone="orange"} Install
 
 **One install, any platform.** Releases also ship :pitch[a single-file binary for Linux, macOS and
 Windows on x64 and arm64] with a `SHA256SUMS` file.
@@ -18,7 +18,7 @@ bun add -g @drupflare/drangler
 npm i -g @drupflare/drangler
 ```
 
-## 🚀 First Time
+## :icon-tile{icon="i-lucide-rocket" tone="blue"} First Time
 
 **Three commands to a checked setup.** drangler needs `ssh` and `wrangler`.
 
@@ -41,7 +41,7 @@ Every command accepts these flags:
 | `--verbose`, `-v` | print every command and request                                          |
 | `--quiet`, `-q`   | hide progress; the report still prints                                   |
 
-## 🎬 Common Jobs
+## :icon-tile{icon="i-lucide-list-checks" tone="green"} Common Jobs
 
 **Try Drupal on your laptop.** It serves at `http://localhost:8787`.
 
@@ -83,7 +83,7 @@ drangler health my-site.example
 drangler site upgrade my-site.example
 ```
 
-## 🧰 Set Up and Run Locally
+## :icon-tile{icon="i-lucide-wrench" tone="orange"} Set Up and Run Locally
 
 | Command    | What it does                                                   |
 | ---------- | -------------------------------------------------------------- |
@@ -93,7 +93,7 @@ drangler site upgrade my-site.example
 | `validate` | Everything that has to hold before `dev` or `deploy` works     |
 | `dev`      | Builds if needed, checks, then runs Drupal on your machine     |
 
-## 🚀 Deploy and Update
+## :icon-tile{icon="i-lucide-cloud-upload" tone="blue"} Deploy and Update
 
 | Command                  | What it does                                             |
 | ------------------------ | -------------------------------------------------------- |
@@ -105,7 +105,7 @@ drangler site upgrade my-site.example
 | `site updb <target>`     | Reads Drupal's update chain and drives one step of it    |
 | `domain add <host>`      | Maps a hostname to the site and adds its Custom Domain   |
 
-## 🩺 Operate a Site
+## :icon-tile{icon="i-lucide-activity" tone="green"} Operate a Site
 
 | Command                     | What it does                                                               |
 | --------------------------- | -------------------------------------------------------------------------- |
@@ -124,7 +124,7 @@ drangler site upgrade my-site.example
 `unreachable` and `not-drupflare`. Its `tier` line says what answered: `EDGE`, `HIT`, `KV` or
 `RENDER`.
 
-## 🎛️ Run Sites From the Terminal
+## :icon-tile{icon="i-lucide-terminal" tone="orange"} Run Sites From the Terminal
 
 **Run your fleet from a shell.** `drangler login` opens the browser, and you pick the organization
 and permissions. After that these commands need no owner token and no checkout.
@@ -144,7 +144,7 @@ and permissions. After that these commands need no owner token and no checkout.
 Deleting a site, attaching a domain or revealing an owner token stays in the dashboard. The command
 prints the page and exits `3`.
 
-## 🚚 Migrate
+## :icon-tile{icon="i-lucide-truck" tone="blue"} Migrate
 
 | Command               | What it does                                                   |
 | --------------------- | -------------------------------------------------------------- |
@@ -160,7 +160,7 @@ prints the page and exits `3`.
 | `migrate cutover`     | The checklist a person confirms while traffic switches         |
 | `migrate files`       | Writes the managed files in a dump back onto a filesystem      |
 
-## 🧩 Develop a Module
+## :icon-tile{icon="i-lucide-puzzle" tone="green"} Develop a Module
 
 **Push a one-file change by sending one file.** `drangler modify` puts a custom module or theme on a
 live site one revision at a time. A rollback sends nothing.
@@ -206,7 +206,7 @@ Contrib comes from the registry: `drangler modify require drupal/pathauto drupal
 Pin a version with `--constraint`. Patches and private repositories go through
 `drangler build --project <dir>`.
 
-## ☁️ Cloudflare Helpers
+## :icon-tile{icon="i-lucide-cloud" tone="orange"} Cloudflare Helpers
 
 | Command                    | What it does                                        |
 | -------------------------- | --------------------------------------------------- |
@@ -217,7 +217,7 @@ Pin a version with `--constraint`. Patches and private repositories go through
 | `cf secret <worker> …`     | Lists, sets or removes a secret without printing it |
 | `secrets scan <paths…>`    | Finds credentials in a dump or a tree, masked       |
 
-## ⚙️ Configuration
+## :icon-tile{icon="i-lucide-sliders-horizontal" tone="blue"} Configuration
 
 | Command                | What it does                                            |
 | ---------------------- | ------------------------------------------------------- |
@@ -242,7 +242,7 @@ not rotate the token], so anything holding it keeps working.
 - A proof can take a minute to arrive, so drangler retries up to eight times.
 - `--json` puts the token in `ownerToken`.
 
-## 🚦 Reading the Output
+## :icon-tile{icon="i-lucide-scan-search" tone="green"} Reading the Output
 
 **A short report on stdout, progress on stderr.** `--json` prints :pitch[the same fields as one JSON
 object].
@@ -254,7 +254,7 @@ object].
 | `2`       | the input was wrong, such as a missing flag                   |
 | `3`       | it ran and found something: a blocker, a secret, a difference |
 
-## ✍️ What Writes
+## :icon-tile{icon="i-lucide-pen-line" tone="orange"} What Writes
 
 **Nothing in drangler deletes a file or a directory.**
 

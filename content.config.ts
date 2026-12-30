@@ -1,20 +1,10 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content';
 
-const item = z.object({
-	emoji: z.string(),
-	name: z.string(),
-	blurb: z.string(),
-	url: z.string().optional(),
-	when: z.string().optional(),
-	group: z.string().optional(),
-	license: z.string().optional()
-});
-
 const card = z.object({
 	name: z.string(),
 	blurb: z.string(),
 	url: z.string(),
-	status: z.string(),
+	status: z.string().optional(),
 	from: z.string(),
 	to: z.string()
 });
@@ -33,11 +23,16 @@ export default defineContentConfig({
 				headline: z.string().optional(),
 				accent: z.string().optional(),
 				intro: z.string().optional(),
+				mission: z.string().optional(),
 				stats: z
-					.array(z.object({ emoji: z.string(), value: z.string(), label: z.string() }))
+					.array(
+						z.object({
+							value: z.string(),
+							label: z.string(),
+							kicker: z.string().optional()
+						})
+					)
 					.default([]),
-				cms: z.array(z.object({ name: z.string(), status: z.string() })).default([]),
-				repos: z.array(item).default([]),
 				supported: z.array(card).default([])
 			})
 		})

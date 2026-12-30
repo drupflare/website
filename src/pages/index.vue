@@ -9,33 +9,31 @@
 		/>
 
 		<div class="relative mx-auto max-w-5xl px-4 sm:px-6">
-			<section class="pt-16 pb-16 text-center sm:pt-24 sm:text-left">
-				<NuxtImg
-					src="/drupflare.png"
-					alt="Drupflare"
-					width="80"
-					height="80"
-					class="rise mx-auto size-16 sm:mx-0 sm:size-20"
-				/>
+			<section class="pt-14 pb-10 text-center sm:pt-16 sm:text-left">
 				<h1
-					class="rise text-highlighted mx-auto mt-8 max-w-4xl text-5xl sm:mx-0 leading-[1.05] font-black tracking-tight sm:text-7xl"
+					class="rise text-highlighted mx-auto max-w-4xl text-5xl leading-[1.05] font-black tracking-tight sm:mx-0 sm:text-7xl"
 					style="animation-delay: 80ms"
 				>
 					{{ page.headline }}
-					<span
-						class="block bg-linear-to-r from-brand-600 to-[#5b8fd6] bg-clip-text pb-1 text-transparent"
-						>{{ page.accent }}</span
-					>
+					<span class="orange-steps block bg-clip-text pb-1 text-transparent">{{
+						page.accent
+					}}</span>
 				</h1>
 				<p
-					class="rise text-muted mx-auto mt-6 max-w-2xl text-lg leading-relaxed sm:mx-0"
-					style="animation-delay: 160ms"
+					class="rise text-highlighted mt-6 text-2xl font-bold sm:text-3xl"
+					style="animation-delay: 140ms"
+				>
+					{{ page.mission }}
+				</p>
+				<p
+					class="rise text-muted mx-auto mt-3 max-w-2xl text-lg leading-relaxed sm:mx-0"
+					style="animation-delay: 200ms"
 				>
 					{{ page.intro }}
 				</p>
 				<div
 					class="rise mt-8 flex flex-wrap justify-center gap-3 sm:justify-start"
-					style="animation-delay: 240ms"
+					style="animation-delay: 260ms"
 				>
 					<UButton
 						:to="DEPLOY_URL"
@@ -45,7 +43,7 @@
 						icon="i-lucide-rocket"
 						class="lift"
 					>
-						Deploy to Cloudflare
+						Deploy Free
 					</UButton>
 					<UButton
 						:to="DEMO_URL"
@@ -67,139 +65,188 @@
 						trailing-icon="i-lucide-arrow-right"
 						class="lift"
 					>
-						Why Drupflare
+						See the Numbers
 					</UButton>
 				</div>
-				<ul
-					class="rise mt-6 flex flex-wrap justify-center gap-2 sm:justify-start"
-					style="animation-delay: 320ms"
-				>
-					<li
-						v-for="c in page.cms"
-						:key="c.name"
-					>
-						<UBadge
-							:color="c.status === 'In testing' ? 'neutral' : 'primary'"
-							variant="subtle"
-							size="md"
-							>{{ c.name }} · {{ c.status }}</UBadge
-						>
-					</li>
-				</ul>
 			</section>
 
-			<section class="stats-band grid grid-cols-2 sm:grid-cols-4">
+			<section class="stats-band grid grid-cols-2 lg:grid-cols-4">
 				<NuxtLink
-					v-for="(stat, i) in page.stats"
-					:key="stat.value"
+					v-for="stat in page.stats"
+					:key="stat.label"
 					to="/why"
-					class="group hover:bg-muted/60 my-2 rounded-lg px-3 py-5 text-center sm:text-left transition-colors duration-200 sm:px-4"
+					class="group hover:bg-muted/60 my-2 flex flex-col items-center justify-end rounded-lg px-2 py-6 text-center transition-colors duration-200"
 				>
-					<p class="wiggle inline-block text-2xl">{{ stat.emoji }}</p>
-					<p
-						class="font-display mt-2 text-4xl font-black transition-transform duration-200 group-hover:-translate-y-0.5 sm:text-5xl"
-						:class="statTone[i % statTone.length]"
+					<span class="text-dimmed h-5 text-sm font-semibold tracking-wide uppercase">{{
+						stat.kicker
+					}}</span>
+					<span
+						class="font-display orange-steps bg-clip-text text-4xl leading-tight font-black tracking-tight text-transparent transition-transform duration-200 group-hover:-translate-y-1 sm:text-6xl lg:text-5xl"
 					>
 						<CountUp :value="stat.value" />
-					</p>
-					<p class="text-muted group-hover:text-default mt-2 text-sm transition-colors">
-						{{ stat.label }}
-					</p>
+					</span>
+					<span class="text-default mt-2 text-base font-semibold">{{ stat.label }}</span>
 				</NuxtLink>
 			</section>
 
-			<section class="mt-24">
-				<p
-					class="text-primary text-center text-sm font-semibold tracking-wide uppercase sm:text-left"
-				>
-					<span class="mr-2">☁️</span>Cloudflare-Native
-				</p>
-				<h2 class="text-highlighted mt-2 text-center text-3xl font-black sm:text-left sm:text-4xl">
-					How It Runs
+			<section class="mt-24 text-center">
+				<h2 class="text-highlighted text-3xl font-black sm:text-4xl">
+					What 1,000 Sites Cost a Month
 				</h2>
-				<p
-					class="text-muted mx-auto mt-3 max-w-2xl text-center leading-relaxed sm:mx-0 sm:text-left"
-				>
-					Every part of a CMS host is a Cloudflare product.
-					<strong class="text-primary font-bold">No origin server. Anywhere.</strong>
-				</p>
-				<ul class="mt-8 grid gap-3 sm:grid-cols-3">
-					<li
-						v-for="part in primitives"
-						:key="part.name"
-						class="group border-default motion-safe:hover:-translate-y-1 rounded-xl border bg-linear-to-br p-4 transition duration-200 motion-safe:transition-transform"
-						:class="part.wash"
-					>
-						<p class="flex items-center gap-3">
-							<span
-								class="grid size-10 shrink-0 place-items-center rounded-lg text-white shadow-md"
-								:class="part.tile"
-							>
-								<UIcon
-									:name="part.icon"
-									class="size-5"
-								/>
-							</span>
-							<span class="text-highlighted font-semibold">{{ part.name }}</span>
+				<div class="mt-10 grid items-end gap-8 sm:grid-cols-2">
+					<div class="border-default rounded-2xl border p-8">
+						<p
+							class="font-display text-dimmed decoration-brand-500 text-6xl font-black tracking-tight line-through decoration-4 sm:text-7xl"
+						>
+							$58,200
 						</p>
-						<p class="text-muted mt-2 text-sm">{{ part.blurb }}</p>
+						<p class="text-muted mt-3 text-lg">on traditional servers</p>
+					</div>
+					<div class="border-brand-500 wash-orange rounded-2xl border-2 p-8">
+						<p class="font-display text-primary text-7xl font-black tracking-tight sm:text-8xl">
+							<CountUp value="$5.80" />
+						</p>
+						<p class="text-highlighted mt-3 text-lg font-semibold">on Drupflare</p>
+					</div>
+				</div>
+				<p class="text-highlighted mt-6 text-xl font-bold">Just one site? Start at $0.</p>
+				<p class="text-dimmed mt-2 text-xs">
+					10,000 views per site. Traditional means a small server in each of three regions.
+				</p>
+			</section>
+
+			<section class="mt-24">
+				<h2 class="text-highlighted text-center text-3xl font-black sm:text-left sm:text-4xl">
+					Fast Wherever Your Visitors Are
+				</h2>
+				<p class="text-muted mt-3 text-center text-lg sm:text-left">
+					How much faster than a single server, by where the visitor is.
+				</p>
+				<ul class="mt-8 space-y-3">
+					<li
+						v-for="place in distances"
+						:key="place.where"
+						class="grid grid-cols-[1fr_auto] items-center gap-x-4 sm:grid-cols-[14rem_1fr_9rem]"
+					>
+						<span class="text-default font-semibold">{{ place.where }}</span>
+						<span
+							class="bg-muted order-last col-span-2 mt-1 h-4 overflow-hidden rounded-full sm:order-none sm:col-span-1 sm:mt-0"
+						>
+							<span
+								class="orange-steps block h-full rounded-full"
+								:style="{ width: place.width }"
+							/>
+						</span>
+						<span class="font-display text-primary text-right text-3xl font-black sm:text-4xl">
+							<CountUp :value="place.faster" />
+						</span>
 					</li>
 				</ul>
 			</section>
 
 			<section class="mt-24">
-				<p
-					class="text-primary text-center text-sm font-semibold tracking-wide uppercase sm:text-left"
-				>
-					<span class="mr-2">🚚</span>Frictionless Conversion
+				<h2 class="text-highlighted text-center text-3xl font-black sm:text-left sm:text-4xl">
+					Less to Worry About
+				</h2>
+				<ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+					<li
+						v-for="benefit in benefits"
+						:key="benefit.name"
+						class="group border-default rounded-xl border p-5 transition duration-200 motion-safe:hover:-translate-y-1"
+						:class="`wash-${benefit.tone}`"
+					>
+						<IconTile
+							:icon="benefit.icon"
+							:tone="benefit.tone"
+							size="lg"
+						/>
+						<p class="text-highlighted mt-4 text-lg font-bold">{{ benefit.name }}</p>
+						<p class="text-muted mt-1 text-sm leading-relaxed">{{ benefit.blurb }}</p>
+					</li>
+				</ul>
+			</section>
+
+			<section class="mt-24">
+				<h2 class="text-highlighted text-center text-3xl font-black sm:text-left sm:text-4xl">
+					Mix and Match Versions
+				</h2>
+				<p class="text-muted mt-3 text-center text-lg leading-relaxed sm:text-left">
+					Keep the old pieces and run the newest release. Upgrade one part at a time, or never.
+					Powered by
+					<a
+						:href="`${GITHUB_ORG}/anachron`"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="font-bold text-[#2a548e] underline-offset-4 hover:underline dark:text-[#8db6ee]"
+						>anachron</a
+					>.
 				</p>
-				<h2 class="text-highlighted mt-2 text-center text-3xl font-black sm:text-left sm:text-4xl">
+				<ul class="mt-8 space-y-3">
+					<li
+						v-for="lane in lanes"
+						:key="lane.name"
+						class="wash-blue border-default rounded-2xl border p-5"
+					>
+						<div class="flex flex-col items-center gap-4 sm:flex-row">
+							<p class="text-highlighted flex w-40 items-center gap-2 text-lg font-bold">
+								<UIcon
+									:name="lane.icon"
+									class="size-6"
+								/>
+								{{ lane.name }}
+							</p>
+							<ul
+								class="flex flex-1 flex-wrap justify-center gap-2 sm:justify-start"
+								:aria-label="`Older ${lane.name} versions`"
+							>
+								<li
+									v-for="old in lane.from"
+									:key="old"
+									class="font-display rounded-lg border border-[#5b8fd6] px-4 py-2 text-xl font-black text-[#2a548e] dark:text-[#8db6ee]"
+								>
+									{{ old }}
+								</li>
+							</ul>
+							<UIcon
+								name="i-lucide-arrow-right"
+								class="text-dimmed size-7 shrink-0 rotate-90 sm:rotate-0"
+							/>
+							<p
+								class="font-display from-brand-500 to-brand-700 w-40 shrink-0 rounded-xl bg-linear-to-br px-4 py-3 text-center text-2xl font-black text-white shadow-lg"
+							>
+								{{ lane.onto }}
+							</p>
+						</div>
+						<p class="text-muted mt-3 text-center text-sm sm:text-left">{{ lane.proof }}</p>
+					</li>
+				</ul>
+			</section>
+
+			<section class="mt-24">
+				<h2 class="text-highlighted text-center text-3xl font-black sm:text-left sm:text-4xl">
 					Bring the Site You Have
 				</h2>
-				<p
-					class="text-muted mx-auto mt-3 max-w-2xl text-center leading-relaxed sm:mx-0 sm:text-left"
-				>
-					<strong class="text-primary font-bold">No rebuild.</strong> drangler reads your server,
-					shows you what will change, moves the database and keeps the way back open.
+				<p class="text-muted mt-3 text-center text-lg sm:text-left">
+					<strong class="text-primary font-bold">No rebuild.</strong> Your live site stays up the
+					whole time.
 				</p>
 				<ol class="mt-8 grid gap-3 sm:grid-cols-4">
 					<li
 						v-for="(step, i) in steps"
 						:key="step.name"
-						class="group border-default motion-safe:hover:-translate-y-1 rounded-xl border p-4 transition duration-200 motion-safe:transition-transform"
+						class="group border-default rounded-xl border p-4 transition duration-200 motion-safe:transition-transform motion-safe:hover:-translate-y-1"
 					>
 						<p class="flex items-center justify-between">
-							<span
-								class="grid size-10 place-items-center rounded-full text-white shadow-md"
-								:class="step.tile"
-							>
-								<UIcon
-									:name="step.icon"
-									class="size-5"
-								/>
-							</span>
+							<IconTile
+								:icon="step.icon"
+								:tone="step.tone"
+							/>
 							<span class="text-dimmed font-mono text-sm">0{{ i + 1 }}</span>
 						</p>
 						<p class="text-highlighted mt-3 font-semibold">{{ step.name }}</p>
 						<p class="text-muted mt-1 text-sm">{{ step.blurb }}</p>
 					</li>
 				</ol>
-				<div
-					class="border-brand-500 mt-6 rounded-lg border-l-4 bg-linear-to-r from-brand-500/15 to-transparent p-5"
-				>
-					<p class="text-highlighted font-semibold">
-						<span class="mr-2">⚡</span>All Four in One Command
-					</p>
-					<p class="text-muted mt-1 text-sm leading-relaxed">
-						<code class="text-primary">drangler preview</code> builds a working duplicate of your
-						site you can click through.
-						<strong class="text-primary font-bold">Read-only on the old server</strong>, so the live
-						site never stops.
-					</p>
-					<pre
-						class="bg-default border-default mt-4 overflow-x-auto rounded-md border px-4 py-3 text-sm"
-					><code>drangler preview --host deploy@old.example --root /var/www/html</code></pre>
-				</div>
 				<div class="mt-6 text-center sm:text-left">
 					<UButton
 						to="/migrate"
@@ -208,201 +255,106 @@
 						trailing-icon="i-lucide-arrow-right"
 						class="lift"
 					>
-						How Migration Works
+						How Moving Works
 					</UButton>
 				</div>
 			</section>
 
 			<section class="mt-24">
-				<p
-					class="text-primary text-center text-sm font-semibold tracking-wide uppercase sm:text-left"
-				>
-					<span class="mr-2">🔬</span>Evidence, Not Claims
-				</p>
-				<h2 class="text-highlighted mt-2 text-center text-3xl font-black sm:text-left sm:text-4xl">
-					Tested Against Real Sites
+				<h2 class="text-highlighted text-center text-3xl font-black sm:text-left sm:text-4xl">
+					Your Add-ons Come With You
 				</h2>
-				<div class="mt-8 grid gap-3 sm:grid-cols-2">
+				<div class="mt-8 grid gap-3 sm:grid-cols-3">
 					<NuxtLink
-						v-for="(proof, i) in proofs"
+						v-for="proof in proofs"
 						:key="proof.label"
 						to="/fixtures"
-						class="group border-default rounded-xl border bg-linear-to-br p-5 transition duration-200 motion-safe:hover:-translate-y-1"
-						:class="
-							i === 0
-								? 'from-[#5b8fd6]/15 hover:border-[#5b8fd6]'
-								: 'from-brand-500/15 hover:border-brand-500'
-						"
+						class="group border-default wash-orange hover:border-brand-500 rounded-xl border p-6 text-center transition duration-200 motion-safe:hover:-translate-y-1"
 					>
-						<p
-							class="font-display text-5xl font-black"
-							:class="i === 0 ? 'text-[#2a548e] dark:text-[#8db6ee]' : 'text-primary'"
-						>
-							<CountUp :value="String(proof.value)" />
+						<p class="font-display text-primary text-6xl font-black tracking-tight">
+							<CountUp :value="proof.value" />
 						</p>
-						<p class="text-highlighted mt-2 font-semibold">{{ proof.label }}</p>
-						<p class="text-muted mt-1 text-sm">{{ proof.blurb }}</p>
+						<p class="text-highlighted mt-3 font-semibold">{{ proof.label }}</p>
 					</NuxtLink>
 				</div>
 			</section>
 
 			<section class="mt-24">
-				<p
-					class="text-primary text-center text-sm font-semibold tracking-wide uppercase sm:text-left"
-				>
-					<span class="mr-2">🔀</span>Compatibility
-				</p>
-				<h2 class="text-highlighted mt-2 text-center text-3xl font-black sm:text-left sm:text-4xl">
-					Mix and Match Versions
+				<h2 class="text-highlighted text-center text-3xl font-black sm:text-left sm:text-4xl">
+					Host It Your Way
 				</h2>
-				<p
-					class="text-muted mx-auto mt-3 max-w-2xl text-center leading-relaxed sm:mx-0 sm:text-left"
-				>
-					<strong class="text-primary font-bold"
-						>Compatibility across versions is a feature.</strong
-					>
-					Old modules, extensions and themes keep running beside current core, so you do not upgrade
-					everything in one move.
-				</p>
-				<ul class="mt-8 grid gap-3 sm:grid-cols-3">
+				<ul class="mt-8 grid gap-4 lg:grid-cols-3">
 					<li
-						v-for="item in versions"
-						:key="item.title"
-						class="group border-default motion-safe:hover:-translate-y-1 relative overflow-hidden rounded-xl border bg-linear-to-br p-5 transition duration-200"
-						:class="item.wash"
+						v-for="plan in plans"
+						:key="plan.name"
+						class="border-default flex flex-col rounded-2xl border p-6"
+						:class="[`wash-${plan.tone}`, plan.featured && 'border-brand-500 border-2']"
 					>
-						<span
-							class="mb-4 grid size-12 place-items-center rounded-xl text-white shadow-lg ring-1 ring-white/20"
-							:class="item.tile"
-						>
-							<UIcon
-								:name="item.icon"
-								class="size-6 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-110"
+						<p class="flex items-center gap-3">
+							<IconTile
+								:icon="plan.icon"
+								:tone="plan.tone"
+								size="lg"
 							/>
-						</span>
-						<p class="text-highlighted font-semibold">{{ item.title }}</p>
-						<p class="text-muted mt-2 text-sm leading-relaxed">{{ item.blurb }}</p>
+							<span class="text-highlighted text-xl font-bold">{{ plan.name }}</span>
+						</p>
+						<p class="font-display text-highlighted mt-5 text-5xl font-black">{{ plan.price }}</p>
+						<p class="text-muted mt-1">{{ plan.line }}</p>
+						<ul class="mt-5 mb-6 space-y-2 text-sm">
+							<li
+								v-for="point in plan.points"
+								:key="point"
+								class="flex items-start gap-2"
+							>
+								<UIcon
+									name="i-lucide-check"
+									class="text-primary mt-0.5 size-4 shrink-0"
+								/>
+								<span class="text-default">{{ point }}</span>
+							</li>
+						</ul>
+						<UButton
+							:to="plan.to"
+							external
+							:target="plan.to.startsWith('/') ? undefined : '_blank'"
+							rel="noopener noreferrer"
+							:icon="plan.buttonIcon"
+							:color="plan.featured ? 'primary' : 'neutral'"
+							:variant="plan.featured ? 'solid' : 'outline'"
+							size="lg"
+							block
+							class="lift mt-auto"
+						>
+							{{ plan.button }}
+						</UButton>
 					</li>
 				</ul>
-				<p class="text-dimmed mt-4 text-sm leading-relaxed">
-					Loading is not the same as working. Each result is one local run unless noted, and the
-					known differences are listed in anachron's docs.
-				</p>
-			</section>
-
-			<section
-				class="border-default mt-24 grid gap-6 rounded-xl border bg-linear-to-br from-[#5b8fd6]/15 via-transparent to-brand-500/15 p-6 sm:grid-cols-5 sm:p-8"
-			>
-				<div class="text-center sm:col-span-2 sm:text-left">
-					<p class="text-primary text-sm font-semibold tracking-wide uppercase">
-						<span class="mr-2">🏰</span>Self-Hosted
-					</p>
-					<h2 class="text-highlighted mt-2 text-3xl font-black">Your Servers, Too</h2>
-				</div>
-				<div class="text-muted text-center leading-relaxed sm:col-span-3 sm:text-left">
-					<p>
-						Data-residency rules or a campus network? bastion runs
-						<strong class="text-primary font-bold"
-							>the same release on your own Linux servers</strong
-						>
-						as one binary, with the TLS, backups and metrics Cloudflare would have provided.
-					</p>
-					<div class="mt-4 flex flex-wrap justify-center gap-3 sm:justify-start">
-						<UButton
-							to="/how-to#on-your-own-servers"
-							color="neutral"
-							variant="outline"
-							trailing-icon="i-lucide-arrow-right"
-							class="lift"
-						>
-							Run It On-Premises
-						</UButton>
-						<UButton
-							:to="`${GITHUB_ORG}/bastion`"
-							target="_blank"
-							rel="noopener noreferrer"
-							color="neutral"
-							variant="ghost"
-							icon="uil:github"
-							class="lift"
-						>
-							bastion
-						</UButton>
-					</div>
-				</div>
-			</section>
-
-			<section class="mt-24 grid gap-10 sm:grid-cols-5">
-				<div class="sm:col-span-2">
-					<p
-						class="text-primary text-center text-sm font-semibold tracking-wide uppercase sm:text-left"
-					>
-						<span class="mr-2">🧡</span>Coming Soon
-					</p>
-					<h2
-						class="text-highlighted mt-2 text-center text-3xl font-black sm:text-left sm:text-4xl"
-					>
-						Managed Hosting
-					</h2>
-				</div>
-				<div class="text-muted text-center leading-relaxed sm:col-span-3 sm:text-left">
-					<ContentRenderer :value="page" />
-					<div class="flex flex-wrap justify-center gap-3 pt-2 sm:justify-start">
-						<UButton
-							v-if="WAITLIST_URL"
-							:to="WAITLIST_URL"
-							external
-							icon="i-lucide-mail"
-							class="lift"
-						>
-							Join the Waitlist
-						</UButton>
-						<UButton
-							to="/how-to"
-							color="neutral"
-							variant="outline"
-							trailing-icon="i-lucide-arrow-right"
-							class="lift"
-						>
-							Run It Yourself
-						</UButton>
-					</div>
-				</div>
+				<p class="text-dimmed mt-4 text-center text-sm">All three are coming to the dashboard.</p>
 			</section>
 
 			<section class="mt-24">
-				<p
-					class="text-primary text-center text-sm font-semibold tracking-wide uppercase sm:text-left"
-				>
-					<span class="mr-2">🧭</span>Supported
-				</p>
-				<h2 class="text-highlighted mt-2 text-center text-3xl font-black sm:text-left sm:text-4xl">
-					More Than Drupal
+				<h2 class="text-highlighted text-center text-3xl font-black sm:text-left sm:text-4xl">
+					Pick Your Poison
 				</h2>
-				<p
-					class="text-muted mx-auto mt-3 max-w-2xl text-center leading-relaxed sm:mx-0 sm:text-left"
+				<Marquee
+					label="Supported systems and projects"
+					class="mt-8"
 				>
-					WordPress and Joomla are stable today. nuxtpress, smoke and MyLoRA are next.
-				</p>
-				<div
-					class="marquee mt-8"
-					role="region"
-					aria-label="Supported CMSs and projects"
-				>
-					<ul class="marquee-track flex w-max py-2">
+					<template #default="{ copy }">
 						<li
-							v-for="card in marquee"
-							:key="card.key"
+							v-for="card in page.supported"
+							:key="`${card.name}-${copy}`"
 							class="mr-4 w-64 shrink-0 sm:w-72"
-							:class="card.copy && 'motion-reduce:hidden'"
-							:aria-hidden="card.copy || undefined"
+							:class="copy && 'motion-reduce:hidden'"
+							:aria-hidden="copy || undefined"
 						>
 							<a
 								:href="card.url"
 								:target="card.url.startsWith('/') ? undefined : '_blank'"
 								:rel="card.url.startsWith('/') ? undefined : 'noopener noreferrer'"
-								:tabindex="card.copy ? -1 : undefined"
-								class="group flex h-full flex-col justify-between rounded-xl p-5 text-white shadow-lg ring-1 ring-white/10 transition-transform duration-200 motion-safe:hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+								:tabindex="copy ? -1 : undefined"
+								draggable="false"
+								class="group flex h-full flex-col justify-between rounded-xl p-5 text-white shadow-lg ring-1 ring-white/10 transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-safe:hover:-translate-y-1"
 								:style="{
 									backgroundImage: `linear-gradient(150deg, ${card.from}, ${card.to})`
 								}"
@@ -416,7 +368,10 @@
 											class="size-6 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:rotate-6"
 										/>
 									</span>
-									<span class="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold">
+									<span
+										v-if="card.status"
+										class="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold"
+									>
 										{{ card.status }}
 									</span>
 								</span>
@@ -428,70 +383,8 @@
 								</span>
 							</a>
 						</li>
-					</ul>
-				</div>
-			</section>
-
-			<section class="mt-24">
-				<p
-					class="text-primary text-center text-sm font-semibold tracking-wide uppercase sm:text-left"
-				>
-					<span class="mr-2">🛠️</span>Today
-				</p>
-				<h2 class="text-highlighted mt-2 text-center text-3xl font-black sm:text-left sm:text-4xl">
-					Open Source, All of It
-				</h2>
-				<p
-					class="text-muted mx-auto mt-3 max-w-2xl text-center leading-relaxed sm:mx-0 sm:text-left"
-				>
-					<strong class="text-primary font-bold">{{ page.repos.length }} open-source repos</strong>,
-					from the interpreter to the CLI. MIT, except dashboard and buildsmith, which are AGPL-3.0.
-				</p>
-				<template
-					v-for="group in repoGroups"
-					:key="group.name"
-				>
-					<h3
-						class="text-dimmed mt-8 text-center text-xs font-semibold tracking-wide uppercase sm:text-left"
-					>
-						{{ group.name }}
-					</h3>
-					<ul class="border-default divide-default mt-3 divide-y border-y">
-						<li
-							v-for="repo in group.repos"
-							:key="repo.name"
-						>
-							<a
-								:href="`${GITHUB_ORG}/${repo.name}`"
-								target="_blank"
-								rel="noopener noreferrer"
-								class="group -mx-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 rounded-lg px-3 py-4 transition-colors duration-200 hover:bg-linear-to-r hover:from-brand-500/15 hover:to-transparent"
-							>
-								<span class="w-6 shrink-0 text-lg">{{ repo.emoji }}</span>
-								<span
-									class="text-highlighted group-hover:text-primary shrink-0 font-mono text-sm font-medium transition duration-200 motion-safe:group-hover:translate-x-1 sm:w-32"
-									>{{ repo.name }}</span
-								>
-								<span
-									class="text-muted order-last basis-full pl-10 text-sm sm:order-none sm:flex-1 sm:basis-auto sm:pl-0"
-									>{{ repo.blurb
-									}}<UBadge
-										v-if="repo.license"
-										color="neutral"
-										variant="outline"
-										size="sm"
-										class="ml-2 align-middle"
-										>{{ repo.license }}</UBadge
-									></span
-								>
-								<UIcon
-									name="i-lucide-arrow-up-right"
-									class="text-dimmed group-hover:text-primary ml-auto size-4 shrink-0 transition duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 sm:order-last sm:ml-0"
-								/>
-							</a>
-						</li>
-					</ul>
-				</template>
+					</template>
+				</Marquee>
 			</section>
 
 			<section
@@ -507,11 +400,15 @@
 						width="96"
 						height="96"
 						loading="lazy"
-						class="border-default size-24 rounded-full border-2 border-brand-500 shadow-lg shadow-brand-500/20"
+						class="border-default border-brand-500 shadow-brand-500/20 size-24 rounded-full border-2 shadow-lg"
 					/>
 					<div>
 						<p class="text-primary text-sm font-semibold tracking-wide uppercase">
-							<span class="mr-2">👋</span>Built By
+							<UIcon
+								name="i-lucide-hammer"
+								class="mr-1 size-4 align-middle"
+							/>
+							Built By
 						</p>
 						<h2 class="text-highlighted mt-1 text-3xl font-black">
 							<a
@@ -605,138 +502,152 @@ useSchemaOrg([
 	})
 ]);
 
-// tile: solid icon chip; wash: a faint gradient card. Full class names so the scanner keeps them.
-const statTone = ['text-brand-600', 'text-[#2a548e] dark:text-[#8db6ee]'];
+// from the table on /why
+const distances = [
+	{ where: 'Next to the server', faster: '1.50x', width: '6.5%' },
+	{ where: 'Same continent', faster: '6.35x', width: '27.5%' },
+	{ where: 'Across an ocean', faster: '11.32x', width: '49%' },
+	{ where: 'Other side of the world', faster: '23.09x', width: '100%' }
+];
 
-const primitives = [
+const benefits = [
 	{
-		icon: 'i-lucide-zap',
-		name: 'Workers',
-		blurb: 'The front door: routing, redirects, headers and the edge page cache.',
-		tile: 'bg-linear-to-br from-brand-500 to-brand-600',
-		wash: 'from-brand-500/15 to-transparent hover:border-brand-500'
+		icon: 'i-lucide-shield-check',
+		name: 'Nothing to Patch',
+		blurb: 'No server, operating system or PHP updates to chase.',
+		tone: 'orange'
 	},
 	{
-		icon: 'i-lucide-box',
-		name: 'Durable Objects',
-		blurb: 'One per site, holding PHP 8.5 as WebAssembly and the site itself.',
-		tile: 'bg-linear-to-br from-[#5b8fd6] to-[#2a548e]',
-		wash: 'from-[#5b8fd6]/15 to-transparent hover:border-[#5b8fd6]'
+		icon: 'i-lucide-moon',
+		name: 'Idle Costs Nothing',
+		blurb: 'You pay when people visit, and up to 13.3 million views a month are free.',
+		tone: 'blue'
 	},
 	{
-		icon: 'i-lucide-database',
-		name: 'Durable Object SQLite',
-		blurb: "The site's database, inside the same object as PHP. No network hop.",
-		tile: 'bg-linear-to-br from-violet-500 to-violet-700',
-		wash: 'from-violet-500/15 to-transparent hover:border-violet-500'
+		icon: 'i-lucide-globe',
+		name: 'Close to Everyone',
+		blurb: 'Pages come from the Cloudflare location nearest each visitor.',
+		tone: 'orange'
 	},
 	{
-		icon: 'i-lucide-package',
-		name: 'Workers Assets',
-		blurb: 'Core, themes and CSS, served without waking the site.',
-		tile: 'bg-linear-to-br from-teal-600 to-teal-700',
-		wash: 'from-teal-500/15 to-transparent hover:border-teal-500'
+		icon: 'i-lucide-leaf',
+		name: '99.99% Less Energy',
+		blurb: 'Nothing runs while nobody is asking for a page.',
+		tone: 'green'
+	}
+] as const;
+
+const lanes = [
+	{
+		name: 'Drupal',
+		icon: 'i-simple-icons-drupal',
+		from: ['7', '8', '9', '10'],
+		onto: 'Drupal 11',
+		proof: '60 of 61 older modules installed and passed their tests.'
 	},
 	{
-		icon: 'i-lucide-key-round',
-		name: 'KV',
-		blurb: 'Runtime settings, and stored pages shared across locations.',
-		tile: 'bg-linear-to-br from-amber-600 to-amber-700',
-		wash: 'from-amber-500/15 to-transparent hover:border-amber-500'
+		name: 'Joomla',
+		icon: 'i-simple-icons-joomla',
+		from: ['3', '4', '5'],
+		onto: 'Joomla 6',
+		proof: 'Five older test extensions install and render on Joomla 5.4 and 6.2.'
 	},
 	{
-		icon: 'i-lucide-clipboard-list',
-		name: 'D1',
-		blurb: 'An inventory of every site, once you run more than one.',
-		tile: 'bg-linear-to-br from-rose-500 to-rose-700',
-		wash: 'from-rose-500/15 to-transparent hover:border-rose-500'
+		name: 'WordPress',
+		icon: 'i-simple-icons-wordpress',
+		from: ['4.7', '5', '6', '7'],
+		onto: 'PHP 8.5',
+		proof: 'Older releases run on the newest PHP, with pages that match the originals.'
 	}
 ];
 
 const proofs = [
+	{ value: FIGURES.tested.toLocaleString('en-US'), label: 'Plugins and Modules Tested' },
+	{ value: String(FIGURES.verified), label: 'Verified One by One' },
+	{ value: String(FIGURES.codebases), label: 'Real Codebases Listed' }
+];
+
+const plans = [
 	{
-		value: FIGURES.codebases,
-		label: 'Real Codebases Tested',
-		blurb: 'Government, university, non-profit and product sites, each pinned to a commit.'
+		name: 'Self-Managed',
+		icon: 'i-lucide-cloud',
+		tone: 'orange',
+		price: '$0',
+		line: 'On your own Cloudflare account',
+		points: ['Free and open source', 'One-click deploy', 'Up to 13.3M free views a month'],
+		button: 'View on GitHub',
+		buttonIcon: 'uil:github',
+		to: GITHUB_ORG,
+		featured: false
 	},
 	{
-		value: FIGURES.tested,
-		label: 'Add-ons Tested',
-		blurb: `Drupal modules, WordPress plugins and Joomla extensions. ${FIGURES.verified} verified one by one.`
+		name: 'Managed',
+		icon: 'i-lucide-hand-helping',
+		tone: 'blue',
+		price: 'Soon',
+		line: 'We run it for you',
+		points: ['Upgrades and backups', 'A dashboard for your sites', 'A person to call'],
+		button: 'Join the Waitlist',
+		buttonIcon: 'i-lucide-mail',
+		to: WAITLIST_URL,
+		featured: true
+	},
+	{
+		name: 'Self-Hosted',
+		icon: 'i-lucide-server',
+		tone: 'green',
+		price: 'Yours',
+		line: 'On your own Linux servers',
+		points: [
+			'The same platform',
+			'Backups and monitoring built in',
+			'For data rules and campus networks'
+		],
+		button: 'Get bastion',
+		buttonIcon: 'i-lucide-download',
+		to: `${GITHUB_ORG}/bastion`,
+		featured: false
 	}
-];
+] as const;
 
 // literal names so the icon scanner bundles them
 const cardIcons: Record<string, string> = {
+	Drupal: 'i-simple-icons-drupal',
 	WordPress: 'i-simple-icons-wordpress',
 	Joomla: 'i-simple-icons-joomla',
+	Laravel: 'i-simple-icons-laravel',
+	Symfony: 'i-simple-icons-symfony',
+	phpBB: 'i-simple-icons-phpbb',
+	MediaWiki: 'i-lucide-book-open',
 	nuxtpress: 'i-simple-icons-nuxt',
 	smoke: 'i-lucide-life-buoy',
 	MyLoRA: 'i-lucide-brain'
 };
 
-// the track repeats the cards once so the loop has no seam; the copy is hidden from assistive tech
-const marquee = [
-	...page.value.supported.map((c) => ({ ...c, key: c.name, copy: false })),
-	...page.value.supported.map((c) => ({ ...c, key: `${c.name}-copy`, copy: true }))
-];
-
-const versions = [
-	{
-		icon: 'i-simple-icons-drupal',
-		tile: 'bg-linear-to-br from-[#0678BE] to-[#024a7a]',
-		wash: 'from-[#0678BE]/15 to-transparent hover:border-[#0678BE]',
-		title: 'Drupal 7 to 10 on Drupal 11',
-		blurb:
-			'anachron supplies the hooks and APIs old modules call. In local runs on Drupal 11.4, 60 of 61 modules written for Drupal 7 to 10 installed and passed their module workflow.'
-	},
-	{
-		icon: 'i-simple-icons-joomla',
-		tile: 'bg-linear-to-br from-[#F44321] to-[#a52c14]',
-		wash: 'from-[#F44321]/15 to-transparent hover:border-[#F44321]',
-		title: 'Joomla 3 to 5 on Joomla 4 to 6',
-		blurb:
-			'Five test extensions install and render on Joomla 5.4 and 6.2. On Joomla 4.4, two of them hit limits in Joomla itself.'
-	},
-	{
-		icon: 'i-simple-icons-wordpress',
-		tile: 'bg-linear-to-br from-[#21759B] to-[#124a62]',
-		wash: 'from-[#21759B]/15 to-transparent hover:border-[#21759B]',
-		title: 'WordPress 4.7 to 7.2 on PHP 8.5',
-		blurb:
-			'Five WordPress versions run twice, on their original PHP and rewritten for PHP 8.5, and the visible text of their pages has to match.'
-	}
-];
-
-const repoGroups = [...new Set(page.value.repos.map((r) => r.group ?? ''))].map((name) => ({
-	name,
-	repos: page.value.repos.filter((r) => (r.group ?? '') === name)
-}));
-
 const steps = [
 	{
 		icon: 'i-lucide-scan-search',
-		tile: 'bg-linear-to-br from-brand-500 to-brand-600',
-		name: 'Survey',
-		blurb: 'Read the current server over SSH. Nothing is written.'
+		tone: 'orange',
+		name: 'Check',
+		blurb: 'A read-only look at your site. Nothing changes.'
 	},
 	{
 		icon: 'i-lucide-traffic-cone',
-		tile: 'bg-linear-to-br from-amber-600 to-amber-700',
-		name: 'Verdict',
-		blurb: 'GO, GO WITH CHANGES or NO, with a reason for each.'
+		tone: 'blue',
+		name: 'Answer',
+		blurb: 'A clear yes or no, with reasons.'
 	},
 	{
 		icon: 'i-lucide-refresh-cw',
-		tile: 'bg-linear-to-br from-[#5b8fd6] to-[#2a548e]',
-		name: 'Convert',
-		blurb: 'The database moves to SQLite, backed up first.'
+		tone: 'green',
+		name: 'Copy',
+		blurb: 'Your content comes across, backed up first.'
 	},
 	{
 		icon: 'i-lucide-rocket',
-		tile: 'bg-linear-to-br from-violet-500 to-violet-700',
-		name: 'Deploy',
-		blurb: 'Cut over with a checklist, and move back any time.'
+		tone: 'orange',
+		name: 'Go Live',
+		blurb: "Switch when you're ready, and back any time."
 	}
-];
+] as const;
 </script>

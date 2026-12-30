@@ -1,9 +1,9 @@
 export const SITE_NAME = 'Drupflare';
 export const SITE_URL = 'https://drupflare.com';
 export const SITE_DESCRIPTION =
-	'CMS hosting, minus the server. Drupal and more on Cloudflare Workers: no servers, no containers, no origin.';
+	'You spend too much money on hosting. Run a website on Cloudflare with no server to pay for or patch.';
 export const THEME_COLOR = '#0a0a0a';
-export const SITE_TAGLINE = 'CMS Hosting, Minus the Server';
+export const SITE_TAGLINE = 'Hosting, Without the Server';
 
 export const GITHUB_ORG = 'https://github.com/drupflare';
 export const WORKER_REPO = 'https://github.com/drupflare/worker';
@@ -26,8 +26,8 @@ export const NAV_LINKS: LinkItem[] = [
 	{ name: 'Security', url: '/security', icon: 'i-lucide-shield-check' },
 	{ name: 'Migrate', url: '/migrate', icon: 'i-lucide-truck' },
 	{ name: 'How-To', url: '/how-to', icon: 'i-lucide-book-open' },
-	{ name: 'drangler', url: '/drangler', icon: 'i-lucide-terminal' },
-	{ name: 'Fixtures', url: '/fixtures', icon: 'i-lucide-flask-conical' }
+	{ name: 'Tools', url: '/drangler', icon: 'i-lucide-terminal' },
+	{ name: 'Compatibility', url: '/fixtures', icon: 'i-lucide-flask-conical' }
 ];
 
 export const PERSON_NAME = 'Gregory R. Mitchell';

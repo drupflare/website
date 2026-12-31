@@ -1,5 +1,5 @@
 {
-	"generated": "2026-12-28",
+	"generated": "2026-12-30",
 	"modules": [
 		{
 			"name": "access_unpublished",
@@ -24423,14 +24423,11 @@
 					"reason": "/admin/reports/status answered 500"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "farmos",
@@ -24439,7 +24436,7 @@
 			"cms": "drupal",
 			"sha": "414a671338bebc22eea7dd942108092cfebb8c4a",
 			"shape": "profile",
-			"core": "11.4.10",
+			"core": "^11.4",
 			"credential": null,
 			"date": null,
 			"passed": 0,
@@ -24449,45 +24446,11 @@
 			"total": 0,
 			"tested": [],
 			"missing": [],
-			"deployedDate": "2026-12-18",
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "deployed",
-			"certification": {
-				"cms": "drupal",
-				"state": "deployed",
-				"sha": "0d50db55aca98f95046b7dff9ea6d4b2945613ac",
-				"release": "1.1.0+9fd118a",
-				"plan": "free",
-				"date": "2026-12-18",
-				"at": "2026-12-18T01:13:59.359Z",
-				"source": "manual",
-				"expires": "2026-12-16",
-				"streak": 0,
-				"failing": [
-					"install",
-					"container build",
-					"anon render",
-					"auth render",
-					"entity crud",
-					"form submit",
-					"file rw",
-					"queue cron",
-					"outbound http",
-					"update",
-					"cache rebuild",
-					"config import",
-					"module workflow"
-				],
-				"head": "c5c2b5933f42f062d8e6499095dcbc5b227c33a2",
-				"branch": "4.x",
-				"tag": "4.1.1",
-				"tag_commit": "7fc39f58e6ac006ec66feb849d708571ea35cd1c",
-				"intervalDays": 3
-			}
+			"state": "pending"
 		},
 		{
 			"id": "open_social",
@@ -24525,14 +24488,11 @@
 					"reason": "The social distribution's own installer failed in the test rig, before anything reached Drupflare"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": "native install of profile social failed: Problem 1 | - Root composer.json requires goalgorilla/open_social @dev -> satisfiable by goalgorilla/open_social[dev-dc52b9ad9779d33933828245002fcf494ea712e4]. | - goalgorilla/open_social dev-dc52b9ad9779d33933828245002fcf494ea712e4 requires drupal/core-compo",
-			"state": "blocked",
-			"certification": null
+			"state": "blocked"
 		},
 		{
 			"id": "yusaopeny",
@@ -24565,14 +24525,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "thunder",
@@ -24605,39 +24562,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": "2026-09-30",
-			"deployedPlan": "paid",
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "deployed",
-			"certification": {
-				"cms": "drupal",
-				"state": "certified",
-				"sha": "50686db3e03c3749588dc9aa7a65cf8cea8b0879",
-				"release": "1.1.0+5de5c5c00e",
-				"plan": "paid",
-				"date": "2026-11-24",
-				"at": "2026-11-24T08:16:18.812Z",
-				"source": "manual",
-				"expires": "2026-11-24",
-				"streak": 3,
-				"failing": [],
-				"last_certified_by": "50686db3e03c3749588dc9aa7a65cf8cea8b0879",
-				"last_certified_date": "2026-11-24",
-				"head": "7d36f43399f7de69fcadee7e9241a26f8a5daaa6",
-				"branch": "8.4.x",
-				"tag": "8.4.8",
-				"tag_commit": "7d36f43399f7de69fcadee7e9241a26f8a5daaa6",
-				"intervalDays": 3
-			},
-			"ref": {
-				"kind": "commit",
-				"name": "7d36f43",
-				"url": "https://github.com/thunder/thunder-distribution/commit/7d36f43399f7de69fcadee7e9241a26f8a5daaa6"
-			},
-			"certNote": "Certified at 50686db on 2026-11-24. Commit 7d36f43 is newer and not certified yet."
+			"state": "verified"
 		},
 		{
 			"id": "varbase",
@@ -24670,14 +24599,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "govcms",
@@ -24686,7 +24612,7 @@
 			"cms": "drupal",
 			"sha": "b68803ff8d0f71d62a58a747b3dfac3a992f3991",
 			"shape": "profile",
-			"core": "11.4.10",
+			"core": "^11.4",
 			"credential": null,
 			"date": null,
 			"passed": 0,
@@ -24696,39 +24622,11 @@
 			"total": 0,
 			"tested": [],
 			"missing": [],
-			"deployedDate": "2026-11-24",
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "deployed",
-			"certification": {
-				"cms": "drupal",
-				"state": "certified",
-				"sha": "b68803ff8d0f71d62a58a747b3dfac3a992f3991",
-				"release": "1.1.0+5de5c5c00e",
-				"plan": "paid",
-				"date": "2026-11-24",
-				"at": "2026-11-24T08:05:22.309Z",
-				"source": "manual",
-				"expires": "2026-11-24",
-				"streak": 3,
-				"failing": [],
-				"last_certified_by": "b68803ff8d0f71d62a58a747b3dfac3a992f3991",
-				"last_certified_date": "2026-11-24",
-				"head": "f1e8cdfdee079cc457c8b78b2047c5f02b7c55ea",
-				"branch": "4.x-develop",
-				"tag": "4.7.3",
-				"tag_commit": "2886d58242da51091f4e7af160f652712d72d25a",
-				"intervalDays": 3
-			},
-			"ref": {
-				"kind": "commit",
-				"name": "f1e8cdf",
-				"url": "https://github.com/govCMS/GovCMS/commit/f1e8cdfdee079cc457c8b78b2047c5f02b7c55ea"
-			},
-			"certNote": "Certified at b68803f on 2026-11-24. Commit f1e8cdf is newer and not certified yet."
+			"state": "pending"
 		},
 		{
 			"id": "herbie",
@@ -24761,14 +24659,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "openculturas",
@@ -24807,14 +24702,11 @@
 					"reason": "upload answered 200 and no media row names the file"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "droopler",
@@ -24847,14 +24739,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "localgov_microsites",
@@ -24887,39 +24776,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": "2026-12-04",
-			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": true,
 			"note": null,
 			"blockedCause": null,
-			"state": "certified",
-			"certification": {
-				"cms": "drupal",
-				"state": "certified",
-				"sha": "4de8403b60f8c9c91d8966a65ff4ebb0537582bc",
-				"release": "1.1.0+18919bf",
-				"plan": "paid",
-				"date": "2026-12-04",
-				"at": "2026-12-04T04:49:45.029Z",
-				"source": "scheduled",
-				"expires": "2026-12-04",
-				"streak": 4,
-				"anachron": "f72d300",
-				"failing": [],
-				"last_certified_by": "4de8403b60f8c9c91d8966a65ff4ebb0537582bc",
-				"last_certified_date": "2026-12-04",
-				"head": "4de8403b60f8c9c91d8966a65ff4ebb0537582bc",
-				"branch": "4.x",
-				"tag": "4.1.1",
-				"tag_commit": "f4c25c7a83e612ddaef747e73b28cea21da82f08",
-				"intervalDays": 3
-			},
-			"ref": {
-				"kind": "tag",
-				"name": "4.1.1",
-				"url": "https://github.com/localgovdrupal/localgov_microsites_project/releases/tag/4.1.1"
-			}
+			"state": "verified"
 		},
 		{
 			"id": "essex",
@@ -24957,14 +24818,11 @@
 					"reason": "The localgov project's own installer failed in the test rig, before anything reached Drupflare"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": "native install of project localgov failed: - Downloading symfony/error-handler (v6.4.18) | - Downloading pear/pear_exception (v1.0.2) | patches/drupal-core-claro.patch (LP-67 - Claro error when table header is missing) | patches/geo_entity.patch (Drupal 10 install error)",
-			"state": "blocked",
-			"certification": null
+			"state": "blocked"
 		},
 		{
 			"id": "atelier",
@@ -25028,14 +24886,11 @@
 					"reason": "/admin/reports/status answered 500: The website encountered an unexpected error. Try again later."
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "openintranet",
@@ -25068,14 +24923,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "islandora",
@@ -25108,14 +24960,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "activity_finder",
@@ -25148,14 +24997,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "ymca360",
@@ -25188,14 +25034,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "strawberryfield",
@@ -25233,14 +25076,11 @@
 					"reason": "enabling strawberryfield was refused: The configuration name \"search_api_solr.solr_field_type.dense_vector_field_768_und_9_0_0\" does not match the ID \"dense_vector_field_768_und\" at /drupal/core/lib/Drupal/Core/Config/ConfigInstaller.php:432"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "fairwell",
@@ -25273,14 +25113,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "entity_reference_integrity",
@@ -25318,14 +25155,11 @@
 					"reason": "Enabling entity_reference_integrity failed: its routing file names a class, IntegrityReportController, that the module does not ship"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "migration_example",
@@ -25368,14 +25202,11 @@
 					"reason": "enabling c11n_migrate was refused: Configuration objects provided by c11n_migrate have unmet dependencies: field.field.node.program.field_image (field.storage.node.field_image), field.field.node.program.field_tags (field.storage.node.field_tags)</"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "mod-ubercart",
@@ -25419,14 +25250,11 @@
 					"reason": "/admin/store/products/files/action answered 500: The website encountered an unexpected error. Try again later."
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
 			"note": "Run with PLAN=paid.",
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "panopoly",
@@ -25459,14 +25287,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": "2026-12-11",
-			"deployedPlan": "paid",
 			"anachron": true,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "deployed",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "commerce_kickstart",
@@ -25564,14 +25389,11 @@
 					"reason": "ctools, strongarm, addressfield, advanced_help, chosen, cloud_zoom, entity, entity_token, commerce_backoffice, views_bulk_operations, date_api, date, date_popup, date_views, eva, views_megarow, entityreference, inline_entity_form enabled, but the site answered 503 afterwards"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
 			"note": "Run before a gap was closed in anachron: 24 of the 26 install refusals were the missing drupal_autoload_class() function, now fixed and not rerun. One more was countries.csv, a data file beside a module that is not delivered, and one was a transient upload failure.",
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "dkan7",
@@ -25610,14 +25432,11 @@
 					"reason": "import answered 200, confirm 302, read 200"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "simple_oauth_21",
@@ -25650,38 +25469,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": "2026-11-23",
-			"deployedPlan": "free",
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "certified",
-			"certification": {
-				"cms": "drupal",
-				"state": "certified",
-				"sha": "50f02388c85605e4532f85efee77078153acabd4",
-				"release": "1.1.0+32c865e",
-				"plan": "free",
-				"date": "2026-12-17",
-				"at": "2026-12-17T10:18:02.746Z",
-				"source": "scheduled",
-				"expires": "2026-12-17",
-				"streak": 2,
-				"failing": [],
-				"last_certified_by": "50f02388c85605e4532f85efee77078153acabd4",
-				"last_certified_date": "2026-12-17",
-				"head": "50f02388c85605e4532f85efee77078153acabd4",
-				"branch": "main",
-				"tag": "v2.2.14",
-				"tag_commit": "50f02388c85605e4532f85efee77078153acabd4",
-				"intervalDays": 3
-			},
-			"ref": {
-				"kind": "tag",
-				"name": "v2.2.14",
-				"url": "https://github.com/e0ipso/simple_oauth_21/releases/tag/v2.2.14"
-			}
+			"state": "verified"
 		},
 		{
 			"id": "lagoon_cachebackend",
@@ -25714,37 +25506,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": "2026-11-24",
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "deployed",
-			"certification": {
-				"cms": "drupal",
-				"state": "certified",
-				"sha": "dc070ad689afcb0b5a055b27788b991c62df7a0e",
-				"release": "1.1.0+5de5c5c00e",
-				"plan": "paid",
-				"date": "2026-11-24",
-				"at": "2026-11-24T05:31:24.594Z",
-				"source": "manual",
-				"expires": "2026-11-24",
-				"streak": 3,
-				"failing": [],
-				"last_certified_by": "dc070ad689afcb0b5a055b27788b991c62df7a0e",
-				"last_certified_date": "2026-11-24",
-				"head": "1bc7945f79d56766bc2440e35340a4b47f6e338b",
-				"branch": "main",
-				"intervalDays": 3
-			},
-			"ref": {
-				"kind": "commit",
-				"name": "1bc7945",
-				"url": "https://github.com/lagoon-examples/drupal-cachebackend/commit/1bc7945f79d56766bc2440e35340a4b47f6e338b"
-			},
-			"certNote": "Certified at dc070ad on 2026-11-24. Commit 1bc7945 is newer and not certified yet."
+			"state": "verified"
 		},
 		{
 			"id": "fflch",
@@ -25783,14 +25549,11 @@
 					"reason": "4 failed: bower-asset/jquery.hoverintent dev-master#dda471d12d340606bbdb0966eab5bf91cdb8bc76: bower-asset/jquery.hoverintent: bower-asset/jquery.hoverintent has no downloadable archive"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": true,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "drupalx",
@@ -25823,14 +25586,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "varbase_patches",
@@ -25868,14 +25628,11 @@
 					"reason": "Not a site: varbase_patches is a composer plugin that patches other packages at install time"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "mantle2",
@@ -25908,41 +25665,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": "2026-11-24",
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "deployed",
-			"certification": {
-				"cms": "drupal",
-				"state": "deployed",
-				"sha": "8d10eff7f825a20b789eb766827dbf8c3490e2e7",
-				"release": "1.1.0+5de5c5c00e",
-				"plan": "paid",
-				"date": "2026-11-24",
-				"at": "2026-11-24T09:01:08.199Z",
-				"source": "manual",
-				"expires": "2026-12-08",
-				"streak": 0,
-				"failing": [
-					"install",
-					"container build",
-					"anon render",
-					"auth render",
-					"entity crud",
-					"form submit",
-					"file rw",
-					"queue cron",
-					"outbound http",
-					"update",
-					"cache rebuild",
-					"config import",
-					"module workflow"
-				],
-				"intervalDays": 3
-			}
+			"state": "verified"
 		},
 		{
 			"id": "stock",
@@ -25979,14 +25706,11 @@
 					"reason": "the claim did not finish in one invocation: warm skipped in 12 ms"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "stock-standard",
@@ -26023,14 +25747,11 @@
 					"reason": "the claim did not finish in one invocation: warm skipped in 15 ms"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "stock-minimal",
@@ -26072,14 +25793,11 @@
 					"reason": "the claim did not finish in one invocation: warm skipped in 9 ms"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "bedrock",
@@ -26110,14 +25828,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "pantheon-wordpress-composer",
@@ -26153,14 +25868,11 @@
 					"reason": "the project layout was not confirmed: siteurl equals home, so the site serves the stock layout"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "underscores",
@@ -26196,14 +25908,11 @@
 					"reason": "underscores names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "hpmv4",
@@ -26239,14 +25948,11 @@
 					"reason": "web/app/themes holds hpmv4, code in the repository"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "yardinternet-brave",
@@ -26282,14 +25988,11 @@
 					"reason": "web/app/themes holds sage, code in the repository"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "smededwards-portfolio",
@@ -26320,14 +26023,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "bedwind",
@@ -26346,14 +26046,11 @@
 			"total": 11,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "sparkpress",
@@ -26372,14 +26069,11 @@
 			"total": 11,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "vip-go-skeleton",
@@ -26398,14 +26092,11 @@
 			"total": 11,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "timber-starter-theme",
@@ -26441,14 +26132,11 @@
 					"reason": "timber-starter-theme names no WordPress plugin or theme the lane can deliver, so there is nothing to deliver"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "webredone-theme-redone",
@@ -26467,14 +26155,11 @@
 			"total": 11,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "themakercity",
@@ -26510,14 +26195,11 @@
 					"reason": "composer repositories name a vcs source, which the lane cannot deliver"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "bedrock-demo-northwind",
@@ -26553,14 +26235,11 @@
 					"reason": "web/app/themes holds northwind, code in the repository"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "universsensoriel-store",
@@ -26591,14 +26270,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "stock-wordpress-default",
@@ -26629,14 +26305,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "stock-wordpress-bare",
@@ -26667,14 +26340,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "stock-joomla-cms-6.2.0",
@@ -26704,14 +26374,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "legacy-joomla-cms-5.4.12",
@@ -26752,14 +26419,11 @@
 					"reason": "update.find answered 303 to /administrator/index.php?option=com_installer&view=update"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "legacy-joomla-cms-4.4.14",
@@ -26809,14 +26473,11 @@
 					"reason": "GET the site login page answered 500:"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "legacy-joomla-cms-3.10.12",
@@ -26835,14 +26496,11 @@
 			"total": 10,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "helix-ultimate",
@@ -26872,14 +26530,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "gantry5-framework",
@@ -26909,14 +26564,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "helium",
@@ -26946,14 +26598,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "extly-extension-skeleton-for-joomla",
@@ -26972,14 +26621,11 @@
 			"total": 10,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "fabrik-3x-legacy",
@@ -26998,14 +26644,11 @@
 			"total": 10,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "phoca-gallery",
@@ -27035,14 +26678,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "kunena-forum-k7.1",
@@ -27072,14 +26712,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "dpcalendar-free",
@@ -27098,14 +26735,11 @@
 			"total": 10,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "joomgallery-fork",
@@ -27124,14 +26758,11 @@
 			"total": 10,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "attachments",
@@ -27150,14 +26781,11 @@
 			"total": 10,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "j3-com-jea",
@@ -27187,14 +26815,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "j3-com-testimonials",
@@ -27224,14 +26849,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "j3-com-k2",
@@ -27267,14 +26889,11 @@
 					"reason": "GET /index.php?option=com_users&view=profile&layout=edit answered 500: Error: 0: 0 Failed opening required &#039"
 				}
 			],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "partial",
-			"certification": null
+			"state": "partial"
 		},
 		{
 			"id": "j3-com-weblinks",
@@ -27304,14 +26923,11 @@
 				"module workflow"
 			],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": true,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "verified",
-			"certification": null
+			"state": "verified"
 		},
 		{
 			"id": "laravel-skeleton",
@@ -27330,14 +26946,11 @@
 			"total": 11,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "bagisto",
@@ -27356,14 +26969,11 @@
 			"total": 11,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "monica",
@@ -27382,14 +26992,11 @@
 			"total": 11,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "firefly-iii",
@@ -27408,14 +27015,11 @@
 			"total": 11,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "bookstack",
@@ -27434,14 +27038,11 @@
 			"total": 11,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "koel",
@@ -27460,14 +27061,11 @@
 			"total": 11,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "snipe-it",
@@ -27486,14 +27084,11 @@
 			"total": 11,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "pterodactyl",
@@ -27512,14 +27107,11 @@
 			"total": 11,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "pixelfed",
@@ -27538,14 +27130,11 @@
 			"total": 11,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "lychee",
@@ -27564,14 +27153,11 @@
 			"total": 11,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "livewire-starter-kit",
@@ -27590,14 +27176,11 @@
 			"total": 11,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "symfony-skeleton",
@@ -27616,14 +27199,11 @@
 			"total": 12,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "symfony-demo",
@@ -27642,14 +27222,11 @@
 			"total": 12,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "mautic",
@@ -27668,14 +27245,11 @@
 			"total": 12,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "wallabag",
@@ -27694,14 +27268,11 @@
 			"total": 12,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "kimai",
@@ -27720,14 +27291,11 @@
 			"total": 12,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "thelia",
@@ -27746,14 +27314,11 @@
 			"total": 12,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "akeneo-pim-community-standard",
@@ -27772,14 +27337,11 @@
 			"total": 12,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "api-platform-demo",
@@ -27798,14 +27360,11 @@
 			"total": 12,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		},
 		{
 			"id": "sylius-standard",
@@ -27824,14 +27383,11 @@
 			"total": 12,
 			"tested": [],
 			"missing": [],
-			"deployedDate": null,
-			"deployedPlan": null,
 			"anachron": false,
 			"baseOnly": false,
 			"note": null,
 			"blockedCause": null,
-			"state": "pending",
-			"certification": null
+			"state": "pending"
 		}
 	]
 }

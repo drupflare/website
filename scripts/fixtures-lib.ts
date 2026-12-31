@@ -1,45 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { displayCertification, type FixtureRef } from '../src/utils/certification';
-
-/** where the scheduled certification job publishes the status file */
-export const STATUS_URL = 'https://cdn.drupflare.com/certified/status.json';
-
-/** what the status file says about one fixture; `none` means no run at the pinned commit passed */
-export type StatusEntry = {
-	state: 'certified' | 'deployed' | 'none';
-	sha: string;
-	plan: string;
-	date: string;
-	at: string;
-	source: 'manual' | 'scheduled';
-	expires: string;
-	streak: number;
-	anachron?: string;
-	/** the worker version and commit the run was built from */
-	release?: string;
-	failing: string[];
-	head?: string;
-	branch?: string;
-	tag?: string;
-	tag_commit?: string;
-	last_certified_by?: string;
-	last_certified_date?: string;
-};
-
-/** the published status file */
-export type StatusFile = {
-	generated: string;
-	intervalDays: number;
-	fixtures: Record<string, StatusEntry>;
-};
-
-/** a fixture's certification as the snapshot keeps it */
-export type Certification = Omit<StatusEntry, 'state'> & {
-	state: 'certified' | 'deployed';
-	intervalDays: number;
-};
-
-/** the parts of a fixture row the certification step reads and writes */
+/** a fixture row as the snapshot keeps it; certification is read from the CDN and never stored here */
 export type FixtureRow = {
 	id: string;
 	repo: string;
@@ -49,10 +8,6 @@ export type FixtureRow = {
 	passed?: number;
 	/** the rows that passed */
 	tested?: string[];
-	deployedDate: string | null;
-	certification?: Certification | null;
-	ref?: FixtureRef;
-	certNote?: string;
 };
 
 /** the parts of a module row the headline counts read */
@@ -61,106 +16,15 @@ export type ModuleRow = { state: string; runsIn: string[] };
 /** a snapshot as `fixtures.json` holds it */
 export type Snapshot = { modules: ModuleRow[]; fixtures: FixtureRow[] };
 
-const isStatus = (v: unknown): v is StatusFile => {
-	const s = v as StatusFile | null;
-	return (
-		typeof s === 'object' &&
-		s !== null &&
-		typeof s.intervalDays === 'number' &&
-		typeof s.fixtures === 'object' &&
-		s.fixtures !== null
-	);
-};
-
 /**
- * Reads the certification status from a local file when one is named, otherwise from the CDN.
- * Returns null when neither answers, so the caller keeps what the snapshot already holds.
- */
-export async function loadStatus(opts: {
-	file?: string | undefined;
-	fetcher?: typeof fetch;
-	timeoutMs?: number;
-	warn?: (message: string) => void;
-}): Promise<{ status: StatusFile | null; from: string }> {
-	const warn = opts.warn ?? console.warn;
-	if (opts.file) {
-		if (!existsSync(opts.file)) throw new Error(`status file ${opts.file} does not exist`);
-		const parsed: unknown = JSON.parse(readFileSync(opts.file, 'utf8'));
-		if (!isStatus(parsed)) throw new Error(`status file ${opts.file} is not a status file`);
-		return { status: parsed, from: opts.file };
-	}
-	try {
-		const res = await (opts.fetcher ?? fetch)(STATUS_URL, {
-			signal: AbortSignal.timeout(opts.timeoutMs ?? 10_000)
-		});
-		if (!res.ok) throw new Error(`answered ${res.status}`);
-		const parsed: unknown = await res.json();
-		if (!isStatus(parsed)) throw new Error('the body is not a status file');
-		return { status: parsed, from: STATUS_URL };
-	} catch (e) {
-		warn(
-			`certification status not read from ${STATUS_URL} (${(e as Error).message}); keeping the snapshot's`
-		);
-		return { status: null, from: 'snapshot' };
-	}
-}
-
-/**
- * Sets each fixture's certification from the status. A status with an upstream `head` is judged as a
- * whole, so it applies to any commit; an older one applies only to its pinned commit. A certified
- * status whose newest commit is not certified shows as Deployed, with the commit named. With no status
- * the snapshot's blocks stand.
- */
-export function applyCertification<T extends FixtureRow>(
-	fixtures: T[],
-	status: StatusFile | null,
-	previous: ReadonlyMap<string, Certification | null | undefined>
-): T[] {
-	return fixtures.map((f) => {
-		let certification: Certification | null;
-		if (status === null) {
-			certification = previous.get(f.id) ?? null;
-		} else {
-			const e = status.fixtures[f.id];
-			const pinned = e?.head !== undefined || e?.sha.slice(0, 10) === f.sha.slice(0, 10);
-			certification =
-				e && e.state !== 'none' && pinned
-					? { ...e, state: e.state, intervalDays: status.intervalDays }
-					: null;
-		}
-		if (certification === null) return { ...f, certification };
-		const shown = displayCertification(f.repo, certification);
-		return {
-			...f,
-			certification,
-			state: shown.state === 'certified' ? 'certified' : 'deployed',
-			deployedDate: f.deployedDate ?? certification.date,
-			...(shown.ref ? { ref: shown.ref } : {}),
-			...(shown.certNote ? { certNote: shown.certNote } : {})
-		};
-	});
-}
-
-const TIER: Record<string, number> = { verified: 1, deployed: 2, certified: 3 };
-
-/**
- * A fixture that reached Verified or Deployed keeps it: a run that passed once is not undone by a
- * later snapshot that no longer lists it. The one fall allowed is Certified to Deployed.
+ * A fixture that reached Verified keeps it: a run that passed once is not undone by a later snapshot
+ * that no longer lists it.
  */
 export function keepTier<T extends FixtureRow>(next: T[], before: FixtureRow[]): T[] {
-	const was = new Map(before.map((f) => [f.id, f]));
-	return next.map((f) => {
-		const p = was.get(f.id);
-		if (!p) return f;
-		const floor = p.state === 'certified' ? 'deployed' : p.state;
-		if ((TIER[f.state] ?? 0) >= (TIER[floor] ?? 0)) return f;
-		return {
-			...f,
-			state: floor,
-			deployedDate: f.deployedDate ?? p.deployedDate,
-			certification: f.certification ?? (p.state === 'certified' ? null : p.certification)
-		};
-	});
+	const verified = new Set(before.filter((f) => f.state === 'verified').map((f) => f.id));
+	return next.map((f) =>
+		verified.has(f.id) && f.state !== 'verified' ? { ...f, state: 'verified' } : f
+	);
 }
 
 /**
@@ -440,7 +304,7 @@ export function applyingRows(rows: readonly string[], notVerifiable: Record<stri
  * `applying` names the rows the codebase is judged on. A row it names that the run lacks reads
  * unknown, and a codebase with no run at its pinned commit reads pending with every row unknown.
  * Without `applying` (Drupal) the recorded rows are the rows. `rowCount` is the number of rows a
- * whole run carries, which a deployed run must match to count as Deployed.
+ * whole run carries, which a deployed run must match before its rows replace the local ones.
  */
 export function judgeCodebase(
 	repo: CodebaseInput,
@@ -505,10 +369,6 @@ export function judgeCodebase(
 			)
 		);
 	const count = (states: string[]) => rows.filter((s) => states.includes(s)).length;
-	const deployed =
-		deployedRun !== null &&
-		Object.keys(deployedRun.rows).length === rowCount &&
-		Object.values(deployedRun.rows).every((row) => passing.has(row.state));
 	// a stale run's note describes another commit, so a codebase with no run at its pin shows none
 	const noteRun = pending && applying !== undefined ? undefined : run;
 	const fixture = {
@@ -533,8 +393,6 @@ export function judgeCodebase(
 		total: rows.length,
 		tested: entries.filter(([, row]) => passing.has(row.state)).map(([cap]) => cap),
 		missing: pending ? [] : missingOf(entries),
-		deployedDate: deployed ? deployedRun!.date : null,
-		deployedPlan: deployed ? deployedRun!.plan : null,
 		anachron: viaAnachron,
 		baseOnly,
 		note: ((newer ? deployedRun?.note : undefined) ?? noteRun?.note) || null,
@@ -548,9 +406,7 @@ export function judgeCodebase(
 				: upgrade
 					? 'needs-upgrade'
 					: rows.every((s) => passing.has(s))
-						? deployed
-							? 'deployed'
-							: 'verified'
+						? 'verified'
 						: 'partial'
 	};
 	return { fixture, tried };
@@ -558,13 +414,10 @@ export function judgeCodebase(
 
 /** the counts a headline quotes; each is cumulative so a fixture moving up never lowers one */
 export function headline(s: Snapshot) {
-	const n = (states: string[]) => s.fixtures.filter((f) => states.includes(f.state)).length;
 	return {
 		fixtures: s.fixtures.length,
-		ran: s.fixtures.filter((f) => (f.total > 0 && f.state !== 'pending') || f.certification).length,
-		verifiedOrBetter: n(['verified', 'deployed', 'certified']),
-		deployedOrBetter: n(['deployed', 'certified']),
-		certified: n(['certified']),
+		ran: s.fixtures.filter((f) => f.total > 0 && f.state !== 'pending').length,
+		verified: s.fixtures.filter((f) => f.state === 'verified').length,
 		modules: s.modules.length,
 		verifiedModules: s.modules.filter((m) => m.state === 'verified').length,
 		testedModules: s.modules.filter(
@@ -573,22 +426,19 @@ export function headline(s: Snapshot) {
 	};
 }
 
-const ranOf = (f: FixtureRow) => (f.total > 0 && f.state !== 'pending') || !!f.certification;
+const ranOf = (f: FixtureRow) => f.total > 0 && f.state !== 'pending';
 
 // lowest first; anything not listed (pending, blocked, needs-upgrade) ranks under partial
-const RANK = ['partial', 'verified', 'deployed', 'certified'];
+const RANK = ['partial', 'verified'];
 
 /**
- * What one fixture would lose. The status job may take `certified` back to `deployed`; nothing
- * else may fall, a verified or better fixture keeps every passing row, and a partial one keeps at
- * least as many.
+ * What one fixture would lose. Nothing may fall: a verified fixture keeps every passing row, and a
+ * partial one keeps at least as many.
  */
 function fixtureDrops(was: FixtureRow, now: FixtureRow): string[] {
 	const from = RANK.indexOf(was.state);
-	const uncertified = was.state === 'certified' && now.state === 'deployed';
 	const lost: string[] = [];
-	if (RANK.indexOf(now.state) < from && !uncertified)
-		lost.push(`fixture ${was.id}: ${was.state} -> ${now.state}`);
+	if (RANK.indexOf(now.state) < from) lost.push(`fixture ${was.id}: ${was.state} -> ${now.state}`);
 	if (from >= RANK.indexOf('verified')) {
 		const rows = (was.tested ?? []).filter((row) => !(now.tested ?? []).includes(row));
 		if (rows.length > 0) lost.push(`fixture ${was.id}: lost ${rows.join(', ')}`);
@@ -608,7 +458,7 @@ export function drops(before: Snapshot, after: Snapshot): string[] {
 		.map((f) => `fixture ${f.id}: ran -> not run (${f.state} -> ${next.get(f.id)!.state})`);
 	return [
 		...(Object.keys(b) as (keyof typeof b)[])
-			.filter((k) => a[k] < b[k] && k !== 'certified')
+			.filter((k) => a[k] < b[k])
 			.map((k) => `${k}: ${b[k]} -> ${a[k]}`),
 		...lost,
 		...before.fixtures.flatMap((f) => (next.has(f.id) ? fixtureDrops(f, next.get(f.id)!) : []))

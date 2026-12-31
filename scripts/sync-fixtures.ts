@@ -5,13 +5,11 @@ import {
 	addonRunRows,
 	anachronExtensionRow,
 	anachronModuleRow,
-	applyCertification,
 	applyingRows,
 	drops,
 	headline,
 	judgeCodebase,
 	keepTier,
-	loadStatus,
 	type AddonRun,
 	type AnachronRecord,
 	type Run,
@@ -23,7 +21,6 @@ import {
  *
  *   bun run sync:fixtures                 # reads ../worker
  *   WORKER_DIR=/path/to/worker bun run sync:fixtures
- *   bun run sync:fixtures --status=status.json   # or CERT_STATUS_FILE; else the CDN, else the snapshot's
  *
  * The site is static and built without the worker checked out, so the snapshot is committed and this
  * script is rerun whenever the worker's census or lane results move. Nothing here infers a state: a
@@ -343,25 +340,14 @@ modules.splice(
 	...[...byKey.values()].sort((a, b) => a.name.localeCompare(b.name))
 );
 
-// #region certification
 const previous: Snapshot | null = existsSync(COMMITTED)
 	? JSON.parse(readFileSync(COMMITTED, 'utf8'))
 	: null;
-const { status, from } = await loadStatus({
-	file: argOf('status') ?? process.env.CERT_STATUS_FILE
-});
-const certified = applyCertification(
-	fixtures,
-	status,
-	new Map((previous?.fixtures ?? []).map((f) => [f.id, f.certification]))
-);
-// #endregion
-
-// a fixture that reached Verified or Deployed keeps it; only Certified may fall, and to Deployed
+// a fixture that reached Verified keeps it; the snapshot never records certification
 const next = {
 	generated: new Date().toISOString().slice(0, 10),
 	modules,
-	fixtures: keepTier(certified, previous?.fixtures ?? [])
+	fixtures: keepTier(fixtures, previous?.fixtures ?? [])
 };
 const fell = previous ? drops(previous, next) : [];
 if (fell.length) {
@@ -375,7 +361,5 @@ mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify(next, null, '\t') + '\n');
 const h = headline(next);
 console.log(
-	`${h.verifiedModules} verified modules of ${h.modules}, ${h.fixtures} fixtures ` +
-		`(${h.verifiedOrBetter} verified, ${h.deployedOrBetter} deployed, ${h.certified} certified; ` +
-		`status from ${from}) -> ${OUT}`
+	`${h.verified} verified of ${h.fixtures} fixtures, ${h.verifiedModules} verified of ${h.modules} modules -> ${OUT}`
 );

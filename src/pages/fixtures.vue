@@ -188,11 +188,16 @@
 					/>Codebases
 				</h2>
 				<p class="text-muted text-sm">
-					<span class="text-primary font-semibold">{{ formatCount(verifiedFixtures) }}</span> of
-					{{ formatCount(fixtures.length) }} verified<template v-if="deployedFixtures"
+					<span class="text-primary font-semibold">{{
+						certStatus === 'loading' ? 'Loading...' : formatCount(verifiedFixtures)
+					}}</span>
+					of {{ formatCount(fixtures.length) }} verified<template
+						v-if="certStatus === 'ready' && deployedFixtures"
 						>, {{ formatCount(deployedFixtures) }} deployed</template
-					><template v-if="certifiedFixtures"
+					><template v-if="certStatus === 'ready' && certifiedFixtures"
 						>, {{ formatCount(certifiedFixtures) }} certified</template
+					><template v-if="certStatus === 'unavailable'"
+						>, certification status unavailable</template
 					>. Snapshot {{ data.generated }}.
 				</p>
 			</div>
@@ -238,7 +243,42 @@
 					</div>
 				</template>
 			</UModal>
-			<div class="mt-5 flex flex-col gap-3">
+			<div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+				<h3 class="text-highlighted text-lg font-bold">Certification</h3>
+				<UButton
+					color="neutral"
+					variant="ghost"
+					size="lg"
+					class="min-h-11"
+					trailing-icon="i-lucide-circle-help"
+					label="What is this?"
+					@click="showCertification = true"
+				/>
+			</div>
+			<p
+				v-if="certStatus === 'unavailable'"
+				class="text-error mt-2 text-sm"
+			>
+				The certification status is unavailable right now. Certified and Deployed results return
+				when it loads.
+			</p>
+			<UModal
+				v-model:open="showCertification"
+				title="Certification"
+				:ui="{ content: 'max-w-xl' }"
+			>
+				<template #body>
+					<p class="text-muted text-sm leading-relaxed">
+						A project is Certified when its last three deployed runs all passed. Every day CI runs
+						five projects, once each, in this order: not run in the past seven days, never run,
+						failed one of its last two runs, passed its last run, then failed its last three. Within
+						each group the one run longest ago goes first. Nothing is declared in advance and nothing
+						expires: a result stands until the next run. A run that never reached a site does not count
+						toward either three.
+					</p>
+				</template>
+			</UModal>
+			<div class="mt-3 flex flex-col gap-3">
 				<UInput
 					v-model="fixtureQuery"
 					icon="i-lucide-search"
@@ -337,7 +377,7 @@
 										class="text-highlighted font-medium underline-offset-4 hover:underline"
 										>{{ f.name }}</a
 									>
-									<div class="mt-1 flex flex-wrap gap-1">
+									<div class="mt-1 flex flex-wrap items-center gap-1">
 										<CmsBadge :cms="f.cms" />
 										<AnachronBadge v-if="f.anachron" />
 										<span class="text-dimmed text-xs capitalize">{{ f.shape }}</span>
@@ -393,7 +433,7 @@
 													size="sm"
 													:leading-icon="f.certified ? 'i-lucide-award' : undefined"
 													:ui="f.certified ? { base: 'bg-certified/10 text-certified' } : undefined"
-													>{{ statusLabel(f) }}</UBadge
+													>{{ badgeText(f) }}</UBadge
 												>
 											</button>
 											<template #content>
@@ -443,7 +483,7 @@
 											:color="statusColor(f)"
 											variant="subtle"
 											size="sm"
-											>{{ statusLabel(f) }}</UBadge
+											>{{ badgeText(f) }}</UBadge
 										>
 										<UTooltip
 											v-if="f.certified && f.run?.plan === 'paid'"
@@ -461,12 +501,15 @@
 											>
 										</UTooltip>
 									</div>
-									<p
+									<details
 										v-if="f.failing.length"
-										class="text-error mt-1 text-xs"
+										class="text-error mt-1 max-w-64 text-xs"
 									>
-										Failing in the latest run: {{ f.failing.join(', ') }}
-									</p>
+										<summary class="cursor-pointer">
+											Failing in the latest run ({{ f.failing.length }})
+										</summary>
+										<p class="wrap-anywhere mt-1">{{ f.failing.join(', ') }}</p>
+									</details>
 								</td>
 							</tr>
 						</template>
@@ -485,25 +528,28 @@
 
 <script setup lang="ts">
 import data from '~/data/fixtures.json';
-import { displayCertification, type FixtureRef } from '../utils/certification';
+import {
+	certificationOf,
+	fetchStatus,
+	latestCommit,
+	type FixtureRef,
+	type StatusEntry,
+	type StatusFile
+} from '../utils/certification';
 
 const page = await usePageContent('/fixtures');
 
-// certified, deployed, verified, partial (most capabilities first), blocked, pending
+// verified, partial (most capabilities first), blocked, pending; certified and deployed come from the status file
 const rank = (f: (typeof data.fixtures)[number]) =>
-	f.state === 'certified'
-		? -2
-		: f.state === 'deployed'
-			? -1
-			: f.state === 'verified'
-				? 0
-				: f.state === 'partial' && f.passed > 0
-					? 1
-					: f.state === 'partial'
-						? 2
-						: f.state === 'blocked' || f.state === 'needs-upgrade'
-							? 3
-							: 4;
+	f.state === 'verified'
+		? 0
+		: f.state === 'partial' && f.passed > 0
+			? 1
+			: f.state === 'partial'
+				? 2
+				: f.state === 'blocked' || f.state === 'needs-upgrade'
+					? 3
+					: 4;
 const fixtures = [...data.fixtures].sort((a, b) => rank(a) - rank(b) || b.passed - a.passed);
 type Status = 'verified' | 'tested' | 'untested';
 const addons = data.modules.map((m) => ({
@@ -575,6 +621,7 @@ const addonFilters = [
 ].filter((f) => f.key === 'all' || f.count > 0);
 
 const showMore = ref(false);
+const showCertification = ref(false);
 const showPending = ref(false);
 const showAddons = ref(false);
 const fixtureQuery = ref('');
@@ -603,64 +650,58 @@ const shownAddons = computed(() => {
 			(!q || m.name.toLowerCase().includes(q) || m.package.toLowerCase().includes(q))
 	);
 });
-type Entry = {
-	state: 'certified' | 'deployed' | 'none';
-	sha: string;
-	plan: string;
-	date: string;
-	expires: string;
-	at?: string;
-	source?: 'manual' | 'scheduled';
-	intervalDays?: number;
-	failing: string[];
-	head?: string;
-	branch?: string;
-	tag?: string;
-	tag_commit?: string;
-	last_certified_by?: string;
-	last_certified_date?: string;
-};
 type Row = (typeof fixtures)[number] & {
 	certified: boolean;
 	failing: string[];
-	run?: Entry;
-	interval: number;
+	run?: StatusEntry;
 	ref?: FixtureRef;
 	certNote?: string;
 };
-const status = ref<{ intervalDays: number; fixtures: Record<string, Entry> } | null>(null);
+// undefined while the status file loads, null when it could not be read
+const status = ref<StatusFile | null | undefined>(undefined);
+// the newest commit of each certified branch as the upstream reports it; null when that read failed
+const latest = ref<Record<string, string | null>>({});
+const certStatus = computed(() =>
+	status.value === undefined ? 'loading' : status.value === null ? 'unavailable' : 'ready'
+);
 onMounted(async () => {
 	try {
-		const res = await fetch('https://cdn.drupflare.com/certified/status.json');
-		if (res.ok) status.value = await res.json();
+		status.value = await fetchStatus();
 	} catch {
-		// the snapshot stands when the status file cannot be read
+		status.value = null;
+		return;
 	}
+	const repos = new Map(data.fixtures.map((f) => [f.id, f.repo]));
+	const branches = Object.entries(status.value.fixtures).filter(
+		([id, e]) => e.state === 'certified' && e.branch && repos.has(id)
+	);
+	await Promise.all(
+		branches.map(async ([id, e]) => {
+			latest.value = { ...latest.value, [id]: await latestCommit(repos.get(id)!, e.branch!) };
+		})
+	);
 });
-// the published file wins once it has loaded; until then the snapshot's block stands. An entry
-// without an upstream head applies only to the pinned commit it was run on
-const live = computed<Row[]>(() => {
-	return fixtures.map((f) => {
-		const e = status.value
-			? status.value.fixtures?.[f.id]
-			: (f as { certification?: Entry | null }).certification;
-		const run =
-			e && (e.head !== undefined || e.sha?.slice(0, 10) === f.sha.slice(0, 10)) ? e : undefined;
-		const shown = run ? displayCertification(f.repo, run) : undefined;
-		const state = f.state === 'certified' ? 'deployed' : f.state;
+// the status file decides Certified and Deployed; until it loads, or when it cannot be read, the snapshot's catalogue state stands
+const live = computed<Row[]>(() =>
+	fixtures.map((f) => {
+		const e = status.value?.fixtures[f.id];
+		if (!e) return { ...f, certified: false, failing: [] };
+		const shown = certificationOf(f.repo, e, latest.value[f.id] ?? null);
+		const deployed = shown.state === 'certified' || shown.state === 'deployed';
 		return {
 			...f,
-			state: run && run.state !== 'none' ? 'deployed' : state,
-			certified: shown?.state === 'certified',
-			failing: run?.state === 'deployed' ? (run.failing ?? []) : [],
-			run,
-			interval: status.value?.intervalDays ?? run?.intervalDays ?? 0,
-			ref: shown?.ref,
-			certNote: shown?.certNote
+			state: deployed ? 'deployed' : f.state,
+			certified: shown.state === 'certified',
+			failing: deployed ? e.failing : [],
+			run: deployed ? e : undefined,
+			ref: shown.ref,
+			certNote: shown.note
 		};
-	});
-});
-const runSource = (run?: Entry) =>
+	})
+);
+// the text a status cell shows: the state once the file has answered, else Loading...
+const badgeText = (f: Row) => (certStatus.value === 'loading' ? 'Loading...' : statusLabel(f));
+const runSource = (run?: StatusEntry) =>
 	run?.source === 'manual' ? 'run by hand' : run?.source === 'scheduled' ? 'scheduled run' : '';
 // a codebase is in exactly one status group; the CMS and anachron are tags, not groups
 const groupLabels: Record<string, string> = {

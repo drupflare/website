@@ -272,9 +272,9 @@
 						A project is Certified when its last three deployed runs all passed. Every day CI runs
 						five projects, once each, in this order: not run in the past seven days, never run,
 						failed one of its last two runs, passed its last run, then failed its last three. Within
-						each group the one run longest ago goes first. Nothing is declared in advance and nothing
-						expires: a result stands until the next run. A run that never reached a site does not count
-						toward either three.
+						each group the one run longest ago goes first. Nothing is declared in advance and
+						nothing expires: a result stands until the next run. A run that never reached a site
+						does not count toward either three.
 					</p>
 				</template>
 			</UModal>
